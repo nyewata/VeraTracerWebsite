@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { CheckpointTimeline, GutterTrack } from "./checkpoint-timeline";
+import { AppleIcon } from "./os-icons";
+import { LAUNCH_DATE_LONG, LAUNCH_DATE_SHORT } from "@/lib/launch";
 import { TiltCard } from "./tilt-card";
 
 const heroSteps = [
@@ -48,7 +50,7 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.36, ease: EASE }}
             className="mb-9 max-w-[480px] text-pretty text-lg leading-relaxed text-brand-muted"
           >
-            VeraDesktop analyzes at full speed and checkpoints every step
+            VeraTracer Desktop analyzes at full speed and checkpoints every step
             automatically — so you can branch into a new approach, compare
             results side by side, and rewind the moment a hypothesis doesn&apos;t
             hold. Nothing you&apos;ve computed is ever thrown away.
@@ -61,11 +63,15 @@ export function Hero() {
             className="mb-7 flex flex-wrap gap-3.5"
           >
             <a
-              href="#download"
+              href="#notify"
               className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-gradient-to-br from-brand-blue to-brand-indigo px-6 py-3.5 text-[15px] font-medium text-white shadow-[0_8px_30px_rgba(40,108,255,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_40px_rgba(40,108,255,0.42)]"
             >
               <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+              <AppleIcon className="relative size-[18px]" />
               <span className="relative">Download for Mac</span>
+              <span className="relative rounded-full bg-white/20 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em]">
+                {LAUNCH_DATE_SHORT}
+              </span>
               <ArrowRight className="relative size-4 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
             <a
@@ -82,7 +88,7 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.6 }}
             className="font-mono text-[13px] text-brand-muted-2"
           >
-            also available for Windows and Linux · free to try
+            {`Launching ${LAUNCH_DATE_LONG} on macOS · Windows and Linux to follow`}
           </motion.p>
         </div>
 

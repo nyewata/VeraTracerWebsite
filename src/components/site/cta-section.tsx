@@ -2,6 +2,8 @@
 
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "./reveal";
+import { AppleIcon, LinuxIcon, WindowsIcon } from "./os-icons";
+import { LAUNCH_DATE_LONG, LAUNCH_DATE_SHORT } from "@/lib/launch";
 
 export function CtaSection() {
   return (
@@ -29,31 +31,37 @@ export function CtaSection() {
             <h2 className="mx-auto mb-4 max-w-xl text-balance font-heading text-[clamp(26px,3vw,36px)] font-semibold text-white">
               Start analyzing. Never lose a step.
             </h2>
-            <p className="mx-auto mb-9 max-w-md text-white/75">
-              VeraDesktop is free to try — full checkpoint history included,
-              no account required.
+            <p className="mx-auto mb-9 max-w-md text-pretty text-white/75">
+              VeraTracer Desktop launches {LAUNCH_DATE_LONG} — free to try,
+              full checkpoint history included, no account required.
             </p>
             <div className="flex flex-wrap justify-center gap-3.5">
               <a
-                href="#"
+                href="#notify"
                 className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-white px-6 py-3.5 text-[15px] font-medium text-brand-blue shadow-[0_8px_30px_rgba(11,31,63,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_40px_rgba(11,31,63,0.3)]"
               >
                 <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-brand-blue/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                <AppleIcon className="relative size-[18px]" />
                 <span className="relative">Download for Mac</span>
+                <span className="relative rounded-full bg-brand-blue/12 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em]">
+                  {LAUNCH_DATE_SHORT}
+                </span>
                 <ArrowRight className="relative size-4 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
-              <a
-                href="#"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-6 py-3.5 text-[15px] font-medium text-white transition-colors hover:border-white/60 hover:bg-white/10"
-              >
+              <span className="inline-flex items-center gap-2.5 rounded-xl border border-white/25 px-6 py-3.5 text-[15px] font-medium text-white/70">
+                <WindowsIcon className="size-[17px]" />
                 Windows
-              </a>
-              <a
-                href="#"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-6 py-3.5 text-[15px] font-medium text-white transition-colors hover:border-white/60 hover:bg-white/10"
-              >
+                <span className="rounded-full bg-white/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em]">
+                  Soon
+                </span>
+              </span>
+              <span className="inline-flex items-center gap-2.5 rounded-xl border border-white/25 px-6 py-3.5 text-[15px] font-medium text-white/70">
+                <LinuxIcon className="size-[18px]" />
                 Linux
-              </a>
+                <span className="rounded-full bg-white/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em]">
+                  Soon
+                </span>
+              </span>
             </div>
           </div>
         </Reveal>

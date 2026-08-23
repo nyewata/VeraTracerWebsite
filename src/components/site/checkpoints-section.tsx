@@ -34,7 +34,7 @@ export function CheckpointsSection() {
             Every run is a checkpoint you can return to
           </h2>
           <p className="text-pretty text-[17px] leading-relaxed text-brand-muted">
-            Think of your analysis like a repository. VeraDesktop saves state
+            Think of your analysis like a repository. VeraTracer Desktop saves state
             automatically as you work, lets you branch off to try a different
             approach, and rewinds instantly the moment a hypothesis doesn&apos;t
             hold — no re-running the whole pipeline from scratch.

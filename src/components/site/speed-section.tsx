@@ -29,7 +29,7 @@ export function SpeedSection() {
             Built for the moment you&apos;d normally wait
           </h2>
           <p className="text-pretty text-[17px] leading-relaxed text-brand-muted">
-            VeraDesktop&apos;s engine is written to keep pace with how you actually
+            VeraTracer Desktop&apos;s engine is written to keep pace with how you actually
             think — run a transform, see it applied, run the next one. No
             spinner between the idea and the result.
           </p>

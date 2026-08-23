@@ -17,6 +17,8 @@ type Row = {
   /** ring node — a checkpoint or a branch tip */
   ring?: boolean;
   muted?: boolean;
+  /** emphasised row — reads as the outcome of its lane */
+  strong?: boolean;
   badge?: { text: string; tone: "blue" | "indigo" | "grey" };
 };
 
@@ -52,7 +54,7 @@ const rows: Row[] = [
     line: "L9",
     label: "Discarded — rewound to cleaned_v2",
     ring: true,
-    muted: true,
+    strong: true,
     badge: { text: "pricing_test", tone: "grey" },
   },
 ];
@@ -171,8 +173,14 @@ export function GitGraph() {
             </span>
             <span
               className={`min-w-0 flex-1 truncate text-[14.5px] ${
-                row.ring ? "font-medium text-foreground" : "text-brand-muted"
-              } ${row.muted ? "!font-normal !text-brand-muted-2" : ""}`}
+                row.strong
+                  ? "font-semibold text-foreground"
+                  : row.muted
+                    ? "text-brand-muted-2"
+                    : row.ring
+                      ? "font-medium text-foreground"
+                      : "text-brand-muted"
+              }`}
             >
               {row.label}
             </span>

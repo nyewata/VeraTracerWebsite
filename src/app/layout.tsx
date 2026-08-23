@@ -17,9 +17,9 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "VeraDesktop — Analysis you can rewind",
+  title: "VeraTracer",
   description:
-    "VeraDesktop analyzes at full speed and checkpoints every step automatically — branch into a new approach, compare results side by side, and rewind the moment a hypothesis doesn't hold.",
+    "VeraTracer is a checkpoint-based platform for data work. Write workflows in VeraScript, run them locally or in the cloud, and return to any point in the run without recomputing the rest.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

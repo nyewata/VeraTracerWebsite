@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Reveal } from "./reveal";
 
 const callouts = [
@@ -44,7 +46,7 @@ export function InterfaceSection() {
             />
             <Image
               src="/app-screenshot.png"
-              alt="VeraDesktop showing the explorer, VeraScript editor with a checkpoint range selected in the gutter, and the checkpoint metadata inspector"
+              alt="VeraTracer Desktop showing the explorer, VeraScript editor with a checkpoint range selected in the gutter, and the checkpoint metadata inspector"
               width={2784}
               height={1824}
               priority={false}
@@ -66,6 +68,16 @@ export function InterfaceSection() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal delay={0.3}>
+          <Link
+            href="/docs/interface"
+            className="group mt-10 inline-flex items-center gap-2 text-sm font-medium text-brand-blue"
+          >
+            Take the full interface tour
+            <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
+        </Reveal>
       </div>
     </section>
   );
