@@ -1,0 +1,93 @@
+# VeraTracer site — pending work
+
+Running list of what still needs building, and what will need changing as the
+product ships. Kept short on purpose; delete lines as they land.
+
+---
+
+## Needs your input (blocked on facts I can't verify)
+
+- [ ] **Signup is not wired.** `/signup` collects name + email and both SSO
+      buttons are inert — no accounts backend exists. Page is `noindex`.
+- [ ] **Stat-strip numbers were replaced with facts, not benchmarks.** The old
+      "0.4s median query, 40M rows" was invented. If you get real benchmark
+      figures, `stat-strip.tsx` is where they go.
+- [ ] **Contact addresses are invented.** `hello@`, `support@`, `security@veratracer.com`
+      in `src/lib/site.ts` are conventional guesses, as is the domain itself.
+      Mail silently goes nowhere if wrong.
+- [ ] **Changelog dates are inferred.** `0.2.0` / "August 2026" came from
+      `package.json` and the `2026-08-06` status line in the app repo's
+      `PLAN-ide.md`. Correct if the real release dates differ.
+- [ ] **Copyright holder.** Footer says `© 2026 VeraTracer`; if NML is the legal
+      entity this should probably be `© 2026 NML`.
+- [ ] **Trademark.** Currently `VeraTracer™ is a trademark of NML.` Switch to ®
+      only once a registration is actually granted (`TRADEMARK_LINE` in
+      `src/lib/site.ts`).
+- [ ] **Launch date** is hardcoded to 13 Dec 2026 in `src/lib/launch.ts`.
+
+---
+
+## Not wired up (UI exists, no backend)
+
+- [ ] **Notify form** (`notify-form.tsx`) — promises "we'll email you when it
+      ships" but discards the address. Either wire the POST or soften the copy
+      before launch. This one makes a promise to real visitors.
+- [ ] **Contact form** (`contact-form.tsx`) — honest about being unconnected in
+      its success state, but still needs an inbox.
+- [ ] **Login** (`login-form.tsx`) — email/password and both SSO buttons are
+      inert. No auth backend exists. Page is `noindex` for now.
+- [ ] "Request access" and "Forgot?" both point at `/contact` as a placeholder.
+
+---
+
+## Content gaps
+
+- [ ] **Connectors** has no page — the platform card links to `/docs`. Needs a
+      real page once the connector model is decided.
+- [ ] **Docs**: no page yet for the command builder, Table Mode, search, or the
+      profile tables panel.
+- [ ] **Full Screen / Close Window** shortcuts are deliberately omitted from
+      `/docs/shortcuts` — their accelerators come from Tauri's predefined menu
+      items and I couldn't confirm them per-platform.
+- [ ] `⌘F` find/replace on the shortcuts page is inferred from
+      `@codemirror/search` defaults, not from the app's menu. Verify.
+- [ ] About page's status table needs updating the moment cloud or connectors ship.
+
+---
+
+## Assets
+
+- [ ] **No `apple-icon.png`.** `icon.svg` covers every modern browser, but iOS
+      "Add to Home Screen" wants a PNG. No SVG rasteriser on the build machine —
+      export a 180×180 from the original AI/EPS, or generate via `next/og`.
+- [ ] **Logo source oddity**: the file is named `Vera_Standalone White` but its
+      fill is `#000000`. If a true reversed/white variant exists, use it for the
+      mark inside the dark CTA band.
+- [ ] `app-screenshot.png` is 2784×1824 and unoptimised. Fine via `next/image`,
+      but worth a smaller source.
+
+---
+
+## Known technical notes
+
+- [ ] **`git-graph.tsx` renders statically, by design.** Framer's `whileInView`
+      does not fire reliably on SVG `<path>` (IntersectionObserver on SVG
+      geometry), which left every lane stuck at `pathLength: 0` — invisible.
+      Animation there is now CSS-driven. Don't reintroduce `motion.path`.
+- [ ] **Animating `pathLength` overwrites `stroke-dasharray`.** The discarded
+      lane must stay visibly dashed, so it fades rather than draws.
+- [ ] The `-z-10` gradient trick in `platform-cta.tsx` breaks if that section
+      ever gets a background — white text went invisible on white once already.
+- [ ] Marketing sections still use framer `whileInView` and are fine; the
+      problem is specific to SVG children.
+
+---
+
+## Nice to have
+
+- [ ] Real OG / social preview images per route.
+- [ ] `sitemap.ts` and `robots.ts`.
+- [ ] Analytics.
+- [ ] Dark mode for the site itself (the desktop app has one; the site is
+      light-only, and the palette is already tokenised so it's mostly a
+      `:root` override).

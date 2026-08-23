@@ -60,10 +60,10 @@ export default function LoginPage() {
           <p className="mt-6 text-center text-[13.5px] text-brand-muted">
             Don&apos;t have an account?{" "}
             <Link
-              href="/contact"
+              href="/signup"
               className="font-medium text-brand-blue underline underline-offset-2"
             >
-              Request access
+              Sign up
             </Link>
           </p>
 

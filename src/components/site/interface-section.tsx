@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "./reveal";
+import { TableMode } from "./table-mode";
 
 const callouts = [
   {
@@ -40,17 +41,13 @@ export function InterfaceSection() {
 
         <Reveal delay={0.1}>
           <div className="relative">
-            <div
-              aria-hidden
-              className="absolute -inset-8 -z-10 rounded-[44px] bg-gradient-to-br from-brand-blue/10 via-brand-indigo/6 to-transparent blur-3xl"
-            />
             <Image
               src="/app-screenshot.png"
               alt="VeraTracer Desktop showing the explorer, VeraScript editor with a checkpoint range selected in the gutter, and the checkpoint metadata inspector"
-              width={2784}
-              height={1824}
+              width={2560}
+              height={1600}
               priority={false}
-              className="w-full rounded-2xl"
+              className="w-full rounded-xl border border-brand-line"
               sizes="(max-width: 768px) 100vw, 1100px"
             />
           </div>
@@ -68,6 +65,20 @@ export function InterfaceSection() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal delay={0.2}>
+          <div className="mt-16">
+            <h3 className="mb-2 font-heading text-xl font-semibold">
+              Table mode: command it, don&apos;t type it
+            </h3>
+            <p className="mb-6 max-w-xl text-pretty text-[15px] leading-relaxed text-brand-muted">
+              Build a workflow from the results table and VeraTracer writes the
+              VeraScript for you. The file stays the source of truth, so
+              anything you click can still be edited by hand afterwards.
+            </p>
+            <TableMode />
+          </div>
+        </Reveal>
 
         <Reveal delay={0.3}>
           <Link

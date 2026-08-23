@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { GitGraph } from "./git-graph";
+import { ReversingWord } from "./reversing-word";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -31,7 +32,7 @@ export function PlatformHero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.18, ease: EASE }}
             >
-              kept, branchable, reversible.
+              kept, branchable, <ReversingWord word="reversible" />.
             </motion.span>
           </h1>
 

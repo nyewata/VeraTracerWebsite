@@ -82,8 +82,8 @@ export default function InterfacePage() {
         <Image
           src="/app-screenshot.png"
           alt="VeraTracer Desktop with the activity bar and explorer on the left, the VeraScript editor and its checkpoint gutter in the centre, the checkpoint metadata inspector on the right, and the results panel below."
-          width={2784}
-          height={1824}
+          width={2560}
+          height={1600}
           className="w-full"
           sizes="(max-width: 768px) 100vw, 720px"
         />

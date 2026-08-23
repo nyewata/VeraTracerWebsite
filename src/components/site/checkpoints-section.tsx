@@ -2,7 +2,7 @@
 
 import { GitBranch, History, Save } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "./reveal";
-import { GitGraph } from "./git-graph";
+import { CheckpointDemo } from "./checkpoint-demo";
 
 const features = [
   {
@@ -42,21 +42,7 @@ export function CheckpointsSection() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="overflow-hidden rounded-2xl border border-brand-line bg-white shadow-[0_10px_40px_rgba(11,31,63,0.06)]">
-            <div className="flex items-center justify-between border-b border-brand-line px-5 py-3.5">
-              <span className="font-mono text-[11.5px] font-semibold uppercase tracking-[0.09em] text-brand-muted">
-                analysis.verascript · checkpoint graph
-              </span>
-              <span className="font-mono text-[11.5px] text-brand-muted-2">
-                4 branches · 11 checkpoints
-              </span>
-            </div>
-            <div className="overflow-x-auto py-3">
-              <div className="min-w-[520px]">
-                <GitGraph />
-              </div>
-            </div>
-          </div>
+          <CheckpointDemo />
         </Reveal>
 
         <Stagger className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-brand-line bg-brand-line md:grid-cols-3">

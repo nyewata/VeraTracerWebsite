@@ -14,7 +14,7 @@ const CORNER = 8;
  */
 const LANE_COLOR = ["#1D5FE0", "#047857", "#C2410C", "#881337"];
 
-type Row = {
+export type Row = {
   lane: 0 | 1 | 2 | 3;
   line: string;
   label: string;
@@ -25,7 +25,7 @@ type Row = {
   badge?: { text: string; tone: "main" | "cohort" | "region" | "discarded" };
 };
 
-const rows: Row[] = [
+export const rows: Row[] = [
   // main — L4-L7. Every branch forks off cleaned_v2 (L6) and writes its own
   // L7 onward, replacing main's export with its own continuation.
   { lane: 0, line: "L4", label: "Load data as raw" },
@@ -87,6 +87,11 @@ const badgeTone = {
 
 const rowY = (i: number) => ROW_H / 2 + i * ROW_H;
 
+/** First row belonging to each lane — a lane's line reveals with its first node. */
+const laneStart = [0, 1, 2, 3].map((lane) =>
+  rows.findIndex((r) => r.lane === lane),
+);
+
 /** Where each lane leaves its parent, and where each lane ends. */
 const FORK_MAIN = 2; // cleaned_v2 → cohort_test and pricing_test
 const FORK_COHORT = 5; // cohort_test's last value → region_split
@@ -101,8 +106,20 @@ function branch(fromX: number, toX: number, forkRow: number, tipRow: number) {
   return `M ${fromX} ${y} H ${toX - CORNER} Q ${toX} ${y} ${toX} ${y + CORNER} V ${rowY(tipRow)}`;
 }
 
-export function GitGraph() {
+export function GitGraph({
+  revealed,
+  selected,
+  onSelectRow,
+}: {
+  revealed?: number;
+  /** Row index whose checkpoint is currently shown in the editor. */
+  selected?: number;
+  /** When provided, rows become buttons that jump the editor to that step. */
+  onSelectRow?: (index: number) => void;
+} = {}) {
   const height = rows.length * ROW_H;
+  // undefined = show everything (the static case on marketing pages)
+  const shown = revealed ?? rows.length;
 
   const mainPath = `M ${LANE_X[0]} ${rowY(0)} V ${rowY(MAIN_TIP)}`;
   const cohortPath = branch(LANE_X[0], LANE_X[1], FORK_MAIN, COHORT_TIP);
@@ -113,49 +130,68 @@ export function GitGraph() {
     <div className="relative">
       <svg
         aria-hidden
-        className="pointer-events-none absolute left-0 top-0"
+        // z-10 keeps the lanes above the rows. The rows carry a transform,
+        // which creates a stacking context, so their hover background would
+        // otherwise paint over the graph and slice the lines apart.
+        className="pointer-events-none absolute left-0 top-0 z-10"
         width={GRAPH_W}
         height={height}
         viewBox={`0 0 ${GRAPH_W} ${height}`}
         fill="none"
       >
-        <path
-          d={mainPath}
-          stroke={LANE_COLOR[0]}
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <path
-          d={cohortPath}
-          stroke={LANE_COLOR[1]}
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <path
-          d={regionPath}
-          stroke={LANE_COLOR[2]}
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        {/* Animating `pathLength` would overwrite stroke-dasharray, which is
-            how framer draws the line in. This lane needs to stay visibly
-            dashed, so it fades in instead of drawing. */}
-        <path
-          d={discardPath}
-          stroke={LANE_COLOR[3]}
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeDasharray="4 5"
-        />
+        {shown > laneStart[0] && (
+          <path
+            d={mainPath}
+            stroke={LANE_COLOR[0]}
+            strokeWidth="2"
+            strokeLinecap="round"
+            pathLength={1}
+            className="draw-line"
+          />
+        )}
+        {shown > laneStart[1] && (
+          <path
+            d={cohortPath}
+            stroke={LANE_COLOR[1]}
+            strokeWidth="2"
+            strokeLinecap="round"
+            pathLength={1}
+            className="draw-line"
+          />
+        )}
+        {shown > laneStart[2] && (
+          <path
+            d={regionPath}
+            stroke={LANE_COLOR[2]}
+            strokeWidth="2"
+            strokeLinecap="round"
+            pathLength={1}
+            className="draw-line"
+          />
+        )}
+        {/* This lane must stay visibly dashed, so it cannot use the
+            dashoffset draw — it fades in instead. */}
+        {shown > laneStart[3] && (
+          <path
+            d={discardPath}
+            stroke={LANE_COLOR[3]}
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeDasharray="4 5"
+            className="fade-in-line"
+          />
+        )}
 
         {rows.map((row, i) => {
+          // Nodes are rendered conditionally rather than hidden with a style:
+          // styling the <g> proved unreliable — its inline opacity was not what
+          // the element actually computed to.
+          if (i >= shown) return null;
           const cx = LANE_X[row.lane];
           const cy = rowY(i);
           const color = LANE_COLOR[row.lane];
           return (
-            <g
-              key={`${row.line}-${row.label}`}
-              >
+            <g key={`${row.line}-${row.label}`}>
               {row.ring ? (
                 <>
                   <circle cx={cx} cy={cy} r="6.5" fill="#fff" stroke={color} strokeWidth="2.5" />
@@ -173,11 +209,32 @@ export function GitGraph() {
       </svg>
 
       <div>
-        {rows.map((row) => (
-          <div
+        {rows.map((row, i) => {
+          const isSelected = selected === i;
+          const interactive = Boolean(onSelectRow);
+          const Tag = interactive ? "button" : "div";
+          return (
+          <Tag
             key={`${row.line}-${row.label}`}
-            className="flex items-center gap-3 pr-4 transition-colors hover:bg-brand-surface-2"
-            style={{ height: ROW_H, paddingLeft: GRAPH_W }}
+            {...(interactive
+              ? {
+                  type: "button" as const,
+                  onClick: () => onSelectRow?.(i),
+                  "aria-pressed": isSelected,
+                  title: `Show ${row.label} (${row.line})`,
+                }
+              : {})}
+            className={`flex w-full items-center gap-3 pr-4 text-left ${
+              interactive ? "cursor-pointer hover:bg-brand-surface-2" : ""
+            } ${isSelected ? "bg-brand-blue/8" : ""}`}
+            style={{
+              height: ROW_H,
+              paddingLeft: GRAPH_W,
+              opacity: i < shown ? 1 : 0,
+              transform: i < shown ? "translateX(0)" : "translateX(-6px)",
+              transition: "opacity 300ms ease, transform 300ms ease, background-color 150ms ease",
+              pointerEvents: i < shown ? "auto" : "none",
+            }}
           >
             <span className="w-9 shrink-0 font-mono text-[12px] text-brand-muted-2">
               {row.line}
@@ -201,8 +258,9 @@ export function GitGraph() {
                 {row.badge.text}
               </span>
             )}
-          </div>
-        ))}
+          </Tag>
+          );
+        })}
       </div>
     </div>
   );
