@@ -1,28 +1,33 @@
-"use client";
-
-import { motion } from "framer-motion";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
-
 const ROW_H = 46;
-const LANE_X = [18, 48, 78];
-const GRAPH_W = 96;
+const LANE_X = [16, 38, 60, 82];
+const GRAPH_W = 98;
+const CORNER = 8;
 
-const LANE_COLOR = ["#286CFF", "#635BFF", "#94A3B8"];
+/**
+ * One hue per lane — blue 220°, green 163°, orange 17°, crimson 344°. Orange
+ * and crimson are the closest pair, so they are separated by lightness too
+ * (mid vs very dark) to stay apart in greyscale and for red-green CVD.
+ *
+ * All four clear 4.5:1 on white, and each drives its lane's line, node, label
+ * and badge. Colour is redundant rather than load-bearing here: lanes are also
+ * set apart by column, by the discarded lane's dashed stroke, and by badges.
+ */
+const LANE_COLOR = ["#1D5FE0", "#047857", "#C2410C", "#881337"];
 
 type Row = {
-  lane: 0 | 1 | 2;
+  lane: 0 | 1 | 2 | 3;
   line: string;
   label: string;
   /** ring node — a checkpoint or a branch tip */
   ring?: boolean;
-  muted?: boolean;
   /** emphasised row — reads as the outcome of its lane */
   strong?: boolean;
-  badge?: { text: string; tone: "blue" | "indigo" | "grey" };
+  badge?: { text: string; tone: "main" | "cohort" | "region" | "discarded" };
 };
 
 const rows: Row[] = [
+  // main — L4-L7. Every branch forks off cleaned_v2 (L6) and writes its own
+  // L7 onward, replacing main's export with its own continuation.
   { lane: 0, line: "L4", label: "Load data as raw" },
   { lane: 0, line: "L5", label: "Filter rows as active" },
   {
@@ -30,56 +35,79 @@ const rows: Row[] = [
     line: "L6",
     label: "Select fields as report",
     ring: true,
-    badge: { text: "cleaned_v2", tone: "blue" },
+    badge: { text: "cleaned_v2", tone: "main" },
   },
   {
     lane: 0,
     line: "L7",
     label: "Export report",
     ring: true,
-    badge: { text: "main", tone: "blue" },
+    badge: { text: "main", tone: "main" },
   },
-  { lane: 1, line: "L8", label: "Window 90 days" },
-  { lane: 1, line: "L9", label: "Filter cohort q3_signups" },
+
+  // cohort_test — forks from cleaned_v2, so its own numbering resumes at L7.
+  { lane: 1, line: "L7", label: "Window 90 days" },
+  { lane: 1, line: "L8", label: "Filter cohort q3_signups" },
   {
     lane: 1,
-    line: "L10",
-    label: "Result: +12% retention",
+    line: "L9",
+    label: "Export report",
     ring: true,
-    badge: { text: "cohort_test", tone: "indigo" },
+    badge: { text: "cohort_test", tone: "cohort" },
   },
-  { lane: 2, line: "L8", label: "Apply pricing_test", muted: true },
+
+  // region_split — forks from cohort_test's last value (L8), resumes at L9.
+  { lane: 2, line: "L9", label: "Split by region" },
   {
     lane: 2,
-    line: "L9",
-    label: "Discarded — rewound to cleaned_v2",
+    line: "L10",
+    label: "Export report",
     ring: true,
-    strong: true,
-    badge: { text: "pricing_test", tone: "grey" },
+    badge: { text: "region_split", tone: "region" },
+  },
+
+  // pricing_test — also forks from cleaned_v2, so it resumes at L7 too.
+  { lane: 3, line: "L7", label: "Apply pricing_test" },
+  {
+    lane: 3,
+    line: "L8",
+    label: "Export report",
+    ring: true,
+    badge: { text: "pricing_test", tone: "discarded" },
   },
 ];
 
+/** Badge tints derived from the lane colours above. */
 const badgeTone = {
-  blue: "border-brand-blue/25 bg-brand-blue/8 text-brand-blue",
-  indigo: "border-brand-indigo/25 bg-brand-indigo/8 text-brand-indigo",
-  grey: "border-brand-line bg-brand-surface-2 text-brand-muted-2",
+  main: "border-[#1D5FE0]/25 bg-[#1D5FE0]/8 text-[#1D5FE0]",
+  cohort: "border-[#047857]/25 bg-[#047857]/8 text-[#047857]",
+  region: "border-[#C2410C]/25 bg-[#C2410C]/8 text-[#C2410C]",
+  discarded: "border-[#881337]/25 bg-[#881337]/8 text-[#881337]",
 };
 
 const rowY = (i: number) => ROW_H / 2 + i * ROW_H;
 
-/** Branch point is the row every branch forks from. */
-const FORK = 2;
+/** Where each lane leaves its parent, and where each lane ends. */
+const FORK_MAIN = 2; // cleaned_v2 → cohort_test and pricing_test
+const FORK_COHORT = 5; // cohort_test's last value → region_split
 const MAIN_TIP = 3;
-const LANE1_TIP = 6;
-const LANE2_TIP = 8;
+const COHORT_TIP = 6;
+const REGION_TIP = 8;
+const DISCARD_TIP = 10;
+
+/** Run along the fork row, turn once, then straight down. */
+function branch(fromX: number, toX: number, forkRow: number, tipRow: number) {
+  const y = rowY(forkRow);
+  return `M ${fromX} ${y} H ${toX - CORNER} Q ${toX} ${y} ${toX} ${y + CORNER} V ${rowY(tipRow)}`;
+}
 
 export function GitGraph() {
   const height = rows.length * ROW_H;
 
-  // Sharp orthogonal routing: run along the fork row, turn once, then straight down.
   const mainPath = `M ${LANE_X[0]} ${rowY(0)} V ${rowY(MAIN_TIP)}`;
-  const lane1Path = `M ${LANE_X[0]} ${rowY(FORK)} H ${LANE_X[1] - 10} Q ${LANE_X[1]} ${rowY(FORK)} ${LANE_X[1]} ${rowY(FORK) + 10} V ${rowY(LANE1_TIP)}`;
-  const lane2Path = `M ${LANE_X[0]} ${rowY(FORK)} H ${LANE_X[2] - 10} Q ${LANE_X[2]} ${rowY(FORK)} ${LANE_X[2]} ${rowY(FORK) + 10} V ${rowY(LANE2_TIP)}`;
+  const cohortPath = branch(LANE_X[0], LANE_X[1], FORK_MAIN, COHORT_TIP);
+  const regionPath = branch(LANE_X[1], LANE_X[2], FORK_COHORT, REGION_TIP);
+  const discardPath = branch(LANE_X[0], LANE_X[3], FORK_MAIN, DISCARD_TIP);
 
   return (
     <div className="relative">
@@ -91,36 +119,33 @@ export function GitGraph() {
         viewBox={`0 0 ${GRAPH_W} ${height}`}
         fill="none"
       >
-        <motion.path
+        <path
           d={mainPath}
           stroke={LANE_COLOR[0]}
           strokeWidth="2"
           strokeLinecap="round"
-          initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7, ease: EASE }}
         />
-        <motion.path
-          d={lane1Path}
+        <path
+          d={cohortPath}
           stroke={LANE_COLOR[1]}
           strokeWidth="2"
           strokeLinecap="round"
-          initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7, delay: 0.35, ease: EASE }}
         />
-        <motion.path
-          d={lane2Path}
+        <path
+          d={regionPath}
           stroke={LANE_COLOR[2]}
           strokeWidth="2"
           strokeLinecap="round"
+        />
+        {/* Animating `pathLength` would overwrite stroke-dasharray, which is
+            how framer draws the line in. This lane needs to stay visibly
+            dashed, so it fades in instead of drawing. */}
+        <path
+          d={discardPath}
+          stroke={LANE_COLOR[3]}
+          strokeWidth="2"
+          strokeLinecap="round"
           strokeDasharray="4 5"
-          initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7, delay: 0.55, ease: EASE }}
         />
 
         {rows.map((row, i) => {
@@ -128,19 +153,9 @@ export function GitGraph() {
           const cy = rowY(i);
           const color = LANE_COLOR[row.lane];
           return (
-            <motion.g
+            <g
               key={`${row.line}-${row.label}`}
-              initial={{ scale: 0, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{
-                delay: 0.25 + i * 0.07,
-                type: "spring",
-                stiffness: 420,
-                damping: 20,
-              }}
-              style={{ transformOrigin: `${cx}px ${cy}px` }}
-            >
+              >
               {row.ring ? (
                 <>
                   <circle cx={cx} cy={cy} r="6.5" fill="#fff" stroke={color} strokeWidth="2.5" />
@@ -152,19 +167,15 @@ export function GitGraph() {
                   <circle cx={cx} cy={cy} r="4" fill={color} />
                 </>
               )}
-            </motion.g>
+            </g>
           );
         })}
       </svg>
 
       <div>
-        {rows.map((row, i) => (
-          <motion.div
+        {rows.map((row) => (
+          <div
             key={`${row.line}-${row.label}`}
-            initial={{ opacity: 0, x: -6 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.4, delay: 0.25 + i * 0.07, ease: EASE }}
             className="flex items-center gap-3 pr-4 transition-colors hover:bg-brand-surface-2"
             style={{ height: ROW_H, paddingLeft: GRAPH_W }}
           >
@@ -174,13 +185,12 @@ export function GitGraph() {
             <span
               className={`min-w-0 flex-1 truncate text-[14.5px] ${
                 row.strong
-                  ? "font-semibold text-foreground"
-                  : row.muted
-                    ? "text-brand-muted-2"
-                    : row.ring
-                      ? "font-medium text-foreground"
-                      : "text-brand-muted"
+                  ? "font-semibold"
+                  : row.ring
+                    ? "font-medium"
+                    : "font-normal"
               }`}
+              style={{ color: LANE_COLOR[row.lane] }}
             >
               {row.label}
             </span>
@@ -191,7 +201,7 @@ export function GitGraph() {
                 {row.badge.text}
               </span>
             )}
-          </motion.div>
+          </div>
         ))}
       </div>
     </div>

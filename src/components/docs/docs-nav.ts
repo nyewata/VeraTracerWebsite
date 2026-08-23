@@ -17,6 +17,10 @@ export const docsNav: DocsGroup[] = [
     ],
   },
   {
+    title: "Cloud",
+    links: [{ href: "/docs/hosted-runs", label: "Hosted runs" }],
+  },
+  {
     title: "Core concepts",
     links: [{ href: "/docs/checkpoints", label: "Checkpoints" }],
   },

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Cloud, Database, Monitor, Code2 } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "./reveal";
+import { LAUNCH_DATE_LONG } from "@/lib/launch";
 
 const surfaces = [
   {
@@ -13,7 +14,7 @@ const surfaces = [
     body: "A native workspace for writing, inspecting and running VeraScript. Checkpoint gutter, branch history, results, profile tables and console in one window.",
     href: "/desktop",
     cta: "Explore Desktop",
-    status: "Available for macOS, Windows and Linux",
+    status: `macOS ${LAUNCH_DATE_LONG} · Windows and Linux to follow`,
   },
   {
     id: "verascript",
@@ -31,7 +32,7 @@ const surfaces = [
     eyebrow: "Cloud",
     title: "Hosted runs",
     body: "Push a workflow off your laptop and run it on shared infrastructure — same script, same checkpoints, without tying up your machine.",
-    href: "/docs",
+    href: "/docs/hosted-runs",
     cta: "See how runs work",
     status: "In development",
   },

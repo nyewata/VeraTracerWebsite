@@ -93,7 +93,7 @@ export function PlatformHero() {
                 analysis.verascript · checkpoint graph
               </span>
               <span className="font-mono text-[11.5px] text-brand-muted-2">
-                3 branches · 9 checkpoints
+                4 branches · 11 checkpoints
               </span>
             </div>
             <div className="overflow-x-auto py-3">

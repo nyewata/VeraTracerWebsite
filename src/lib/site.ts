@@ -11,3 +11,12 @@ export const CONTACT_EMAIL = {
 } as const;
 
 export const CURRENT_VERSION = "0.2.0";
+
+export const COMPANY_NAME = "NML";
+
+/**
+ * ™ asserts a claim to the mark; ® would assert a *granted* registration and
+ * is only lawful once one exists. Change this to "VeraTracer® is a registered
+ * trademark of NML." if and when the registration is granted.
+ */
+export const TRADEMARK_LINE = `VeraTracer™ is a trademark of ${COMPANY_NAME}.`;

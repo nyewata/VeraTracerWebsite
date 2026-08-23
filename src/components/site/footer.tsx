@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { VeraLogo } from "./vera-logo";
+import { TRADEMARK_LINE } from "@/lib/site";
 
 const columns = [
   {
@@ -7,7 +8,7 @@ const columns = [
     links: [
       { href: "/desktop", label: "VeraTracer Desktop" },
       { href: "/platform", label: "Sign in" },
-      { href: "/#cloud", label: "Cloud runs" },
+      { href: "/docs/hosted-runs", label: "Cloud runs" },
       { href: "/#connectors", label: "Connectors" },
     ],
   },
@@ -106,7 +107,7 @@ export function Footer({ footnotes }: { footnotes?: Footnote[] }) {
         }`}
       >
         <span>© 2026 VeraTracer. All rights reserved.</span>
-        <span className="font-mono">VERA® is a registered trademark.</span>
+        <span className="font-mono">{TRADEMARK_LINE}</span>
       </div>
     </footer>
   );

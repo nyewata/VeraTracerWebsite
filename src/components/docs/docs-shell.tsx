@@ -15,6 +15,7 @@ import {
 import { VeraLogo } from "@/components/site/vera-logo";
 import { DocsSidebar } from "./docs-sidebar";
 import { docsOrder } from "./docs-nav";
+import { TRADEMARK_LINE } from "@/lib/site";
 
 export function DocsShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -138,7 +139,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
       <footer className="border-t border-brand-line py-8">
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-5 text-[12.5px] text-brand-muted-2">
           <span>© 2026 VeraTracer. All rights reserved.</span>
-          <span className="font-mono">VERA® is a registered trademark.</span>
+          <span className="font-mono">{TRADEMARK_LINE}</span>
         </div>
       </footer>
     </div>
