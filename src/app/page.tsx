@@ -2,18 +2,12 @@ import Link from "next/link";
 import { AmbientBackground } from "@/components/site/ambient-background";
 import { CursorGlow } from "@/components/site/cursor-glow";
 import { Footer } from "@/components/site/footer";
-import { Nav } from "@/components/site/nav";
+import { Nav, siteLinks } from "@/components/site/nav";
 import { PlatformCta } from "@/components/site/platform-cta";
 import { PlatformHero } from "@/components/site/platform-hero";
 import { PlatformSurfaces } from "@/components/site/platform-surfaces";
 import { VeraScriptSection } from "@/components/site/verascript-section";
 import { LAUNCH_DATE_LONG } from "@/lib/launch";
-
-const links = [
-  { href: "/platform", label: "Platform" },
-  { href: "/desktop", label: "Desktop" },
-  { href: "/docs", label: "Docs" },
-];
 
 const footnotes = [
   {
@@ -41,7 +35,7 @@ export default function Home() {
       <AmbientBackground />
       <CursorGlow />
       <div className="relative z-20">
-        <Nav links={links} />
+        <Nav links={siteLinks} />
         <main>
           <PlatformHero />
           <PlatformSurfaces />

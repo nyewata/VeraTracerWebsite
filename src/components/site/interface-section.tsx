@@ -23,7 +23,7 @@ const callouts = [
 
 export function InterfaceSection() {
   return (
-    <section id="interface" className="bg-white py-24 md:py-32">
+    <section id="interface" className="bg-white py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-5">
         <Reveal className="mb-14 max-w-xl">
           <span className="mb-3.5 block font-mono text-xs uppercase tracking-[0.08em] text-brand-blue">

@@ -24,7 +24,7 @@ const features = [
 
 export function CheckpointsSection() {
   return (
-    <section id="checkpoints" className="bg-brand-bg-2 py-24 md:py-32">
+    <section id="checkpoints" className="bg-brand-bg-2 py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-5">
         <Reveal className="mb-14 max-w-xl">
           <span className="mb-3.5 block font-mono text-xs uppercase tracking-[0.08em] text-brand-blue">

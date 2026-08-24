@@ -127,11 +127,11 @@ export function SignupForm() {
 
         <p className="text-center text-[11.5px] leading-relaxed text-brand-muted-2">
           By continuing you agree to the{" "}
-          <Link href="#" className="underline underline-offset-2">
+          <Link href="/terms" className="underline underline-offset-2">
             terms
           </Link>{" "}
           and{" "}
-          <Link href="#" className="underline underline-offset-2">
+          <Link href="/privacy" className="underline underline-offset-2">
             privacy policy
           </Link>
           .

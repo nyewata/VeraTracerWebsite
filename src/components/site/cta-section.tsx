@@ -7,7 +7,7 @@ import { LAUNCH_DATE_LONG, LAUNCH_DATE_SHORT } from "@/lib/launch";
 
 export function CtaSection() {
   return (
-    <section id="download" className="py-24 md:py-32">
+    <section id="download" className="py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-5">
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl px-6 py-16 text-center md:px-14 md:py-20">

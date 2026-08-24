@@ -1,50 +1,68 @@
+"use client";
+
 import Link from "next/link";
 import { VeraLogo } from "./vera-logo";
 import { TRADEMARK_LINE } from "@/lib/site";
-
-const columns = [
-  {
-    title: "Platform",
-    links: [
-      { href: "/desktop", label: "VeraTracer Desktop" },
-      { href: "/platform", label: "Sign in" },
-      { href: "/docs/hosted-runs", label: "Cloud runs" },
-      { href: "/#connectors", label: "Connectors" },
-    ],
-  },
-  {
-    title: "Learn",
-    links: [
-      { href: "/docs", label: "Documentation" },
-      { href: "/docs/getting-started", label: "Getting started" },
-      { href: "/docs/checkpoints", label: "Checkpoints" },
-      { href: "/docs/verascript", label: "VeraScript" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { href: "/about", label: "About" },
-      { href: "/changelog", label: "Changelog" },
-      { href: "/contact", label: "Contact" },
-    ],
-  },
-];
+import { useT } from "@/components/i18n/locale-provider";
+import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 
 export type Footnote = { id: string; children: React.ReactNode };
 
 export function Footer({ footnotes }: { footnotes?: Footnote[] }) {
+  const t = useT();
+
+  // Labels come from the dictionary; hrefs never do.
+  const columns = [
+    {
+      title: t.footer.product,
+      links: [
+        { href: "/desktop", label: t.footer.veraTracerDesktop },
+        { href: "/pricing", label: t.nav.pricing },
+        { href: "/platform", label: t.footer.signIn },
+        { href: "/docs/hosted-runs", label: t.footer.cloudRuns },
+        { href: "/#connectors", label: t.footer.connectors },
+      ],
+    },
+    {
+      title: t.footer.learn,
+      links: [
+        { href: "/docs", label: t.footer.documentation },
+        { href: "/docs/getting-started", label: t.footer.gettingStarted },
+        { href: "/docs/tutorial", label: t.footer.workedExample },
+        { href: "/vs/notebooks", label: t.footer.vsNotebooks },
+        { href: "/docs/checkpoints", label: t.footer.checkpoints },
+        { href: "/docs/verascript", label: t.footer.veraScript },
+      ],
+    },
+    {
+      title: t.footer.company,
+      links: [
+        { href: "/about", label: t.footer.about },
+        { href: "/changelog", label: t.footer.changelog },
+        { href: "/contact", label: t.footer.contact },
+      ],
+    },
+    {
+      title: t.footer.legal,
+      links: [
+        { href: "/security", label: t.footer.security },
+        { href: "/privacy", label: t.footer.privacy },
+        { href: "/terms", label: t.footer.terms },
+      ],
+    },
+  ];
+
   return (
     <footer className="border-t border-brand-line bg-white py-14">
       <div className="mx-auto flex max-w-6xl flex-wrap items-start justify-between gap-10 px-5">
         <div>
           <VeraLogo className="text-base" />
           <p className="mt-3 max-w-[220px] text-[13px] text-brand-muted-2">
-            Analysis you can rewind.
+            {t.footer.tagline}
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-16">
+        <div className="flex flex-wrap gap-x-14 gap-y-8">
           {columns.map((col) => (
             <div key={col.title}>
               <h5 className="mb-3.5 font-mono text-[11px] uppercase tracking-[0.06em] text-brand-muted-2">
@@ -67,11 +85,11 @@ export function Footer({ footnotes }: { footnotes?: Footnote[] }) {
       {footnotes && footnotes.length > 0 && (
         <section
           id="footnotes"
-          aria-label="Footnotes"
+          aria-label={t.footer.notes}
           className="mx-auto mt-12 max-w-6xl scroll-mt-6 border-t border-brand-line px-5 pt-6"
         >
           <h2 className="mb-3 font-mono text-[11px] uppercase tracking-[0.06em] text-brand-muted-2">
-            Notes
+            {t.footer.notes}
           </h2>
           <ol className="flex flex-col gap-2">
             {footnotes.map((note, i) => (
@@ -87,7 +105,7 @@ export function Footer({ footnotes }: { footnotes?: Footnote[] }) {
                   {note.children}{" "}
                   <a
                     href={`#fnref-${i + 1}`}
-                    aria-label={`Back to reference ${i + 1}`}
+                    aria-label={`${t.footer.backToReference} ${i + 1}`}
                     className="text-brand-blue transition-colors hover:text-brand-indigo"
                   >
                     ↩
@@ -100,14 +118,20 @@ export function Footer({ footnotes }: { footnotes?: Footnote[] }) {
       )}
 
       <div
-        className={`mx-auto flex max-w-6xl flex-wrap justify-between gap-2.5 px-5 text-[12.5px] text-brand-muted-2 ${
+        className={`mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 text-[12.5px] text-brand-muted-2 ${
           footnotes && footnotes.length > 0
             ? "mt-8"
             : "mt-12 border-t border-brand-line pt-6"
         }`}
       >
-        <span>© 2026 VeraTracer. All rights reserved.</span>
-        <span className="font-mono">{TRADEMARK_LINE}</span>
+        <span>© 2026 VeraTracer. {t.footer.rights}</span>
+
+        {/* Trademark line and the switcher share the bottom right, switcher
+            last so it is the final element in the footer. */}
+        <div className="flex flex-wrap items-center gap-4">
+          <span className="font-mono">{TRADEMARK_LINE}</span>
+          <LanguageSwitcher />
+        </div>
       </div>
     </footer>
   );

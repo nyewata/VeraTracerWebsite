@@ -13,19 +13,34 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { VeraLogo } from "./vera-logo";
+import { useT } from "@/components/i18n/locale-provider";
 
-export type NavLink = { href: string; label: string };
+export type NavLink = { href: string; labelKey?: keyof ReturnType<typeof useT>["nav"]; label?: string };
+
+/**
+ * The primary nav, shared by every page so it cannot drift per route.
+ * Entries carry a dictionary key rather than a literal, so they translate.
+ */
+export const siteLinks: NavLink[] = [
+  { href: "/platform", labelKey: "platform" },
+  { href: "/desktop", labelKey: "desktop" },
+  { href: "/pricing", labelKey: "pricing" },
+  { href: "/docs", labelKey: "docs" },
+];
 
 export function Nav({
   links,
-  cta = { href: "/desktop", label: "Get Desktop" },
+  cta,
   suffix,
 }: {
   links: NavLink[];
   cta?: NavLink;
   suffix?: string;
 }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
+  const labelOf = (l: NavLink) => l.label ?? (l.labelKey ? t.nav[l.labelKey] : "");
+  const action: NavLink = cta ?? { href: "/desktop", labelKey: "getDesktop" };
 
   return (
     <motion.nav
@@ -46,18 +61,18 @@ export function Nav({
               href={link.href}
               className="group relative transition-colors hover:text-foreground"
             >
-              {link.label}
+              {labelOf(link)}
               <span className="absolute -bottom-1 left-0 h-px w-0 bg-brand-blue transition-all duration-300 group-hover:w-full" />
             </Link>
           ))}
         </div>
 
         <Link
-          href={cta.href}
+          href={action.href}
           className="group relative hidden items-center gap-2 overflow-hidden rounded-full bg-white px-5 py-2.5 text-sm font-medium text-brand-blue shadow-[0_4px_16px_rgba(11,31,63,0.10)] ring-1 ring-brand-line transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(11,31,63,0.14)] md:inline-flex"
         >
           <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-brand-blue/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-          <span className="relative">{cta.label}</span>
+          <span className="relative">{labelOf(action)}</span>
           <ArrowRight className="relative size-4 transition-transform duration-300 group-hover:translate-x-1" />
         </Link>
 
@@ -67,7 +82,7 @@ export function Nav({
               variant="ghost"
               size="icon"
               className="md:hidden text-foreground hover:bg-brand-surface-2"
-              aria-label="Open menu"
+              aria-label={t.nav.openMenu}
             >
               <Menu className="size-5" />
             </Button>
@@ -84,7 +99,7 @@ export function Nav({
                 variant="ghost"
                 size="icon"
                 onClick={() => setOpen(false)}
-                aria-label="Close menu"
+                aria-label={t.nav.closeMenu}
               >
                 <X className="size-5" />
               </Button>
@@ -97,15 +112,15 @@ export function Nav({
                   onClick={() => setOpen(false)}
                   className="rounded-lg px-3 py-3 text-base text-brand-muted transition-colors hover:bg-brand-surface-2 hover:text-foreground"
                 >
-                  {link.label}
+                  {labelOf(link)}
                 </Link>
               ))}
               <Link
-                href={cta.href}
+                href={action.href}
                 onClick={() => setOpen(false)}
                 className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-brand-blue px-5 py-3 text-sm font-medium text-white"
               >
-                {cta.label}
+                {labelOf(action)}
                 <ArrowRight className="size-4" />
               </Link>
             </div>

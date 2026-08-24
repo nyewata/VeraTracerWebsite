@@ -9,7 +9,6 @@ import { InterfaceSection } from "@/components/site/interface-section";
 import { Nav } from "@/components/site/nav";
 import { NotifySection } from "@/components/site/notify-section";
 import { SpeedSection } from "@/components/site/speed-section";
-import { StatStrip } from "@/components/site/stat-strip";
 
 export const metadata: Metadata = {
   title: "VeraTracer Desktop",
@@ -21,7 +20,8 @@ const links = [
   // { href: "#speed", label: "Speed" },
   // { href: "#checkpoints", label: "Checkpoints" },
   { href: "/docs/interface", label: "Interface" },
-  { href: "/docs", label: "Docs" },
+  { href: "/pricing", labelKey: "pricing" as const },
+  { href: "/docs", labelKey: "docs" as const },
 ];
 
 export default function DesktopPage() {
@@ -33,11 +33,10 @@ export default function DesktopPage() {
         <Nav
           links={links}
           suffix="Desktop"
-          cta={{ href: "#download", label: "Download" }}
+          cta={{ href: "#download", labelKey: "download" }}
         />
         <main>
           <Hero />
-          <StatStrip />
           <SpeedSection />
           <CheckpointsSection />
           <InterfaceSection />

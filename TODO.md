@@ -7,6 +7,14 @@ product ships. Kept short on purpose; delete lines as they land.
 
 ## Needs your input (blocked on facts I can't verify)
 
+- [ ] **Legal pages need a lawyer.** `/terms` and `/privacy` are drafts written
+      to describe what the product actually does. The liability cap, governing
+      law (England & Wales) and the £100 figure in terms §8 are placeholders
+      that need review before you rely on them. `POLICY_UPDATED` in
+      `src/lib/legal.ts` is the single date field.
+- [ ] **Security page claims are build-specific.** `/security` quotes the CSP
+      and Tauri permission set verbatim from the app repo as of today. If those
+      change, the page becomes wrong — worth a check at release.
 - [ ] **Signup is not wired.** `/signup` collects name + email and both SSO
       buttons are inert — no accounts backend exists. Page is `noindex`.
 - [ ] **Stat-strip numbers were replaced with facts, not benchmarks.** The old
@@ -39,6 +47,53 @@ product ships. Kept short on purpose; delete lines as they land.
 - [ ] "Request access" and "Forgot?" both point at `/contact` as a placeholder.
 
 ---
+
+## Localization
+
+Infrastructure is in (`src/lib/i18n.ts`, `src/locales/*`, `LocaleProvider`,
+footer switcher). **Only shared chrome is translated** — nav, footer, switcher.
+
+- [ ] **Swahili needs a native-speaker review.** I wrote the chrome strings in
+      `src/locales/sw-TZ.ts`. They are literal and reasonable, but tone and
+      terminology choices (e.g. "Jukwaa" for Platform, "Vituo vya ukaguzi" for
+      Checkpoints) should be confirmed by someone who writes Swahili
+      professionally.
+- [ ] **Page bodies are still English in both locales.** Marketing copy, docs
+      and legal pages are not translated. Legal especially must not be machine
+      translated — a mistranslated liability or governing-law clause is worse
+      than an English-only page.
+- [ ] **No `/sw-TZ/` URLs yet.** Locale is client-side (localStorage) so the
+      site stays fully static. Once page content is actually translated, move
+      to `src/app/[locale]/…` for real per-locale URLs and SEO. All lookups
+      already go through `useT()`, so that change touches routing only.
+- [ ] **`<html lang>` is corrected on the client**, not server-rendered. Fine
+      for users, not ideal for crawlers — resolved by the `[locale]` move above.
+- [ ] No locale auto-detection from `Accept-Language` or geography; default is
+      always `en-US` until the visitor chooses.
+
+## Content ideas not yet built
+
+Ranked. Items 1–4 of the original list are done (`/vs/notebooks`,
+`/docs/tutorial`, `/security`, `/terms` + `/privacy`).
+
+- [ ] **Roadmap page** — there is a changelog (backwards) and nothing forwards,
+      while much of the platform is "in development". Would give Cloud and
+      Connectors somewhere to point other than a docs page.
+- [ ] **Use cases / who it's for** — the site never says whether this is aimed
+      at analysts, data scientists or analytics engineers. Two or three
+      concrete scenarios would beat another feature list.
+- [ ] **Blog** — the checkpoint idea is under-explained and is the only
+      realistic pre-launch SEO route. Candidates: "Why notebooks lose your
+      work", "Checkpoints aren't caching", "Building a real IDE with Tauri".
+- [ ] **More comparison pages** — `/vs/dbt`, `/vs/python-scripts`, following
+      the same honest structure as `/vs/notebooks`.
+- [ ] **Migration guide** — "coming from pandas/notebooks", how existing work
+      gets in.
+- [ ] **Site-wide FAQ** — the pricing FAQ is currently doing work it shouldn't.
+- [ ] **Status page** — only once Cloud actually exists.
+
+Deliberately **not** doing while pre-launch: testimonials, "trusted by" logos,
+case studies, benchmark figures. All would have to be invented.
 
 ## Content gaps
 

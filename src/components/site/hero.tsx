@@ -18,7 +18,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function Hero() {
   return (
-    <header className="relative overflow-hidden pt-16 pb-24 md:pt-24 md:pb-32">
+    <header className="relative overflow-hidden pt-16 md:pt-24">
       <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 px-5 md:grid-cols-[1.05fr_0.95fr] md:gap-12">
         <div>
           <h1 className="mb-6 font-heading text-[clamp(36px,4.5vw,56px)] font-semibold leading-[1.06] tracking-tight">

@@ -13,6 +13,8 @@ export const CONTACT_EMAIL = {
 export const CURRENT_VERSION = "0.2.0";
 
 export const COMPANY_NAME = "NML";
+/** Where the company is registered — drives the governing-law clause. */
+export const JURISDICTION = "Tanzania";
 
 /**
  * ™ asserts a claim to the mark; ® would assert a *granted* registration and

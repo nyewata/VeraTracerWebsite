@@ -42,6 +42,12 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
               Desktop
             </Link>
             <Link
+              href="/pricing"
+              className="hidden text-sm text-brand-muted transition-colors hover:text-foreground sm:block"
+            >
+              Pricing
+            </Link>
+            <Link
               href="/platform"
               className="hidden text-sm text-brand-muted transition-colors hover:text-foreground sm:block"
             >

@@ -7,6 +7,7 @@ export const docsNav: DocsGroup[] = [
     links: [
       { href: "/docs", label: "Introduction" },
       { href: "/docs/getting-started", label: "Getting started" },
+      { href: "/docs/tutorial", label: "Worked example" },
     ],
   },
   {
