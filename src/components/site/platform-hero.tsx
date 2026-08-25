@@ -1,12 +1,8 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { GitGraph } from "./git-graph";
 import { ReversingWord } from "./reversing-word";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { rise } from "@/lib/rise";
 
 export function PlatformHero() {
   return (
@@ -14,33 +10,24 @@ export function PlatformHero() {
       <div className="relative z-10 mx-auto max-w-6xl px-5">
         <div className="mx-auto max-w-3xl text-center">
           <h1 className="mb-6 text-balance font-heading text-[clamp(36px,4.6vw,58px)] font-semibold leading-[1.06] tracking-tight">
-            <motion.span
-              className="block"
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.05, ease: EASE }}
-            >
+            <span className="block animate-rise-in" style={rise(24, 0.05)}>
               Every step of your analysis,
-            </motion.span>
-            <motion.span
-              className="block bg-clip-text text-transparent"
+            </span>
+            <span
+              className="block animate-rise-in bg-clip-text text-transparent"
               style={{
                 backgroundImage:
                   "linear-gradient(90deg, #3B82F6 0%, #286CFF 45%, #635BFF 85%, #4F46E5 100%)",
+                ...rise(24, 0.18),
               }}
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.18, ease: EASE }}
             >
               kept, branchable, <ReversingWord word="reversible" />.
-            </motion.span>
+            </span>
           </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.32, ease: EASE }}
-            className="mx-auto mb-9 max-w-xl text-pretty text-lg leading-relaxed text-brand-muted"
+          <p
+            style={rise(16, 0.32, 0.6)}
+            className="mx-auto mb-9 max-w-xl animate-rise-in text-pretty text-lg leading-relaxed text-brand-muted"
           >
             VeraTracer is a checkpoint-based platform for data work. Write
             workflows in VeraScript, run them on your machine or in the cloud
@@ -53,13 +40,11 @@ export function PlatformHero() {
               1
             </a>
             , and return to any point in the run without recomputing the rest.
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.44, ease: EASE }}
-            className="flex flex-wrap justify-center gap-3.5"
+          <div
+            style={rise(16, 0.44, 0.6)}
+            className="flex animate-rise-in flex-wrap justify-center gap-3.5"
           >
             <Link
               href="/desktop"
@@ -75,14 +60,12 @@ export function PlatformHero() {
             >
               Read the docs
             </Link>
-          </motion.div>
+          </div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5, ease: EASE }}
-          className="relative mx-auto mt-16 max-w-3xl"
+        <div
+          style={rise(28, 0.5, 0.8)}
+          className="relative mx-auto mt-16 max-w-3xl animate-rise-in"
         >
           <div
             aria-hidden
@@ -103,7 +86,7 @@ export function PlatformHero() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </header>
   );

@@ -1,11 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { CheckpointTimeline, GutterTrack } from "./checkpoint-timeline";
 import { AppleIcon } from "./os-icons";
 import { LAUNCH_DATE_LONG, LAUNCH_DATE_SHORT } from "@/lib/launch";
 import { TiltCard } from "./tilt-card";
+import { rise } from "@/lib/rise";
 
 const heroSteps = [
   { label: "Load data as raw", line: "L4" },
@@ -14,7 +14,6 @@ const heroSteps = [
   { label: "Export report", line: "L7" },
 ];
 
-const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function Hero() {
   return (
@@ -22,45 +21,34 @@ export function Hero() {
       <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 px-5 md:grid-cols-[1.05fr_0.95fr] md:gap-12">
         <div>
           <h1 className="mb-6 font-heading text-[clamp(36px,4.5vw,56px)] font-semibold leading-[1.06] tracking-tight">
-            <motion.span
-              className="block"
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
-            >
+            <span className="block animate-rise-in" style={rise(24, 0.1)}>
               Run the analysis.
-            </motion.span>
-            <motion.span
-              className="block bg-clip-text text-transparent"
+            </span>
+            <span
+              className="block animate-rise-in bg-clip-text text-transparent"
               style={{
                 backgroundImage:
                   "linear-gradient(90deg, #3B82F6 0%, #286CFF 45%, #635BFF 85%, #4F46E5 100%)",
+                ...rise(24, 0.22),
               }}
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.22, ease: EASE }}
             >
               Rewind the mistake.
-            </motion.span>
+            </span>
           </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.36, ease: EASE }}
-            className="mb-9 max-w-[480px] text-pretty text-lg leading-relaxed text-brand-muted"
+          <p
+            style={rise(16, 0.36, 0.6)}
+            className="mb-9 max-w-[480px] animate-rise-in text-pretty text-lg leading-relaxed text-brand-muted"
           >
             VeraTracer Desktop analyzes at full speed and checkpoints every step
             automatically — so you can branch into a new approach, compare
             results side by side, and rewind the moment a hypothesis doesn&apos;t
             hold. Nothing you&apos;ve computed is ever thrown away.
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.48, ease: EASE }}
-            className="mb-7 flex flex-wrap gap-3.5"
+          <div
+            style={rise(16, 0.48, 0.6)}
+            className="mb-7 flex animate-rise-in flex-wrap gap-3.5"
           >
             <a
               href="#notify"
@@ -80,23 +68,19 @@ export function Hero() {
             >
               See how checkpoints work
             </a>
-          </motion.div>
+          </div>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="font-mono text-[13px] text-brand-muted-2"
+          <p
+            style={rise(0, 0.6, 0.6)}
+            className="animate-rise-in font-mono text-[13px] text-brand-muted-2"
           >
             {`Launching ${LAUNCH_DATE_LONG} on macOS · Windows and Linux to follow`}
-          </motion.p>
+          </p>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: EASE }}
-          className="relative"
+        <div
+          style={rise(20, 0.3, 0.8, 0.94)}
+          className="relative animate-rise-in"
         >
           <div
             aria-hidden
@@ -118,12 +102,11 @@ export function Hero() {
                   title="analysis.verascript timeline"
                   steps={heroSteps}
                   activeIndex={3}
-                  delay={0.3}
                 />
               </div>
             </div>
           </TiltCard>
-        </motion.div>
+        </div>
       </div>
     </header>
   );

@@ -128,9 +128,12 @@ export default function PricingPage() {
             </p>
           </Reveal>
 
-          <div className="mb-16 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {tiers.map((tier, i) => (
-              <Reveal key={tier.name} delay={0.06 * i}>
+          <div
+            data-stagger=""
+            className="mb-16 grid grid-cols-1 gap-5 md:grid-cols-3"
+          >
+            {tiers.map((tier) => (
+              <Reveal key={tier.name}>
                 <div
                   className={`flex h-full flex-col rounded-2xl border bg-white p-7 ${
                     tier.highlight

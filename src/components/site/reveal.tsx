@@ -1,70 +1,42 @@
-"use client";
-
-import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
-
+/**
+ * Scroll-reveal wrappers. These ship no JavaScript at all — the animation is a
+ * CSS scroll-driven timeline (see `.reveal` in globals.css), and the base state
+ * is visible, so content is never gated on a bundle arriving. They replace the
+ * framer-motion `whileInView` variants these components used to render.
+ */
 export function Reveal({
   children,
-  delay = 0,
   y = 22,
   className,
-  once = true,
 }: {
   children: ReactNode;
-  delay?: number;
   y?: number;
   className?: string;
-  once?: boolean;
 }) {
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once, margin: "-80px" }}
-      transition={{ duration: 0.7, delay, ease: EASE }}
+    <div
+      className={className ? `reveal ${className}` : "reveal"}
+      style={{ "--rise-y": `${y}px` } as React.CSSProperties}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
-const staggerContainer: Variants = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.05,
-    },
-  },
-};
-
-const staggerItem: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
-};
-
+/** Children animate in sequence via `[data-stagger]` rules in globals.css. */
 export function Stagger({
   children,
   className,
-  once = true,
 }: {
   children: ReactNode;
   className?: string;
-  once?: boolean;
 }) {
   return (
-    <motion.div
-      className={className}
-      variants={staggerContainer}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once, margin: "-80px" }}
-    >
+    <div className={className} data-stagger="">
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -76,8 +48,8 @@ export function StaggerItem({
   className?: string;
 }) {
   return (
-    <motion.div variants={staggerItem} className={className}>
+    <div className={className ? `reveal ${className}` : "reveal"}>
       {children}
-    </motion.div>
+    </div>
   );
 }

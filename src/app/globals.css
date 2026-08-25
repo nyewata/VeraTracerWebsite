@@ -349,6 +349,119 @@
   animation: fade-in-line 400ms ease forwards;
 }
 
+/* Entrance + scroll-reveal primitives.
+   These replace framer-motion `initial`/`animate`/`whileInView` pairs. The
+   point is not bundle size alone: a JS-driven entrance renders the markup at
+   opacity:0 in the prerendered HTML, so the hero stayed blank until ~250KB of
+   JS had downloaded and hydrated. As CSS these paint on the first frame. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--rise-x, 0), var(--rise-y, 22px))
+      scale(var(--rise-scale, 1));
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+/* Mount entrance: runs on load, so it is safe to start from the hidden state.
+   Only ever put this on content that is above the fold. */
+.animate-rise-in {
+  animation: rise-in var(--rise-duration, 700ms) cubic-bezier(0.16, 1, 0.3, 1)
+    var(--rise-delay, 0ms) both;
+}
+
+/* Scroll reveal. The base state is deliberately *visible*: the animation is an
+   enhancement layered on by the scroll-driven timeline below, never a
+   prerequisite for seeing the content. An element whose animation never runs —
+   no browser support, reduced motion, a scroll container the timeline cannot
+   resolve against — simply shows its content, which is the behaviour we want.
+   This is why these are not driven by an IntersectionObserver: gating content
+   on JS is the exact failure the hero was suffering from. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Longhands rather than the `animation` shorthand, which would reset
+       animation-timeline back to `auto` and detach the scroll timeline.
+       `duration: auto` is what maps the keyframes across the whole range —
+       a time duration would make them snap at the range start instead. */
+    .reveal,
+    .grow-y,
+    .pop-in {
+      animation-duration: auto;
+      /* `forwards`, never `both`. With `both`, the backwards fill paints the
+         from-state (opacity 0) whenever the timeline is inactive — a
+         background tab, a scroller the timeline cannot resolve against — and
+         the section renders blank. With `forwards` an inactive timeline
+         simply leaves the base styles alone, so the content is visible and
+         the reveal is a pure enhancement. */
+      animation-fill-mode: forwards;
+      animation-timeline: view();
+      animation-range: entry 5% cover 30%;
+    }
+
+    .reveal {
+      animation-name: rise-in;
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .grow-y {
+      animation-name: grow-y;
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .pop-in {
+      animation-name: pop-in;
+      animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation-range: entry 15% cover 40%;
+    }
+
+    /* Stagger: children share one scroll timeline, so the offset between them
+       is expressed as a later start in the range rather than a time delay. */
+    [data-stagger] > .reveal:nth-child(2) {
+      animation-range: entry 12% cover 37%;
+    }
+    [data-stagger] > .reveal:nth-child(3) {
+      animation-range: entry 19% cover 44%;
+    }
+    [data-stagger] > .reveal:nth-child(4) {
+      animation-range: entry 26% cover 51%;
+    }
+    [data-stagger] > .reveal:nth-child(5) {
+      animation-range: entry 33% cover 58%;
+    }
+    /* Past the fifth item the offsets stop growing; a stagger that long reads
+       as a stall rather than a sequence. */
+    [data-stagger] > .reveal:nth-child(n + 6) {
+      animation-range: entry 40% cover 65%;
+    }
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Overshoot approximates the framer spring (stiffness 400 / damping 15) that
+   used to scale these badges in. */
+@keyframes pop-in {
+  from {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
 @keyframes drift-slow {
   0%,
   100% {

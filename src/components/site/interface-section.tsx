@@ -39,7 +39,7 @@ export function InterfaceSection() {
           </p>
         </Reveal>
 
-        <Reveal delay={0.1}>
+        <Reveal>
           <div className="relative">
             <Image
               src="/app-screenshot.png"
@@ -53,9 +53,12 @@ export function InterfaceSection() {
           </div>
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
-          {callouts.map((c, i) => (
-            <Reveal key={c.title} delay={0.1 + i * 0.08}>
+        <div
+          data-stagger=""
+          className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3"
+        >
+          {callouts.map((c) => (
+            <Reveal key={c.title}>
               <h4 className="mb-2 font-heading text-base font-semibold">
                 {c.title}
               </h4>
@@ -66,7 +69,7 @@ export function InterfaceSection() {
           ))}
         </div>
 
-        <Reveal delay={0.2}>
+        <Reveal>
           <div className="mt-16">
             <h3 className="mb-2 font-heading text-xl font-semibold">
               Table mode: command it, don&apos;t type it
@@ -80,7 +83,7 @@ export function InterfaceSection() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.3}>
+        <Reveal>
           <Link
             href="/docs/interface"
             className="group mt-10 inline-flex items-center gap-2 text-sm font-medium text-brand-blue"

@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "./reveal";
 
@@ -102,7 +101,7 @@ export function VeraScriptSection() {
           </Link>
         </Reveal>
 
-        <Reveal delay={0.12}>
+        <Reveal>
           <div className="overflow-hidden rounded-2xl border border-brand-line bg-white shadow-[0_20px_50px_rgba(11,31,63,0.08)]">
             <div className="flex items-center gap-2 border-b border-brand-line bg-brand-bg-2 px-4 py-3">
               <span className="size-2.5 rounded-full bg-[#ec6a5e]" />
@@ -113,16 +112,12 @@ export function VeraScriptSection() {
               </span>
             </div>
             <div className="overflow-x-auto p-6">
-              <div className="min-w-[320px] font-mono text-[13px] leading-[2]">
+              <div
+                data-stagger=""
+                className="min-w-[320px] font-mono text-[13px] leading-[2]"
+              >
                 {code.map((line, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, x: -8 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, margin: "-60px" }}
-                    transition={{ duration: 0.4, delay: 0.1 + i * 0.08 }}
-                    className="flex gap-4"
-                  >
+                  <div key={i} className="reveal flex gap-4 [--rise-x:-8px] [--rise-y:0px]">
                     <span className="w-4 shrink-0 select-none text-right text-[11px] text-brand-muted-2">
                       {i + 1}
                     </span>
@@ -134,7 +129,7 @@ export function VeraScriptSection() {
                       ))}
                       {line.length === 0 && " "}
                     </span>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>

@@ -1,8 +1,4 @@
-"use client";
 
-import { motion } from "framer-motion";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
 const ROW_H = 42;
 
 export type TimelineStep = {
@@ -15,12 +11,10 @@ export function CheckpointTimeline({
   title,
   steps,
   activeIndex,
-  delay = 0,
 }: {
   title: string;
   steps: TimelineStep[];
   activeIndex: number;
-  delay?: number;
 }) {
   return (
     <div className="w-full">
@@ -33,15 +27,11 @@ export function CheckpointTimeline({
         </span>
       </div>
 
-      <div className="relative pb-3">
+      <div data-stagger="" className="relative pb-3">
         {/* one continuous rail behind the nodes, so segments can never disconnect */}
-        <motion.span
+        <span
           aria-hidden
-          initial={{ scaleY: 0 }}
-          whileInView={{ scaleY: 1 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5, delay, ease: EASE }}
-          className="absolute w-[2px] origin-top bg-brand-blue/55"
+          className="grow-y absolute w-[2px] origin-top bg-brand-blue/55"
           style={{
             left: 20 + 7,
             top: ROW_H / 2,
@@ -53,13 +43,9 @@ export function CheckpointTimeline({
           const isActive = i === activeIndex;
 
           return (
-            <motion.div
+            <div
               key={step.label}
-              initial={{ opacity: 0, x: -8 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.45, delay: delay + i * 0.09, ease: EASE }}
-              className={`relative flex items-center gap-4 px-5 ${
+              className={`reveal relative flex items-center gap-4 px-5 [--rise-x:-8px] [--rise-y:0px] ${
                 isActive ? "bg-brand-blue/7" : ""
               }`}
               style={{ height: ROW_H }}
@@ -93,7 +79,7 @@ export function CheckpointTimeline({
               <span className="shrink-0 font-mono text-[12.5px] text-brand-muted-2">
                 {step.line}
               </span>
-            </motion.div>
+            </div>
           );
         })}
       </div>
@@ -111,15 +97,12 @@ export function GutterTrack({
   end: number;
 }) {
   const rowH = 28;
+
   return (
     <div className="relative flex w-11 shrink-0 flex-col items-center rounded-xl bg-brand-bg-2 py-3">
-      <motion.span
+      <span
         aria-hidden
-        initial={{ scaleY: 0, opacity: 0 }}
-        whileInView={{ scaleY: 1, opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.55, delay: 0.25, ease: EASE }}
-        className="absolute left-1/2 w-[26px] origin-top -translate-x-1/2 rounded-full bg-brand-blue"
+        className="grow-y absolute left-1/2 w-[26px] origin-top -translate-x-1/2 rounded-full bg-brand-blue"
         style={{
           top: 12 + (start - 1) * rowH,
           height: (end - start + 1) * rowH,
@@ -147,19 +130,10 @@ export function GutterTrack({
       })}
 
       {[start, end].map((n, idx) => (
-        <motion.span
+        <span
           key={n}
           aria-hidden
-          initial={{ scale: 0 }}
-          whileInView={{ scale: 1 }}
-          viewport={{ once: true }}
-          transition={{
-            delay: 0.6 + idx * 0.1,
-            type: "spring",
-            stiffness: 420,
-            damping: 18,
-          }}
-          className="absolute left-1/2 z-20 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3.5px] border-brand-blue bg-white"
+          className="pop-in absolute left-1/2 z-20 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3.5px] border-brand-blue bg-white"
           style={{
             top: idx === 0 ? 12 + (start - 1) * rowH : 12 + end * rowH,
           }}

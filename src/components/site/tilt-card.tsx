@@ -1,13 +1,14 @@
 "use client";
 
-import type { ReactNode, MouseEvent } from "react";
-import {
-  motion,
-  useMotionTemplate,
-  useMotionValue,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+import { useEffect, useRef, type ReactNode } from "react";
+
+/**
+ * Pointer-tracking tilt and glow. This was five framer-motion springs; it is
+ * now one rAF loop writing CSS custom properties, so the card never re-renders
+ * while the pointer moves and the library stays out of the bundle.
+ */
+const SMOOTHING = 0.16;
+const MAX_TILT = 10;
 
 export function TiltCard({
   children,
@@ -16,44 +17,77 @@ export function TiltCard({
   children: ReactNode;
   className?: string;
 }) {
-  const x = useMotionValue(0.5);
-  const y = useMotionValue(0.5);
-  const rotateX = useSpring(useMotionValue(0), { stiffness: 150, damping: 18 });
-  const rotateY = useSpring(useMotionValue(0), { stiffness: 150, damping: 18 });
-  const glowX = useSpring(x, { stiffness: 150, damping: 20 });
-  const glowY = useSpring(y, { stiffness: 150, damping: 20 });
-  const glowXPct = useTransform(glowX, (v) => `${v * 100}%`);
-  const glowYPct = useTransform(glowY, (v) => `${v * 100}%`);
-  const glowBackground = useMotionTemplate`radial-gradient(420px circle at ${glowXPct} ${glowYPct}, rgba(40,108,255,0.08), transparent 65%)`;
+  const ref = useRef<HTMLDivElement>(null);
 
-  function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    x.set(px);
-    y.set(py);
-    rotateY.set((px - 0.5) * 10);
-    rotateX.set((0.5 - py) * 10);
-  }
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
 
-  function handleMouseLeave() {
-    rotateX.set(0);
-    rotateY.set(0);
-  }
+    // No cursor to track on touch, and nothing to animate under reduced motion.
+    const media = window.matchMedia(
+      "(prefers-reduced-motion: reduce), (hover: none)",
+    );
+    if (media.matches) return;
+
+    const target = { rx: 0, ry: 0, gx: 0.5, gy: 0.5 };
+    const current = { ...target };
+    let frame = 0;
+
+    const handleMove = (e: PointerEvent) => {
+      const rect = el.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      target.gx = px;
+      target.gy = py;
+      target.ry = (px - 0.5) * MAX_TILT;
+      target.rx = (0.5 - py) * MAX_TILT;
+    };
+
+    const handleLeave = () => {
+      target.rx = 0;
+      target.ry = 0;
+    };
+
+    const tick = () => {
+      for (const k of ["rx", "ry", "gx", "gy"] as const) {
+        current[k] += (target[k] - current[k]) * SMOOTHING;
+      }
+      el.style.setProperty("--tilt-x", `${current.rx}deg`);
+      el.style.setProperty("--tilt-y", `${current.ry}deg`);
+      el.style.setProperty("--glow-x", `${current.gx * 100}%`);
+      el.style.setProperty("--glow-y", `${current.gy * 100}%`);
+      frame = requestAnimationFrame(tick);
+    };
+
+    el.addEventListener("pointermove", handleMove, { passive: true });
+    el.addEventListener("pointerleave", handleLeave);
+    frame = requestAnimationFrame(tick);
+
+    return () => {
+      el.removeEventListener("pointermove", handleMove);
+      el.removeEventListener("pointerleave", handleLeave);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
 
   return (
-    <motion.div
+    <div
+      ref={ref}
       className={className}
-      style={{ rotateX, rotateY, transformPerspective: 1000 }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      style={{
+        transform:
+          "perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))",
+      }}
     >
-      <motion.div
+      <div
         aria-hidden
         className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{ background: glowBackground }}
+        style={{
+          background:
+            "radial-gradient(420px circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(40,108,255,0.08), transparent 65%)",
+        }}
       />
       {children}
-    </motion.div>
+    </div>
   );
 }

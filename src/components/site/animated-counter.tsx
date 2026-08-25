@@ -1,7 +1,15 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useInView, useMotionValue, useSpring } from "framer-motion";
+
+/**
+ * Counts up to `value` once scrolled into view. Previously a framer-motion
+ * spring; the easing below is a plain cubic ease-out on a rAF loop, which
+ * lands in the same place without the library. The text is written straight to
+ * the DOM node rather than through state, so a long count does not re-render
+ * the tree on every frame.
+ */
+const DURATION = 1400;
 
 export function AnimatedCounter({
   value,
@@ -15,20 +23,45 @@ export function AnimatedCounter({
   decimals?: number;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-40px" });
-  const motionValue = useMotionValue(0);
-  const spring = useSpring(motionValue, { damping: 24, stiffness: 90 });
 
   useEffect(() => {
-    if (isInView) motionValue.set(value);
-  }, [isInView, motionValue, value]);
+    const el = ref.current;
+    if (!el) return;
 
-  useEffect(() => {
-    return spring.on("change", (latest) => {
-      if (!ref.current) return;
-      ref.current.textContent = `${prefix}${latest.toFixed(decimals)}${suffix}`;
-    });
-  }, [spring, prefix, suffix, decimals]);
+    const write = (n: number) => {
+      el.textContent = `${prefix}${n.toFixed(decimals)}${suffix}`;
+    };
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      write(value);
+      return;
+    }
+
+    let frame = 0;
+    let start = 0;
+
+    const tick = (now: number) => {
+      if (!start) start = now;
+      const t = Math.min((now - start) / DURATION, 1);
+      write(value * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        frame = requestAnimationFrame(tick);
+      },
+      { rootMargin: "-40px" },
+    );
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [value, prefix, suffix, decimals]);
 
   return (
     <span ref={ref}>

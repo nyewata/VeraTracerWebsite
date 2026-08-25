@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Reveal, Stagger, StaggerItem } from "./reveal";
 
 const lines = [
@@ -68,39 +67,24 @@ export function SpeedSection() {
               </span>
             </div>
 
-            <div className="flex flex-col gap-1.5">
-              {lines.map((line, i) => (
-                <motion.div
+            <Stagger className="flex flex-col gap-1.5">
+              {lines.map((line) => (
+                <div
                   key={line.path}
-                  className="flex items-center gap-3 rounded-lg border border-brand-line bg-white px-3 py-2 font-mono text-[12.5px]"
-                  initial={{ opacity: 0, x: -10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.4, delay: i * 0.14 }}
+                  className="reveal flex items-center gap-3 rounded-lg border border-brand-line bg-white px-3 py-2 font-mono text-[12.5px] [--rise-x:-10px] [--rise-y:0px]"
                 >
-                  <motion.span
-                    className="flex size-4 shrink-0 items-center justify-center rounded-full bg-[#047857]/12 text-[9px] text-[#047857]"
-                    initial={{ scale: 0 }}
-                    whileInView={{ scale: 1 }}
-                    viewport={{ once: true, margin: "-60px" }}
-                    transition={{
-                      delay: i * 0.14 + 0.2,
-                      type: "spring",
-                      stiffness: 400,
-                      damping: 15,
-                    }}
-                  >
+                  <span className="pop-in flex size-4 shrink-0 items-center justify-center rounded-full bg-[#047857]/12 text-[9px] text-[#047857]">
                     ✓
-                  </motion.span>
+                  </span>
                   <span className="min-w-0 flex-1 truncate text-foreground">
                     {line.path}
                   </span>
                   <span className="shrink-0 tabular-nums text-brand-muted-2">
                     {line.t}
                   </span>
-                </motion.div>
+                </div>
               ))}
-            </div>
+            </Stagger>
 
             <div className="mt-4 flex items-center gap-2 font-mono text-[11px] text-brand-muted-2">
               <span className="inline-block size-1.5 rounded-full bg-[#047857]" />

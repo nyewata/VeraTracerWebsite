@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { rise } from "@/lib/rise";
 import {
   Sheet,
   SheetContent,
@@ -43,12 +43,7 @@ export function Nav({
   const action: NavLink = cta ?? { href: "/desktop", labelKey: "getDesktop" };
 
   return (
-    <motion.nav
-      className="relative z-50"
-      initial={{ opacity: 0, y: -16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-    >
+    <nav className="relative z-50 animate-rise-in" style={rise(-16, 0, 0.6)}>
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-5">
         <Link href="/" className="text-lg">
           <VeraLogo suffix={suffix} markClassName="h-[26px]" />
@@ -127,6 +122,6 @@ export function Nav({
           </SheetContent>
         </Sheet>
       </div>
-    </motion.nav>
+    </nav>
   );
 }

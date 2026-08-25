@@ -41,7 +41,7 @@ export function CheckpointsSection() {
           </p>
         </Reveal>
 
-        <Reveal delay={0.1}>
+        <Reveal>
           <CheckpointDemo />
         </Reveal>
 
