@@ -82,9 +82,16 @@ export function Hero() {
           style={rise(20, 0.3, 0.8, 0.94)}
           className="relative animate-rise-in"
         >
+          {/* An unblurred gradient halo: `blur-3xl` here cost a ~43MB offscreen
+              buffer at mobile DPR to produce what is, behind an opaque card,
+              only a soft edge glow. */}
           <div
             aria-hidden
-            className="absolute -inset-10 -z-10 rounded-[40px] bg-gradient-to-br from-brand-blue/14 via-brand-indigo/8 to-transparent blur-3xl"
+            className="absolute -inset-10 -z-10 rounded-[40px]"
+            style={{
+              background:
+                "radial-gradient(65% 65% at 28% 22%, rgba(40,108,255,0.16), rgba(99,91,255,0.09) 48%, transparent 76%)",
+            }}
           />
           <TiltCard className="group relative overflow-hidden rounded-2xl border border-brand-line bg-white shadow-[0_30px_70px_rgba(11,31,63,0.12)]">
             <div className="flex items-center gap-2 border-b border-brand-line bg-brand-bg-2 px-4 py-3">

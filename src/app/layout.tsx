@@ -3,18 +3,24 @@ import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { LocaleProvider } from "@/components/i18n/locale-provider";
 
+// Only the weights the site actually uses. Every extra weight is another
+// woff2 that next/font preloads at high priority, competing with the
+// render-blocking CSS on a slow mobile connection. 700 is referenced nowhere —
+// headings are 600.
 const plexSans = IBM_Plex_Sans({
   variable: "--font-plex-sans",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
 });
 
+// Mono is used at 400 (labels, code) and 600 (a handful of headers); 500 is
+// referenced nowhere.
 const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600"],
+  weight: ["400", "600"],
 });
 
 export const metadata: Metadata = {

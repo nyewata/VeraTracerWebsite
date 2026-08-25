@@ -67,9 +67,15 @@ export function PlatformHero() {
           style={rise(28, 0.5, 0.8)}
           className="relative mx-auto mt-16 max-w-3xl animate-rise-in"
         >
+          {/* See hero.tsx: an unblurred halo, for the same mobile-rasterisation
+              reason. */}
           <div
             aria-hidden
-            className="absolute -inset-8 -z-10 rounded-[44px] bg-gradient-to-br from-brand-blue/12 via-brand-indigo/8 to-transparent blur-3xl"
+            className="absolute -inset-8 -z-10 rounded-[44px]"
+            style={{
+              background:
+                "radial-gradient(65% 65% at 28% 22%, rgba(40,108,255,0.14), rgba(99,91,255,0.09) 48%, transparent 76%)",
+            }}
           />
           <div className="overflow-hidden rounded-2xl border border-brand-line bg-white shadow-[0_24px_60px_rgba(11,31,63,0.10)]">
             <div className="flex items-center justify-between border-b border-brand-line px-5 py-3.5">
