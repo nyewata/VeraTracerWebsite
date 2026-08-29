@@ -28,7 +28,13 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
-      <header className="sticky top-0 z-40 border-b border-brand-line bg-white/85 backdrop-blur-xl">
+      {/* The frosted header is desktop-only. `backdrop-filter` on a sticky
+          element re-samples and re-blurs whatever is behind it on every scroll
+          frame, which is exactly the work iOS Safari struggles with — and the
+          docs pages are the ones people scroll most. Behind this header the
+          page is plain white anyway, so on mobile a solid bar is visually
+          near-identical for none of the cost. */}
+      <header className="sticky top-0 z-40 border-b border-brand-line bg-white md:bg-white/85 md:backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
           <Link href="/" className="text-[15px]">
             <VeraLogo suffix="Docs" markClassName="h-[22px]" />
