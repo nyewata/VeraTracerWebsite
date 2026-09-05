@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { LocaleProvider } from "@/components/i18n/locale-provider";
+import { Analytics } from "@vercel/analytics/next"
 
 // Only the weights the site actually uses. Every extra weight is another
 // woff2 that next/font preloads at high priority, competing with the
@@ -36,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${plexSans.variable} ${plexMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <LocaleProvider>{children}</LocaleProvider>
+        <LocaleProvider>{children}<Analytics /></LocaleProvider>
       </body>
     </html>
   );
