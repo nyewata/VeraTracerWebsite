@@ -37,9 +37,15 @@ product ships. Kept short on purpose; delete lines as they land.
 
 ## Not wired up (UI exists, no backend)
 
-- [ ] **Notify form** (`notify-form.tsx`) — promises "we'll email you when it
-      ships" but discards the address. Either wire the POST or soften the copy
-      before launch. This one makes a promise to real visitors.
+- [x] **Notify form** (`notify-form.tsx`) — now persists addresses to Neon via
+      the `subscribeToLaunch` Server Action (`src/app/actions/notify.ts`) and
+      the `NotifySignup` table. Still outstanding: **nothing actually sends the
+      launch email yet**, so the promise is only half kept — the list is being
+      collected, but there is no mailer. Also unrate-limited; see below.
+- [ ] **Notify signups have no rate limit.** A Server Action is a public POST
+      endpoint, so the form can be scripted to insert junk addresses. The
+      unique index dedupes, but nothing caps volume per IP. Worth an upstash /
+      Vercel KV counter or Vercel's firewall rate limiting before launch.
 - [ ] **Contact form** (`contact-form.tsx`) — honest about being unconnected in
       its success state, but still needs an inbox.
 - [ ] **Login** (`login-form.tsx`) — email/password and both SSO buttons are
