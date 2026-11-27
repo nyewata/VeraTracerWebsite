@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Code2, Info, Monitor } from "lucide-react";
 import { Rich } from "./rich";
 
-/** Where the same thing is in the app: "Analyze › Find duplicates…", linked to its App guide page. */
+/** Where the same thing is in the app: "Analyze › Find duplicates…", linked to its Visual guide page. */
 export function InTheApp({ path, href }: { path: string; href?: string }) {
   return (
     <p className="docs-app">
@@ -16,7 +16,7 @@ export function InTheApp({ path, href }: { path: string; href?: string }) {
   );
 }
 
-/** The same operation written as a step: the App guide's link back to the Script reference. */
+/** The same operation written as a step: the Visual guide's link back to the Script reference. */
 export function AsScript({ verb, href }: { verb: string; href: string }) {
   return (
     <p className="docs-app">

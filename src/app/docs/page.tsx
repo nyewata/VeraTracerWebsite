@@ -32,9 +32,12 @@ export default function DocsHomePage() {
         </Link>
         <Link href="/docs/app" className="no-underline">
           <span className="door-title">
-            App <ArrowRight className="size-4" aria-hidden />
+            Visual <ArrowRight className="size-4" aria-hidden />
           </span>
-          <span>VeraTracer Desktop: the window, the tools, shortcuts, and the evidence features.</span>
+          <span>
+            Build the same analyses with menus and forms in VeraTracer Desktop, step by step with screenshots: every
+            tool, the result table, and the evidence features.
+          </span>
         </Link>
       </div>
 

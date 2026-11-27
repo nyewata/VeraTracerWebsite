@@ -11,9 +11,9 @@ Mode: Read. Extension inside the site's established world (IBM Plex Sans/Mono, w
 
 Audience: auditors and finance analysts who do not program, learning VeraScript and the app, and looking things up mid-task.
 Job: find an operation or function in seconds; understand it in plain words; copy an example that is known to run.
-Phase 1 scope: Script area (overview, first script, language guide, 23 operation pages, 26 function pages, operators, recipes), search, area switch (Script | App), redirects from the old pages. App area keeps the existing tour and shortcuts until phase 2. Course hidden until it exists.
+Phase 1 scope: Script area (overview, first script, language guide, 23 operation pages, 26 function pages, operators, recipes), search, area switch (Script | Visual; the second area was called App until it was renamed after phase 2), redirects from the old pages. App area keeps the existing tour and shortcuts until phase 2. Course hidden until it exists.
 
-Phase 2 scope: App area. Overview, first analysis, tour of the window, Script mode, settings and commands, shortcuts, projects, importing data, applying a tool, steps, the result table, guided tests, evidence and Verify, packages and new data, hosted runs (restyled), and one generated page per tool (23). Screenshots are taken from the desktop app's interface by `npm run docs:screenshots` (scripts/app-shots.mjs), with numbered navy labels drawn by the page beside what they mark. Real-app shots (native menu bar, data preview, live tool preview, a sealed evidence run, the workpaper report) wait on macOS screen-recording permission; pages read correctly without them.
+Phase 2 scope: Visual area (URLs stay under /docs/app). Overview, first analysis, tour of the window, Script mode, settings and commands, shortcuts, projects, importing data, applying a tool, steps, the result table, guided tests, evidence and Verify, packages and new data, hosted runs (restyled), and one generated page per tool (23). Screenshots are taken from the desktop app's interface by `npm run docs:screenshots` (scripts/app-shots.mjs), with numbered navy labels drawn by the page beside what they mark. Real-app shots (native menu bar, data preview, live tool preview, a sealed evidence run, the workpaper report) wait on macOS screen-recording permission; pages read correctly without them.
 
 ## Direction contract
 

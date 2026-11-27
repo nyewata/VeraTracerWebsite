@@ -51,7 +51,7 @@ type Props = { params: Promise<{ verb: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { verb } = await params;
   const v = catalog.find((each) => each.verb === verb);
-  return v ? { title: `${v.label} — App`, description: `${v.summary} Where it is in VeraTracer Desktop and what each field of its form does.` } : {};
+  return v ? { title: `${v.label} — Visual`, description: `${v.summary} Where it is in VeraTracer Desktop and what each field of its form does.` } : {};
 }
 
 export default async function AppToolPage({ params }: Props) {

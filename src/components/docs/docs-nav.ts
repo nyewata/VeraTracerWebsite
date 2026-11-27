@@ -76,7 +76,7 @@ const script: DocsArea = {
 
 const app: DocsArea = {
   id: "app",
-  label: "App",
+  label: "Visual",
   href: "/docs/app",
   blurb: "Work in VeraTracer Desktop: the window, every tool's form, and the evidence features, with screenshots.",
   groups: [

@@ -278,7 +278,7 @@
       "name": "Area switch",
       "kind": "nav",
       "refersTo": "area-switch-active",
-      "description": "Script / App segmented control in the header.",
+      "description": "Script / Visual segmented control in the header.",
       "html": "<nav class=\"ds-areas\"><a href=\"#\" aria-current=\"true\">Script</a><a href=\"#\">App</a></nav>",
       "css": ".ds-areas{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--brand-line,#e3eaf3);border-radius:9px;background:var(--brand-bg-2,#f6f9fd)}.ds-areas a{padding:5px 14px;border-radius:6px;font-size:13.5px;font-weight:500;color:var(--brand-muted,#52657d);text-decoration:none;transition:color 150ms,background-color 150ms}.ds-areas a:hover{color:var(--brand-navy,#0b1f3f)}.ds-areas a:focus-visible{outline:2px solid var(--brand-blue,#286cff);outline-offset:2px}.ds-areas a[aria-current]{background:#fff;color:var(--brand-navy,#0b1f3f);box-shadow:0 1px 2px rgba(11,31,63,.12)}"
     },
@@ -325,7 +325,7 @@
   ],
   "narrative": {
     "northStar": "The Catalog Made Readable",
-    "overview": "VeraTracer is a white page with navy type, IBM Plex throughout, and one solid blue taken from the desktop app's own logo. The marketing site established this world; the documentation extends it without changing it. Nothing is decorated: structure comes from hairline rules in a pale blue-grey and pale panels, not from gradients, tinted cards or coloured stripes.\n\nThe docs are a reference that auditors read in the middle of a task. They are calm and dense. Prose is set in Plex Sans in a muted navy-grey. Anything the reader types (operation names, functions, arguments, column names) is set in Plex Mono. Every code sample is real VeraScript with real highlighting, and every example result is a table the engine actually produced, shown in tabular mono. The App guide holds itself to the same standard: every screenshot is a real capture of the desktop app, and its numbered labels are drawn by the page in navy.",
+    "overview": "VeraTracer is a white page with navy type, IBM Plex throughout, and one solid blue taken from the desktop app's own logo. The marketing site established this world; the documentation extends it without changing it. Nothing is decorated: structure comes from hairline rules in a pale blue-grey and pale panels, not from gradients, tinted cards or coloured stripes.\n\nThe docs are a reference that auditors read in the middle of a task. They are calm and dense. Prose is set in Plex Sans in a muted navy-grey. Anything the reader types (operation names, functions, arguments, column names) is set in Plex Mono. Every code sample is real VeraScript with real highlighting, and every example result is a table the engine actually produced, shown in tabular mono. The Visual guide holds itself to the same standard: every screenshot is a real capture of the desktop app, and its numbered labels are drawn by the page in navy.",
     "keyCharacteristics": [
       "White ground, navy ink, one blue; no gradients anywhere.",
       "Hairline rules (1px brand-line) divide content where other docs sites use cards.",

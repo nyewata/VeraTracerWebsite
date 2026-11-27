@@ -1,4 +1,4 @@
-// Takes the App guide's screenshots from VeraTracer Desktop's interface.
+// Takes the Visual guide's screenshots from VeraTracer Desktop's interface.
 //
 // The desktop app's interface runs in a browser for UI work (`npm run dev` in
 // VeraTracerDesktop, port 3000), showing the engine's saved results for the

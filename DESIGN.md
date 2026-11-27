@@ -169,7 +169,7 @@ components:
 
 VeraTracer is a white page with navy type, IBM Plex throughout, and one solid blue taken from the desktop app's own logo. The marketing site established this world; the documentation extends it without changing it. Nothing is decorated: structure comes from hairline rules in a pale blue-grey and pale panels, not from gradients, tinted cards or coloured stripes.
 
-The docs are a reference that auditors read in the middle of a task. They are calm and dense. Prose is set in Plex Sans in a muted navy-grey. Anything the reader types (operation names, functions, arguments, column names) is set in Plex Mono. Every code sample is real VeraScript with real highlighting, and every example result is a table the engine actually produced, shown in tabular mono. The App guide holds itself to the same standard: every screenshot is a real capture of the desktop app, and its numbered labels are drawn by the page in navy.
+The docs are a reference that auditors read in the middle of a task. They are calm and dense. Prose is set in Plex Sans in a muted navy-grey. Anything the reader types (operation names, functions, arguments, column names) is set in Plex Mono. Every code sample is real VeraScript with real highlighting, and every example result is a table the engine actually produced, shown in tabular mono. The Visual guide holds itself to the same standard: every screenshot is a real capture of the desktop app, and its numbered labels are drawn by the page in navy.
 
 **Key Characteristics:**
 - White ground, navy ink, one blue; no gradients anywhere.
@@ -237,11 +237,11 @@ Prose tables (outside results) head their columns with 12.5px uppercase Quiet Sl
 
 ## Layout
 
-- **Shell:** sticky 64px white header with a hairline bottom border: logo with "Docs" suffix, the Script / App area switch (from 768px), the search trigger with its ⌘K key (260px wide from 640px), and a link back to the product (from 1024px). Content is capped at 1400px with 20px gutters.
+- **Shell:** sticky 64px white header with a hairline bottom border: logo with "Docs" suffix, the Script / Visual area switch (from 768px), the search trigger with its ⌘K key (260px wide from 640px), and a link back to the product (from 1024px). Content is capped at 1400px with 20px gutters.
 - **Three columns:** a 256px left tree with a hairline right border (from 1024px; below that it lives in a left sheet), a centre column capped at 72ch, and a 208px "On this page" rail from 1280px. Centre padding is 48px from 1024px, 40px vertical below.
 - **Rhythm:** h2 sections open with 2.5rem margin plus 2rem padding above a hairline; paragraphs 1.1rem apart; code blocks and examples 1.4-1.75rem apart; pager 56px below content.
 - **Index pages** list topics as a two-column ruled list (name 130-200px, summary), collapsing to one column under 560px. The docs home splits into two "doors" (Script, App) separated by hairlines, one column under 640px.
-- **App guide:** a screenshot is shown at most at its own width and never wider than the 720px column; wider captures shrink to fit and offer "Open full size". Two narrow shots sit side by side from 768px, stacked below. Numbered steps indent 2.25rem with 0.75rem between them; a form's field descriptions indent 30px under their numbered name. Under 640px shot labels shrink to 18px.
+- **Visual guide:** a screenshot is shown at most at its own width and never wider than the 720px column; wider captures shrink to fit and offer "Open full size". Two narrow shots sit side by side from 768px, stacked below. Numbered steps indent 2.25rem with 0.75rem between them; a form's field descriptions indent 30px under their numbered name. Under 640px shot labels shrink to 18px.
 - **Phones:** the declaration wraps long option lists under their own argument with a hanging indent; result tables scroll horizontally inside their frame; on touch screens the copy button is always visible and icon-only, with 44px of code padding kept clear for it.
 
 ### Named Rules

@@ -1,4 +1,4 @@
-// The App guide's screenshots, as scripts/docs-screenshots.mjs took them:
+// The Visual guide's screenshots, as scripts/docs-screenshots.mjs took them:
 // each image's size in CSS pixels (the file is twice that), where its
 // numbered labels go, and for a tool's form, the fields it shows.
 

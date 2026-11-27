@@ -1,4 +1,4 @@
-// The App guide's screenshots: how to set up each one, what to crop to, and
+// The Visual guide's screenshots: how to set up each one, what to crop to, and
 // which elements its numbered labels point at. Taken by
 // scripts/docs-screenshots.mjs; used in pages as <AppShot id="…" />.
 //

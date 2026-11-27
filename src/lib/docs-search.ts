@@ -48,7 +48,7 @@ export function buildSearchIndex(): SearchEntry[] {
       add({
         title: v.label,
         href: appToolHref(v.verb),
-        where: `App · ${menu} menu`,
+        where: `Visual · ${menu} menu`,
         summary: v.summary,
         keywords: [v.verb, ...v.synonyms].join(" "),
         code: false,

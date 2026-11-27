@@ -1001,7 +1001,7 @@
     color: var(--brand-navy);
   }
 
-  /* App guide screenshots: the app's own pixels on a hairline frame, with
+  /* Visual guide screenshots: the app's own pixels on a hairline frame, with
      numbered labels in navy (blue stays for links). */
   .docs-shot {
     margin: 0 0 1.75rem;
