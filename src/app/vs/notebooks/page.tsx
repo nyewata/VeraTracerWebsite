@@ -44,7 +44,6 @@ const rows: { q: string; nb: string; vt: string }[] = [
 export default function NotebooksPage() {
   return (
     <PageShell
-      eyebrow="Comparison"
       title="VeraTracer vs notebooks"
       lede="Notebooks are the default tool for exploratory analysis, and deservedly so. This page is about the one thing they are genuinely bad at — and it happens to be the thing VeraTracer is built around."
     >
@@ -121,13 +120,13 @@ export default function NotebooksPage() {
         <table className="w-full min-w-[620px] border-collapse text-[14px]">
           <thead>
             <tr className="border-b border-brand-line">
-              <th className="w-[22%] px-5 py-3 text-left font-mono text-[10.5px] uppercase tracking-[0.07em] text-brand-muted-2">
+              <th className="w-[22%] px-5 py-3 text-left font-mono text-[11.5px] uppercase tracking-[0.07em] text-brand-muted-2">
                 Task
               </th>
-              <th className="px-5 py-3 text-left font-mono text-[10.5px] uppercase tracking-[0.07em] text-brand-muted-2">
+              <th className="px-5 py-3 text-left font-mono text-[11.5px] uppercase tracking-[0.07em] text-brand-muted-2">
                 Notebook
               </th>
-              <th className="px-5 py-3 text-left font-mono text-[10.5px] uppercase tracking-[0.07em] text-[#1D5FE0]">
+              <th className="px-5 py-3 text-left font-mono text-[11.5px] uppercase tracking-[0.07em] text-[#1D5FE0]">
                 VeraTracer
               </th>
             </tr>

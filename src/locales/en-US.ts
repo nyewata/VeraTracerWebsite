@@ -11,6 +11,7 @@ export const enUS = {
     docs: "Docs",
     getDesktop: "Get Desktop",
     download: "Download",
+    notify: "Get notified",
     openMenu: "Open menu",
     closeMenu: "Close menu",
   },

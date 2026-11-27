@@ -16,6 +16,7 @@ export const swTZ: Dictionary = {
     docs: "Nyaraka",
     getDesktop: "Pata Desktop",
     download: "Pakua",
+    notify: "Pata taarifa",
     openMenu: "Fungua menyu",
     closeMenu: "Funga menyu",
   },

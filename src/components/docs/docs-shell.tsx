@@ -116,7 +116,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
                 >
                   <ArrowLeft className="size-4 shrink-0 text-brand-muted-2 transition-transform group-hover:-translate-x-0.5" />
                   <span className="min-w-0">
-                    <span className="block font-mono text-[10.5px] uppercase tracking-[0.07em] text-brand-muted-2">
+                    <span className="block font-mono text-[11.5px] uppercase tracking-[0.07em] text-brand-muted-2">
                       Previous
                     </span>
                     <span className="block truncate text-sm font-medium">
@@ -133,7 +133,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
                   className="group flex flex-1 items-center justify-end gap-3 rounded-xl border border-brand-line px-4 py-3 text-right transition-colors hover:border-brand-blue/40 hover:bg-brand-surface-2"
                 >
                   <span className="min-w-0">
-                    <span className="block font-mono text-[10.5px] uppercase tracking-[0.07em] text-brand-muted-2">
+                    <span className="block font-mono text-[11.5px] uppercase tracking-[0.07em] text-brand-muted-2">
                       Next
                     </span>
                     <span className="block truncate text-sm font-medium">

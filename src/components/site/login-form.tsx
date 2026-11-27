@@ -46,7 +46,7 @@ export function LoginForm() {
 
       <div className="my-5 flex items-center gap-3">
         <span className="h-px flex-1 bg-brand-line" />
-        <span className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-brand-muted-2">
+        <span className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-brand-muted-2">
           or
         </span>
         <span className="h-px flex-1 bg-brand-line" />
@@ -100,7 +100,7 @@ export function LoginForm() {
         <button
           type="submit"
           disabled={pending}
-          className="group mt-1 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-br from-brand-blue to-brand-indigo px-4 py-2.5 text-sm font-medium text-white shadow-[0_6px_20px_rgba(40,108,255,0.28)] transition-all hover:-translate-y-px hover:shadow-[0_10px_28px_rgba(40,108,255,0.38)] disabled:translate-y-0 disabled:opacity-70"
+          className="group mt-1 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-blue-strong px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-blue-hover disabled:opacity-70"
         >
           {pending ? (
             <>

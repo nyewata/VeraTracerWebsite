@@ -37,10 +37,10 @@ export default function DocsIndexPage() {
           <Link
             key={href}
             href={href}
-            className="group no-underline rounded-xl border border-brand-line bg-white p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-blue/35 hover:shadow-[0_12px_32px_rgba(11,31,63,0.07)]"
+            className="group no-underline rounded-xl border border-brand-line bg-white p-5 transition-colors duration-200 hover:border-brand-blue/40"
           >
-            <span className="mb-3.5 flex size-9 items-center justify-center rounded-lg bg-gradient-to-br from-brand-blue to-brand-indigo">
-              <Icon className="size-[18px] text-white" strokeWidth={2.25} />
+            <span className="mb-3 flex text-brand-blue">
+              <Icon className="size-[18px]" strokeWidth={1.75} />
             </span>
             <span className="mb-1.5 block font-heading text-[15.5px] font-semibold text-foreground">
               {title}

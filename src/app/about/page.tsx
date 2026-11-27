@@ -12,7 +12,6 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <PageShell
-      eyebrow="About"
       title="Analysis should be reversible"
       lede="Most data tooling is built around getting to an answer. VeraTracer is built around the part that actually takes the time — getting there wrong first, and needing to go back."
     >

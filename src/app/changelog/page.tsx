@@ -74,7 +74,6 @@ const tagStyle: Record<string, string> = {
 export default function ChangelogPage() {
   return (
     <PageShell
-      eyebrow="Changelog"
       title="What has changed"
       lede="VeraTracer Desktop is pre-release. This page tracks what has landed, what is planned, and what we have deliberately left out."
     >
@@ -86,7 +85,7 @@ export default function ChangelogPage() {
             </h2>
             {entry.tag && (
               <span
-                className={`rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.06em] ${tagStyle[entry.tag]}`}
+                className={`rounded-full border px-2.5 py-0.5 font-mono text-[11.5px] uppercase tracking-[0.06em] ${tagStyle[entry.tag]}`}
               >
                 {entry.tag}
               </span>

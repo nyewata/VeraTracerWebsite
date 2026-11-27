@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { AmbientBackground } from "@/components/site/ambient-background";
-import { CursorGlow } from "@/components/site/cursor-glow";
 import { Footer } from "@/components/site/footer";
 import { Nav, siteLinks } from "@/components/site/nav";
 import { PlatformCta } from "@/components/site/platform-cta";
@@ -32,8 +30,6 @@ const footnotes = [
 export default function Home() {
   return (
     <>
-      <AmbientBackground />
-      <CursorGlow />
       <div className="relative z-20">
         <Nav links={siteLinks} />
         <main>

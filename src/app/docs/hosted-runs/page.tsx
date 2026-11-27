@@ -92,7 +92,7 @@ export default function HostedRunsPage() {
             className="rounded-xl border border-brand-line bg-white p-4"
           >
             <span
-              className={`mb-2 inline-block rounded-md border px-2 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.06em] ${
+              className={`mb-2 inline-block rounded-md border px-2 py-0.5 font-mono text-[11.5px] uppercase tracking-[0.06em] ${
                 item.same
                   ? "border-[#047857]/25 bg-[#047857]/8 text-[#047857]"
                   : "border-[#C2410C]/25 bg-[#C2410C]/8 text-[#C2410C]"

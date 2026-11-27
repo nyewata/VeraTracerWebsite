@@ -51,7 +51,7 @@ export function ShortcutsTable() {
               onClick={() => setOverride(key)}
               className={`rounded-lg px-4 py-1.5 text-[13.5px] font-medium transition-colors ${
                 active
-                  ? "bg-white text-foreground shadow-[0_1px_3px_rgba(11,31,63,0.10)]"
+                  ? "bg-white text-foreground shadow-[0_1px_2px_rgba(11,31,63,0.14)]"
                   : "text-brand-muted hover:text-foreground"
               }`}
             >

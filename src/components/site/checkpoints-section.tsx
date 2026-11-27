@@ -27,9 +27,6 @@ export function CheckpointsSection() {
     <section id="checkpoints" className="bg-brand-bg-2 py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-5">
         <Reveal className="mb-14 max-w-xl">
-          <span className="mb-3.5 block font-mono text-xs uppercase tracking-[0.08em] text-brand-blue">
-            Checkpoints
-          </span>
           <h2 className="mb-4 text-balance font-heading text-[clamp(28px,3.4vw,40px)] font-semibold leading-[1.15]">
             Every run is a checkpoint you can return to
           </h2>
@@ -49,8 +46,8 @@ export function CheckpointsSection() {
           {features.map(({ icon: Icon, title, body }) => (
             <StaggerItem key={title}>
               <div className="group h-full bg-white p-8 transition-colors duration-300 hover:bg-brand-surface-2">
-                <div className="mb-5 flex size-10 items-center justify-center rounded-lg bg-gradient-to-br from-brand-blue to-brand-indigo transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
-                  <Icon className="size-5 text-white" strokeWidth={2.25} />
+                <div className="mb-4 flex text-brand-blue">
+                  <Icon className="size-5" strokeWidth={1.75} />
                 </div>
                 <h4 className="mb-2.5 font-heading text-base font-semibold">
                   {title}

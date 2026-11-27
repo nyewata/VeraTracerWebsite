@@ -1,12 +1,13 @@
 "use client";
 
+import { Check } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "./reveal";
 
 const lines = [
-  { t: "00.04s", path: "import cohort_churn.csv" },
-  { t: "00.11s", path: "join → billing_events" },
-  { t: "00.09s", path: "filter status = 'active'" },
-  { t: "00.06s", path: "group_by(region, plan)" },
+  { t: "00.04s", path: "load cohort_churn.csv" },
+  { t: "00.11s", path: "join billing_events on account" },
+  { t: "00.09s", path: "filter status == \"active\"" },
+  { t: "00.06s", path: "summarize by region, plan" },
   { t: "00.02s", path: "checkpoint saved · cleaned_v2" },
 ];
 
@@ -21,9 +22,6 @@ export function SpeedSection() {
     <section id="speed" className="py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-5">
         <Reveal className="mb-16 max-w-xl">
-          <span className="mb-3.5 block font-mono text-xs uppercase tracking-[0.08em] text-brand-blue">
-            Speed
-          </span>
           <h2 className="mb-4 text-balance font-heading text-[clamp(28px,3.4vw,40px)] font-semibold leading-[1.15]">
             Built for the moment you&apos;d normally wait
           </h2>
@@ -35,14 +33,14 @@ export function SpeedSection() {
         </Reveal>
 
         <div className="grid overflow-hidden rounded-2xl border border-brand-line bg-brand-surface md:grid-cols-[0.9fr_1.1fr]">
-          <Reveal className="flex flex-col justify-center p-10 md:p-12">
+          <Reveal className="flex min-w-0 flex-col justify-center p-6 sm:p-10 md:p-12">
             <h3 className="mb-3.5 font-heading text-2xl font-semibold">
               Full speed, full history
             </h3>
             <p className="mb-6 leading-relaxed text-brand-muted">
-              Every run executes against an in-memory columnar engine, so
-              even multi-join queries over tens of millions of rows return
-              before you&apos;ve moved your hand to the next key.
+              Every run streams through a columnar engine on all your cores.
+              On a laptop, five million rows load in about a second and a
+              half, and a join across them finishes in about two.
             </p>
             <Stagger className="flex flex-col gap-2.5">
               {features.map((f) => (
@@ -50,19 +48,19 @@ export function SpeedSection() {
                   key={f}
                   className="flex items-center gap-2.5 font-mono text-[13px] text-brand-muted"
                 >
-                  <span className="text-brand-blue">→</span>
+                  <span className="text-brand-blue" aria-hidden>→</span>
                   {f}
                 </StaggerItem>
               ))}
             </Stagger>
           </Reveal>
 
-          <div className="flex flex-col justify-center border-t border-brand-line bg-brand-bg-2 px-8 py-10 md:border-l md:border-t-0">
+          <div className="flex min-w-0 flex-col justify-center border-t border-brand-line bg-brand-bg-2 px-4 py-8 sm:px-8 sm:py-10 md:border-l md:border-t-0">
             <div className="mb-4 flex items-center justify-between">
-              <span className="font-mono text-[10.5px] uppercase tracking-[0.07em] text-brand-muted-2">
+              <span className="font-mono text-[11px] uppercase tracking-[0.07em] text-brand-muted-2">
                 Run log
               </span>
-              <span className="font-mono text-[10.5px] text-brand-muted-2">
+              <span className="font-mono text-[11px] text-brand-muted-2">
                 0.32s total
               </span>
             </div>
@@ -73,8 +71,8 @@ export function SpeedSection() {
                   key={line.path}
                   className="reveal flex items-center gap-3 rounded-lg border border-brand-line bg-white px-3 py-2 font-mono text-[12.5px] [--rise-x:-10px] [--rise-y:0px]"
                 >
-                  <span className="pop-in flex size-4 shrink-0 items-center justify-center rounded-full bg-[#047857]/12 text-[9px] text-[#047857]">
-                    ✓
+                  <span className="pop-in flex size-4 shrink-0 items-center justify-center rounded-full bg-[#047857]/12 text-[#047857]">
+                    <Check className="size-2.5" strokeWidth={3} aria-hidden />
                   </span>
                   <span className="min-w-0 flex-1 truncate text-foreground">
                     {line.path}

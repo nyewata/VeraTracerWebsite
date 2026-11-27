@@ -65,9 +65,9 @@ export function Footer({ footnotes }: { footnotes?: Footnote[] }) {
         <div className="flex flex-wrap gap-x-14 gap-y-8">
           {columns.map((col) => (
             <div key={col.title}>
-              <h5 className="mb-3.5 font-mono text-[11px] uppercase tracking-[0.06em] text-brand-muted-2">
+              <h2 className="mb-3.5 font-mono text-[11px] uppercase tracking-[0.06em] text-brand-muted-2">
                 {col.title}
-              </h5>
+              </h2>
               {col.links.map((link) => (
                 <Link
                   key={col.title + link.label}
@@ -106,7 +106,7 @@ export function Footer({ footnotes }: { footnotes?: Footnote[] }) {
                   <a
                     href={`#fnref-${i + 1}`}
                     aria-label={`${t.footer.backToReference} ${i + 1}`}
-                    className="text-brand-blue transition-colors hover:text-brand-indigo"
+                    className="text-brand-blue transition-colors hover:text-brand-blue-hover"
                   >
                     ↩
                   </a>

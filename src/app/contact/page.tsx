@@ -31,7 +31,6 @@ const channels = [
 export default function ContactPage() {
   return (
     <PageShell
-      eyebrow="Contact"
       title="Get in touch"
       lede="Bug reports and “this should work and doesn't” messages are the most useful thing you can send us. There is no ticket queue to get lost in — a person reads these."
     >

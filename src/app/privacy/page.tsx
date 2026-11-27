@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/site/page-shell";
 import { CONTACT_EMAIL, COMPANY_NAME } from "@/lib/site";
-import { POLICY_UPDATED } from "@/lib/legal";
+import { PRIVACY_UPDATED } from "@/lib/legal";
 
 export const metadata: Metadata = {
   title: "Privacy policy — VeraTracer",
@@ -13,17 +13,17 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <PageShell
-      eyebrow="Legal"
       title="Privacy policy"
-      lede={`How ${COMPANY_NAME} handles personal data across VeraTracer Desktop and this website. Last updated ${POLICY_UPDATED}.`}
+      lede={`How ${COMPANY_NAME} handles personal data across VeraTracer Desktop and this website. Last updated ${PRIVACY_UPDATED}.`}
     >
       <h2>The short version</h2>
       <p>
         VeraTracer Desktop runs on your machine, contains no telemetry, and is
         built so that it cannot make outbound network requests. It does not
         collect your data because it has no way to send it anywhere. This
-        website collects no analytics and sets no tracking cookies. If you email
-        us, we keep the email.
+        website counts page views with cookie-free analytics and sets no
+        tracking cookies. If you ask to be told about the launch, we keep your
+        email address for that. If you email us, we keep the email.
       </p>
       <p>
         The rest of this page says the same thing in more detail. See{" "}
@@ -56,8 +56,12 @@ export default function PrivacyPage() {
       <h2>This website</h2>
       <h3>Analytics</h3>
       <p>
-        None. There is no analytics provider, no tag manager, no advertising
-        pixel and no third-party script that observes your visit.
+        We count visits with Vercel Web Analytics, which our host provides. It
+        records the page you viewed, the site that referred you, your browser,
+        operating system and device type, and your country. It sets no cookies
+        and does not follow you across other websites. There is no tag manager,
+        no advertising pixel and no other third-party script that observes your
+        visit.
       </p>
       <h3>Cookies</h3>
       <p>
@@ -73,11 +77,14 @@ export default function PrivacyPage() {
       </p>
       <h3>Forms</h3>
       <p>
-        The launch-notification, contact, sign-in and sign-up forms are
-        currently interface only. They have no backend, so anything typed into
-        them is discarded in your browser and never reaches a server. When they
-        are connected, this page will be updated to describe what is collected
-        and why, before the change ships.
+        The launch-notification form stores the email address you enter, with
+        the time you entered it, in our database, so that we can tell you when
+        VeraTracer Desktop is released. We use it for nothing else and delete
+        it if you ask. The contact form sends nothing itself: it opens your own
+        email app with your message written out. The sign-in and sign-up forms
+        are interface only; anything typed into them is discarded in your
+        browser. When they are connected, this page will be updated to describe
+        what is collected and why, before the change ships.
       </p>
 
       <h2>If you email us</h2>
@@ -92,7 +99,7 @@ export default function PrivacyPage() {
       <p>
         We do not sell personal data and we do not share it for advertising. The
         only third parties involved are the infrastructure providers who host
-        this website and carry our email. They process data on our instructions.
+        this website, its analytics and database, and carry our email. They process data on our instructions.
       </p>
 
       <h2>Your rights</h2>

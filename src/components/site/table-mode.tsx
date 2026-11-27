@@ -104,7 +104,7 @@ export function TableMode() {
   const add = (s: Step) => setSteps((prev) => [...prev, s]);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-brand-line bg-white shadow-[0_10px_40px_rgba(11,31,63,0.06)]">
+    <div className="overflow-hidden rounded-2xl border border-brand-line bg-white shadow-[0_1px_2px_rgba(11,31,63,0.04),0_8px_24px_rgba(11,31,63,0.06)]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-brand-line px-5 py-3.5">
         <span className="flex items-center gap-2 font-mono text-[11.5px] font-semibold uppercase tracking-[0.09em] text-brand-muted">
           <Table2 className="size-3.5" /> Table mode
@@ -121,7 +121,7 @@ export function TableMode() {
       <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr]">
         {/* graphical side */}
         <div className="border-b border-brand-line p-5 lg:border-b-0 lg:border-r">
-          <p className="mb-3 font-mono text-[10.5px] uppercase tracking-[0.07em] text-brand-muted-2">
+          <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.07em] text-brand-muted-2">
             Commands
           </p>
           <div className="mb-5 flex flex-wrap gap-2">
@@ -146,10 +146,10 @@ export function TableMode() {
           </div>
 
           <div className="mb-2 flex items-baseline justify-between">
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.07em] text-brand-muted-2">
+            <p className="font-mono text-[11px] uppercase tracking-[0.07em] text-brand-muted-2">
               Result
             </p>
-            <p className="font-mono text-[10.5px] text-brand-muted-2">
+            <p className="font-mono text-[11px] text-brand-muted-2">
               {rows.length} rows · {fields.length} columns
             </p>
           </div>
@@ -190,7 +190,7 @@ export function TableMode() {
         {/* generated code */}
         <div className="flex flex-col bg-brand-bg-2/40">
           <div className="border-b border-brand-line px-4 py-2">
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.07em] text-brand-muted-2">
+            <span className="font-mono text-[11px] uppercase tracking-[0.07em] text-brand-muted-2">
               Written for you
             </span>
           </div>
@@ -220,7 +220,7 @@ export function TableMode() {
         </div>
       </div>
 
-      <div className="flex items-center justify-between border-t border-brand-line px-5 py-2.5 font-mono text-[10.5px] text-brand-muted-2">
+      <div className="flex items-center justify-between border-t border-brand-line px-5 py-2.5 font-mono text-[11px] text-brand-muted-2">
         <span>{steps.length} command{steps.length === 1 ? "" : "s"} · {script.length} lines</span>
         <span>VeraScript · UTF-8</span>
       </div>
@@ -251,7 +251,7 @@ function Cmd({
     >
       <Icon className="size-3.5" />
       {label}
-      {done && <span className="font-mono text-[10px]">added</span>}
+      {done && <span className="font-mono text-[11px]">added</span>}
     </button>
   );
 }

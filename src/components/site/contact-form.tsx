@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Loader2, Send } from "lucide-react";
+import { Check, Send } from "lucide-react";
 import { CONTACT_EMAIL } from "@/lib/site";
 
-type Status = "idle" | "pending" | "done";
+type Status = "idle" | "done";
 
 const topics = [
   "General question",
@@ -14,43 +14,52 @@ const topics = [
 ];
 
 /**
- * Front end only. Nothing is transmitted — the message is held in component
- * state and discarded. To wire it up, POST the form values from
- * `handleSubmit` and keep the pending/done states as they are.
+ * There is no inbox behind this form yet, so sending opens the visitor's own
+ * email app with the message already written — addressed to the mailbox for
+ * the topic chosen — rather than accepting it and quietly discarding it.
  */
+function mailboxFor(topic: string): string {
+  if (topic === "Security disclosure") return CONTACT_EMAIL.security;
+  if (topic === "Bug report") return CONTACT_EMAIL.support;
+  return CONTACT_EMAIL.general;
+}
+
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
+  const [mailbox, setMailbox] = useState<string>(CONTACT_EMAIL.general);
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status === "pending") return;
-    setStatus("pending");
-    // TODO: POST the form values to the support inbox.
-    window.setTimeout(() => setStatus("done"), 700);
+    const form = new FormData(event.currentTarget);
+    const field = (name: string) => String(form.get(name) ?? "").trim();
+    const to = mailboxFor(field("topic"));
+    const body = `${field("message")}\n\n— ${field("name")}${field("email") ? ` <${field("email")}>` : ""}`;
+    setMailbox(to);
+    setStatus("done");
+    window.location.href = `mailto:${to}?subject=${encodeURIComponent(field("topic"))}&body=${encodeURIComponent(body)}`;
   }
 
   if (status === "done") {
     return (
       <div
         role="status"
-        className="rounded-2xl border border-brand-blue/25 bg-brand-blue/8 p-6 text-center"
+        className="rounded-xl border border-brand-blue/25 bg-brand-blue-soft p-6 text-center"
       >
-        <span className="mx-auto mb-3 flex size-10 items-center justify-center rounded-full bg-brand-blue text-white">
+        <span className="mx-auto mb-3 flex size-10 items-center justify-center rounded-full bg-brand-blue-strong text-white">
           <Check className="size-5" strokeWidth={2.5} />
         </span>
         <p className="mb-1 font-heading text-[15.5px] font-semibold text-foreground">
-          Message ready to send
+          Your email app should have opened
         </p>
         <p className="text-[13.5px] leading-relaxed text-brand-muted">
-          The contact form is not connected to an inbox yet. In the meantime,
-          email us at{" "}
-          <a
-            href={`mailto:${CONTACT_EMAIL.general}`}
-            className="font-medium text-brand-blue underline underline-offset-2"
-          >
-            {CONTACT_EMAIL.general}
+          Your message is written there, ready to send. If nothing opened, email{" "}
+          <a href={`mailto:${mailbox}`} className="font-medium text-brand-blue-strong underline underline-offset-2">
+            {mailbox}
           </a>
-          .
+          .{" "}
+          <button type="button" onClick={() => setStatus("idle")} className="font-medium text-brand-blue-strong underline underline-offset-2">
+            Back to the form
+          </button>
         </p>
       </div>
     );
@@ -59,7 +68,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-brand-line bg-white p-6 shadow-[0_10px_36px_rgba(11,31,63,0.05)]"
+      className="rounded-2xl border border-brand-line bg-white p-6 shadow-[0_1px_2px_rgba(11,31,63,0.04),0_8px_24px_rgba(11,31,63,0.06)]"
     >
       <div className="mb-4 grid gap-4 sm:grid-cols-2">
         <div>
@@ -131,15 +140,10 @@ export function ContactForm() {
 
       <button
         type="submit"
-        disabled={status === "pending"}
-        className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-br from-brand-blue to-brand-indigo px-5 py-2.5 text-sm font-medium text-white shadow-[0_6px_20px_rgba(40,108,255,0.28)] transition-all hover:-translate-y-px hover:shadow-[0_10px_28px_rgba(40,108,255,0.38)] disabled:translate-y-0 disabled:opacity-70"
+        className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-blue-strong px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-blue-hover disabled:opacity-70"
       >
-        {status === "pending" ? (
-          <Loader2 className="size-4 animate-spin" />
-        ) : (
-          <Send className="size-4" />
-        )}
-        Send message
+        <Send className="size-4" />
+        Write the email
       </button>
     </form>
   );

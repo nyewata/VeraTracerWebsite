@@ -56,7 +56,7 @@ export function LanguageSwitcher() {
           role="listbox"
           aria-label={t.language.label}
           // opens upward: the switcher is the last thing in the footer
-          className="absolute bottom-full right-0 z-50 mb-2 w-[236px] overflow-hidden rounded-xl border border-brand-line bg-white py-1 shadow-[0_12px_36px_rgba(11,31,63,0.14)]"
+          className="absolute bottom-full right-0 z-50 mb-2 w-[236px] overflow-hidden rounded-xl border border-brand-line bg-white py-1 shadow-[0_2px_4px_rgba(11,31,63,0.04),0_16px_40px_rgba(11,31,63,0.08)]"
         >
           {LOCALES.map((l) => {
             const active = l.code === locale;

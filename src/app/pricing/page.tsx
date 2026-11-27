@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check, Minus } from "lucide-react";
-import { AmbientBackground } from "@/components/site/ambient-background";
 import { Footer } from "@/components/site/footer";
 import { Nav, siteLinks } from "@/components/site/nav";
 import { Reveal } from "@/components/site/reveal";
@@ -100,24 +99,26 @@ function CellMark({ value }: { value: Cell }) {
   if (typeof value === "string")
     return <span className="font-mono text-[12px] text-brand-muted">{value}</span>;
   return value ? (
-    <Check className="mx-auto size-4 text-[#047857]" strokeWidth={2.5} />
+    <>
+      <Check className="mx-auto size-4 text-[#047857]" strokeWidth={2.5} aria-hidden />
+      <span className="sr-only">Included</span>
+    </>
   ) : (
-    <Minus className="mx-auto size-4 text-brand-muted-2/60" strokeWidth={2} />
+    <>
+      <Minus className="mx-auto size-4 text-brand-muted-2" strokeWidth={2} aria-hidden />
+      <span className="sr-only">Not included</span>
+    </>
   );
 }
 
 export default function PricingPage() {
   return (
     <>
-      <AmbientBackground />
       <div className="relative z-20">
         <Nav links={siteLinks} />
 
         <main className="mx-auto max-w-6xl px-5 pb-24 pt-10 md:pt-16">
           <Reveal className="mx-auto mb-14 max-w-2xl text-center">
-            <span className="mb-3.5 block font-mono text-xs uppercase tracking-[0.08em] text-brand-blue">
-              Pricing
-            </span>
             <h1 className="mb-4 text-balance font-heading text-[clamp(32px,4vw,46px)] font-semibold leading-[1.08] tracking-tight">
               Free on your machine. Priced when it leaves it.
             </h1>
@@ -137,8 +138,8 @@ export default function PricingPage() {
                 <div
                   className={`flex h-full flex-col rounded-2xl border bg-white p-7 ${
                     tier.highlight
-                      ? "border-brand-blue/40 shadow-[0_14px_44px_rgba(40,108,255,0.12)]"
-                      : "border-brand-line shadow-[0_10px_36px_rgba(11,31,63,0.05)]"
+                      ? "border-brand-blue/40 shadow-[0_1px_2px_rgba(11,31,63,0.04),0_8px_24px_rgba(11,31,63,0.06)]"
+                      : "border-brand-line shadow-[0_1px_2px_rgba(11,31,63,0.04),0_8px_24px_rgba(11,31,63,0.06)]"
                   }`}
                 >
                   <div className="mb-5 flex items-center justify-between">
@@ -147,7 +148,7 @@ export default function PricingPage() {
                     </h2>
                     {tier.status && (
                       <span
-                        className={`rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] ${
+                        className={`rounded-full border px-2 py-0.5 font-mono text-[11.5px] uppercase tracking-[0.06em] ${
                           tier.status.tone === "blue"
                             ? "border-brand-blue/25 bg-brand-blue/8 text-brand-blue"
                             : "border-[#C2410C]/25 bg-[#C2410C]/8 text-[#C2410C]"
@@ -185,9 +186,9 @@ export default function PricingPage() {
 
                   <Link
                     href={tier.cta.href}
-                    className={`group mt-auto inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-[15px] font-medium transition-all ${
+                    className={`group mt-auto inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-[15px] font-medium transition-colors ${
                       tier.highlight
-                        ? "bg-gradient-to-br from-brand-blue to-brand-indigo text-white shadow-[0_8px_24px_rgba(40,108,255,0.28)] hover:-translate-y-0.5"
+                        ? "bg-brand-blue-strong text-white hover:bg-brand-blue-hover"
                         : "border border-brand-line text-foreground hover:border-brand-blue/40 hover:bg-brand-surface-2"
                     }`}
                   >
@@ -207,13 +208,13 @@ export default function PricingPage() {
               <table className="w-full min-w-[560px] border-collapse text-[14px]">
                 <thead>
                   <tr className="border-b border-brand-line">
-                    <th className="px-5 py-3 text-left font-mono text-[10.5px] uppercase tracking-[0.07em] text-brand-muted-2">
+                    <th className="px-5 py-3 text-left font-mono text-[11.5px] uppercase tracking-[0.07em] text-brand-muted-2">
                       Capability
                     </th>
                     {["Desktop", "Cloud", "Enterprise"].map((h) => (
                       <th
                         key={h}
-                        className="px-5 py-3 text-center font-mono text-[10.5px] uppercase tracking-[0.07em] text-brand-muted-2"
+                        className="px-5 py-3 text-center font-mono text-[11.5px] uppercase tracking-[0.07em] text-brand-muted-2"
                       >
                         {h}
                       </th>

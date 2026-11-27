@@ -12,7 +12,6 @@ export const metadata: Metadata = {
 export default function SecurityPage() {
   return (
     <PageShell
-      eyebrow="Security"
       title="Your data does not leave your machine"
       lede="VeraTracer Desktop reads and writes files on your own disk and has no route to send them anywhere. That is a property of how the app is built, not a policy we promise to keep."
     >

@@ -192,7 +192,7 @@ export function CheckpointDemo() {
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-brand-line bg-white shadow-[0_10px_40px_rgba(11,31,63,0.06)]">
+    <div className="overflow-hidden rounded-2xl border border-brand-line bg-white shadow-[0_1px_2px_rgba(11,31,63,0.04),0_8px_24px_rgba(11,31,63,0.06)]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-brand-line px-5 py-3.5">
         <span className="font-mono text-[11.5px] font-semibold uppercase tracking-[0.09em] text-brand-muted">
           analysis.verascript · checkpoint graph
@@ -238,7 +238,7 @@ export function CheckpointDemo() {
               {current.branch}
             </span>
             {current.startsBranch && charIdx < len(current.code) && (
-              <span className="font-mono text-[10.5px] text-brand-muted-2">
+              <span className="font-mono text-[11px] text-brand-muted-2">
                 rewriting from L{current.gutter}
               </span>
             )}
@@ -281,7 +281,7 @@ export function CheckpointDemo() {
         </div>
       </div>
 
-      <div className="flex items-center justify-between border-t border-brand-line px-5 py-2.5 font-mono text-[10.5px] text-brand-muted-2">
+      <div className="flex items-center justify-between border-t border-brand-line px-5 py-2.5 font-mono text-[11px] text-brand-muted-2">
         <span>
           {done ? "4 branches · 11 checkpoints" : `writing L${current.gutter}…`}
         </span>

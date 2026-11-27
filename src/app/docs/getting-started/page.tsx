@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LAUNCH_DATE_LONG } from "@/lib/launch";
 
 export const metadata: Metadata = { title: "Getting started" };
 
@@ -14,7 +15,8 @@ export default function GettingStartedPage() {
 
       <h2>1. Install the app</h2>
       <p>
-        VeraTracer Desktop is available for macOS, Windows and Linux from the{" "}
+        VeraTracer Desktop launches for macOS on {LAUNCH_DATE_LONG}, with Windows
+        and Linux to follow; get it from the{" "}
         <Link href="/desktop">Desktop page</Link>. It runs entirely on your
         machine — nothing is uploaded when you run a workflow locally.
       </p>

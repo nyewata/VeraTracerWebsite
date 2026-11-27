@@ -15,14 +15,6 @@ export const metadata: Metadata = {
 export default function SignupPage() {
   return (
     <div className="relative flex min-h-screen flex-col bg-brand-bg-2">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[420px]"
-        style={{
-          background:
-            "radial-gradient(60% 100% at 50% 0%, rgba(40,108,255,0.10), transparent 70%)",
-        }}
-      />
 
       <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-6">
         <Link
@@ -44,7 +36,7 @@ export default function SignupPage() {
         <div className="w-full max-w-[400px]">
           <div className="mb-8 text-center">
             <Link href="/" className="mb-5 inline-block">
-              <VeraMark gradient className="mx-auto h-11 w-auto" />
+              <VeraMark className="mx-auto h-11 w-auto text-brand-blue" />
             </Link>
             <h1 className="mb-2 font-heading text-[26px] font-semibold tracking-tight">
               Create your account
@@ -54,7 +46,7 @@ export default function SignupPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-brand-line bg-white p-6 shadow-[0_12px_40px_rgba(11,31,63,0.07)] sm:p-7">
+          <div className="rounded-xl border border-brand-line bg-white p-6 shadow-[0_1px_2px_rgba(11,31,63,0.04),0_8px_24px_rgba(11,31,63,0.06)] sm:p-7">
             <SignupForm />
           </div>
 

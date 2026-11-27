@@ -68,10 +68,10 @@ export function NotifyForm({ tone = "light" }: { tone?: "light" | "dark" }) {
         <button
           type="submit"
           disabled={pending}
-          className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-6 py-3 text-[15px] font-medium transition-all disabled:opacity-70 ${
+          className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-lg px-6 py-3 text-[15px] font-medium transition-colors disabled:opacity-70 ${
             dark
-              ? "bg-white text-brand-blue hover:-translate-y-px"
-              : "bg-gradient-to-br from-brand-blue to-brand-indigo text-white shadow-[0_6px_20px_rgba(40,108,255,0.28)] hover:-translate-y-px hover:shadow-[0_10px_28px_rgba(40,108,255,0.38)]"
+              ? "bg-white text-brand-blue-strong hover:bg-brand-blue-soft"
+              : "bg-brand-blue-strong text-white hover:bg-brand-blue-hover"
           }`}
         >
           {pending && <Loader2 className="size-4 animate-spin" />}

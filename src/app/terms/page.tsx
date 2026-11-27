@@ -13,7 +13,6 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <PageShell
-      eyebrow="Legal"
       title="Terms of use"
       lede={`The agreement between you and ${COMPANY_NAME} covering VeraTracer Desktop and this website. Last updated ${POLICY_UPDATED}.`}
     >
