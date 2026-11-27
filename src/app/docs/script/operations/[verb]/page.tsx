@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { appToolHref } from "@/content/app/tools";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Declaration } from "@/components/docs/declaration";
@@ -60,7 +61,7 @@ export default async function OperationPage({ params }: { params: Promise<{ verb
     <>
       <h1 className="code">{v.verb}</h1>
       <p className="lede">{v.summary}</p>
-      <InTheApp path={doc.app} />
+      <InTheApp path={doc.app} href={appToolHref(v.verb)} />
       <Declaration verb={v} />
 
       <h2 id="overview">Overview</h2>

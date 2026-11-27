@@ -1,0 +1,1145 @@
+{
+  "column-menu": {
+    "file": "column-menu.2e9ab0f173.webp",
+    "width": 184,
+    "height": 278,
+    "markers": []
+  },
+  "command-palette": {
+    "file": "command-palette.f662394a40.webp",
+    "width": 580,
+    "height": 328,
+    "markers": []
+  },
+  "edit-step": {
+    "file": "edit-step.1e7c610923.webp",
+    "width": 359,
+    "height": 770,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 19.75,
+        "side": "left"
+      },
+      {
+        "n": 2,
+        "x": 4.46,
+        "y": 44.16,
+        "side": "left"
+      },
+      {
+        "n": 3,
+        "x": 4.46,
+        "y": 68.58,
+        "side": "left"
+      },
+      {
+        "n": 4,
+        "x": 4.46,
+        "y": 77.15,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "by",
+        "label": "Columns"
+      },
+      {
+        "arg": "different",
+        "label": "Must differ in"
+      },
+      {
+        "arg": "similar",
+        "label": "Alike, not identical"
+      },
+      {
+        "arg": "distance",
+        "label": "Typing mistakes allowed"
+      }
+    ]
+  },
+  "file-menu": {
+    "file": "file-menu.015a7e47d1.webp",
+    "width": 220,
+    "height": 297,
+    "markers": []
+  },
+  "filter-filled": {
+    "file": "filter-filled.0880525fda.webp",
+    "width": 359,
+    "height": 504,
+    "markers": [
+      {
+        "n": 1,
+        "x": 0,
+        "y": 2.18,
+        "side": "left"
+      },
+      {
+        "n": 2,
+        "x": 4.46,
+        "y": 19.82,
+        "side": "left"
+      },
+      {
+        "n": 3,
+        "x": 4.46,
+        "y": 32.91,
+        "side": "left"
+      },
+      {
+        "n": 4,
+        "x": 4.46,
+        "y": 59.5,
+        "side": "left"
+      },
+      {
+        "n": 5,
+        "x": 4.46,
+        "y": 80.93,
+        "side": "left"
+      },
+      {
+        "n": 6,
+        "x": 95.54,
+        "y": 94.82,
+        "side": "right"
+      }
+    ]
+  },
+  "find-in-table": {
+    "file": "find-in-table.2e689f21f7.webp",
+    "width": 986,
+    "height": 200,
+    "markers": []
+  },
+  "group-menu": {
+    "file": "group-menu.f6b15f60f4.webp",
+    "width": 236,
+    "height": 190,
+    "markers": []
+  },
+  "grouped-result": {
+    "file": "grouped-result.929dba8eb7.webp",
+    "width": 986,
+    "height": 582,
+    "markers": []
+  },
+  "load-csv": {
+    "file": "load-csv.46afe3615f.webp",
+    "width": 359,
+    "height": 617,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 19.01,
+        "side": "left"
+      },
+      {
+        "n": 2,
+        "x": 4.46,
+        "y": 29.71,
+        "side": "left"
+      },
+      {
+        "n": 3,
+        "x": 4.46,
+        "y": 40.4,
+        "side": "left"
+      },
+      {
+        "n": 4,
+        "x": 4.46,
+        "y": 54.66,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "path",
+        "label": "File"
+      },
+      {
+        "arg": "delimiter",
+        "label": "Separator"
+      },
+      {
+        "arg": "header_row",
+        "label": "Column names are on row"
+      },
+      {
+        "arg": "dates",
+        "label": "Dates like 03/04/2025"
+      }
+    ]
+  },
+  "new-data-panel": {
+    "file": "new-data-panel.5b3c59a61b.webp",
+    "width": 359,
+    "height": 326,
+    "markers": []
+  },
+  "package-panel": {
+    "file": "package-panel.2f41435ecf.webp",
+    "width": 359,
+    "height": 459,
+    "markers": []
+  },
+  "prepare-menu": {
+    "file": "prepare-menu.b25b9fd920.webp",
+    "width": 220,
+    "height": 249,
+    "markers": []
+  },
+  "project-start": {
+    "file": "project-start.910c6067a9.webp",
+    "width": 592,
+    "height": 470,
+    "markers": []
+  },
+  "proof-pane": {
+    "file": "proof-pane.302d0fd16a.webp",
+    "width": 299,
+    "height": 576,
+    "markers": []
+  },
+  "sample-project-home": {
+    "file": "sample-project-home.776d278f84.webp",
+    "width": 912,
+    "height": 344,
+    "markers": []
+  },
+  "script-mode": {
+    "file": "script-mode.0378316ca3.webp",
+    "width": 1280,
+    "height": 800,
+    "markers": [
+      {
+        "n": 1,
+        "x": 24.22,
+        "y": 13.13,
+        "side": "center"
+      },
+      {
+        "n": 2,
+        "x": 57.19,
+        "y": 13.13,
+        "side": "center"
+      },
+      {
+        "n": 3,
+        "x": 60.64,
+        "y": 60.12,
+        "side": "left"
+      },
+      {
+        "n": 4,
+        "x": 88.36,
+        "y": 9.13,
+        "side": "center"
+      },
+      {
+        "n": 5,
+        "x": 52.78,
+        "y": 65.31,
+        "side": "right"
+      }
+    ]
+  },
+  "settings": {
+    "file": "settings.a939d0f4fc.webp",
+    "width": 620,
+    "height": 692,
+    "markers": []
+  },
+  "tool-age": {
+    "file": "tool-age.d0b20a7074.webp",
+    "width": 359,
+    "height": 773,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 19.33,
+        "side": "left"
+      },
+      {
+        "n": 2,
+        "x": 4.46,
+        "y": 30.71,
+        "side": "left"
+      },
+      {
+        "n": 3,
+        "x": 4.46,
+        "y": 39.25,
+        "side": "left"
+      },
+      {
+        "n": 4,
+        "x": 4.46,
+        "y": 47.79,
+        "side": "left"
+      },
+      {
+        "n": 5,
+        "x": 4.46,
+        "y": 59.17,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "field",
+        "label": "Column"
+      },
+      {
+        "arg": "as_of",
+        "label": "Age as of"
+      },
+      {
+        "arg": "buckets",
+        "label": "Buckets (days)"
+      },
+      {
+        "arg": "sum",
+        "label": "Total"
+      },
+      {
+        "arg": "by",
+        "label": "One row per"
+      }
+    ]
+  },
+  "tool-append": {
+    "file": "tool-append.26aca2400b.webp",
+    "width": 359,
+    "height": 353,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 47.25,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "others",
+        "label": "Add the rows of"
+      }
+    ]
+  },
+  "tool-benford": {
+    "file": "tool-benford.fbf1ae2b16.webp",
+    "width": 359,
+    "height": 495,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 33.69,
+        "side": "left"
+      },
+      {
+        "n": 2,
+        "x": 4.46,
+        "y": 51.47,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "field",
+        "label": "Column"
+      },
+      {
+        "arg": "digits",
+        "label": "Digits"
+      }
+    ]
+  },
+  "tool-changes": {
+    "file": "tool-changes.d01336c264.webp",
+    "width": 359,
+    "height": 1245,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 9.42,
+        "side": "left"
+      },
+      {
+        "n": 2,
+        "x": 4.46,
+        "y": 24.52,
+        "side": "left"
+      },
+      {
+        "n": 3,
+        "x": 4.46,
+        "y": 33.03,
+        "side": "left"
+      },
+      {
+        "n": 4,
+        "x": 4.46,
+        "y": 40.1,
+        "side": "left"
+      },
+      {
+        "n": 5,
+        "x": 4.46,
+        "y": 47.01,
+        "side": "left"
+      },
+      {
+        "n": 6,
+        "x": 4.46,
+        "y": 78.94,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "by",
+        "label": "Whose history"
+      },
+      {
+        "arg": "order",
+        "label": "In order of"
+      },
+      {
+        "arg": "value",
+        "label": "Watch the amount in"
+      },
+      {
+        "arg": "per",
+        "label": "Compare"
+      },
+      {
+        "arg": "rules",
+        "label": "Flag a row when it…"
+      },
+      {
+        "arg": "keep",
+        "label": "Show"
+      }
+    ]
+  },
+  "tool-compute": {
+    "file": "tool-compute.b9cb92fe7f.webp",
+    "width": 359,
+    "height": 375,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 39.84,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "columns",
+        "label": "New columns"
+      }
+    ]
+  },
+  "tool-distinct": {
+    "file": "tool-distinct.58e6bbe689.webp",
+    "width": 359,
+    "height": 481,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 24.38,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "by",
+        "label": "Columns"
+      }
+    ]
+  },
+  "tool-drop": {
+    "file": "tool-drop.24d523e5b3.webp",
+    "width": 359,
+    "height": 513,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 29.12,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "columns",
+        "label": "Columns"
+      }
+    ]
+  },
+  "tool-duplicates": {
+    "file": "tool-duplicates.9abb3ab462.webp",
+    "width": 359,
+    "height": 851,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 19.6,
+        "side": "left"
+      },
+      {
+        "n": 2,
+        "x": 4.46,
+        "y": 41.69,
+        "side": "left"
+      },
+      {
+        "n": 3,
+        "x": 4.46,
+        "y": 63.78,
+        "side": "left"
+      },
+      {
+        "n": 4,
+        "x": 4.46,
+        "y": 71.54,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "by",
+        "label": "Columns"
+      },
+      {
+        "arg": "different",
+        "label": "Must differ in"
+      },
+      {
+        "arg": "similar",
+        "label": "Alike, not identical"
+      },
+      {
+        "arg": "distance",
+        "label": "Typing mistakes allowed"
+      }
+    ]
+  },
+  "tool-evaluate": {
+    "file": "tool-evaluate.c2a0f77c70.webp",
+    "width": 359,
+    "height": 785,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 21.25,
+        "side": "left"
+      },
+      {
+        "n": 2,
+        "x": 4.46,
+        "y": 32.46,
+        "side": "left"
+      },
+      {
+        "n": 3,
+        "x": 4.46,
+        "y": 43.67,
+        "side": "left"
+      },
+      {
+        "n": 4,
+        "x": 4.46,
+        "y": 52.07,
+        "side": "left"
+      },
+      {
+        "n": 5,
+        "x": 4.46,
+        "y": 69.14,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "book",
+        "label": "Recorded amount"
+      },
+      {
+        "arg": "audited",
+        "label": "Audited amount"
+      },
+      {
+        "arg": "interval",
+        "label": "Sampling interval"
+      },
+      {
+        "arg": "deviation",
+        "label": "An item failed when"
+      },
+      {
+        "arg": "confidence",
+        "label": "Confidence %"
+      }
+    ]
+  },
+  "tool-export": {
+    "file": "tool-export.f4c5ebb478.webp",
+    "width": 359,
+    "height": 378,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 49.28,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "path",
+        "label": "File name"
+      }
+    ]
+  },
+  "tool-filter": {
+    "file": "tool-filter.4ef67d196e.webp",
+    "width": 359,
+    "height": 425,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 35.15,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "where",
+        "label": "Keep rows where"
+      }
+    ]
+  },
+  "tool-gaps": {
+    "file": "tool-gaps.bcfea5f233.webp",
+    "width": 359,
+    "height": 549,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 30.38,
+        "side": "left"
+      },
+      {
+        "n": 2,
+        "x": 4.46,
+        "y": 42.4,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "field",
+        "label": "Column"
+      },
+      {
+        "arg": "by",
+        "label": "Within each"
+      }
+    ]
+  },
+  "tool-join": {
+    "file": "tool-join.5a7adced58.webp",
+    "width": 359,
+    "height": 735,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 22.69,
+        "side": "left"
+      },
+      {
+        "n": 2,
+        "x": 4.46,
+        "y": 31.67,
+        "side": "left"
+      },
+      {
+        "n": 3,
+        "x": 4.46,
+        "y": 57.25,
+        "side": "left"
+      },
+      {
+        "n": 4,
+        "x": 4.46,
+        "y": 63.24,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "right",
+        "label": "Match against"
+      },
+      {
+        "arg": "on",
+        "label": "Match on"
+      },
+      {
+        "arg": "right_on",
+        "label": "Their columns, if named differently"
+      },
+      {
+        "arg": "keep",
+        "label": "Keep"
+      }
+    ]
+  },
+  "tool-load": {
+    "file": "tool-load.522936c449.webp",
+    "width": 359,
+    "height": 409,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 40.78,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "path",
+        "label": "File"
+      }
+    ]
+  },
+  "tool-pivot": {
+    "file": "tool-pivot.048a666eb9.webp",
+    "width": 359,
+    "height": 689,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 24.21,
+        "side": "left"
+      },
+      {
+        "n": 2,
+        "x": 4.46,
+        "y": 51.49,
+        "side": "left"
+      },
+      {
+        "n": 3,
+        "x": 4.46,
+        "y": 61.07,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "rows",
+        "label": "Rows"
+      },
+      {
+        "arg": "columns",
+        "label": "Columns"
+      },
+      {
+        "arg": "sum",
+        "label": "Total"
+      }
+    ]
+  },
+  "tool-rename": {
+    "file": "tool-rename.bca785e9db.webp",
+    "width": 359,
+    "height": 375,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 39.84,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "renames",
+        "label": "Rename"
+      }
+    ]
+  },
+  "tool-sample": {
+    "file": "tool-sample.648d535d64.webp",
+    "width": 359,
+    "height": 939,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 12.49,
+        "side": "left"
+      },
+      {
+        "n": 2,
+        "x": 4.46,
+        "y": 19.31,
+        "side": "left"
+      },
+      {
+        "n": 3,
+        "x": 4.46,
+        "y": 26.33,
+        "side": "left"
+      },
+      {
+        "n": 4,
+        "x": 4.46,
+        "y": 33.36,
+        "side": "left"
+      },
+      {
+        "n": 5,
+        "x": 4.46,
+        "y": 40.39,
+        "side": "left"
+      },
+      {
+        "n": 6,
+        "x": 4.46,
+        "y": 47.42,
+        "side": "left"
+      },
+      {
+        "n": 7,
+        "x": 4.46,
+        "y": 67.44,
+        "side": "left"
+      },
+      {
+        "n": 8,
+        "x": 4.46,
+        "y": 74.26,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "method",
+        "label": "Method"
+      },
+      {
+        "arg": "size",
+        "label": "How many"
+      },
+      {
+        "arg": "confidence",
+        "label": "Confidence %"
+      },
+      {
+        "arg": "tolerable_rate",
+        "label": "Tolerable deviation rate %"
+      },
+      {
+        "arg": "expected_rate",
+        "label": "Expected deviation rate %"
+      },
+      {
+        "arg": "by",
+        "label": "Strata"
+      },
+      {
+        "arg": "allocate",
+        "label": "Share among strata"
+      },
+      {
+        "arg": "seed",
+        "label": "Seed"
+      }
+    ]
+  },
+  "tool-select": {
+    "file": "tool-select.c95c75349d.webp",
+    "width": 359,
+    "height": 513,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 29.12,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "columns",
+        "label": "Columns"
+      }
+    ]
+  },
+  "tool-sort": {
+    "file": "tool-sort.3f2fc30542.webp",
+    "width": 359,
+    "height": 375,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 39.84,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "by",
+        "label": "Sort by"
+      }
+    ]
+  },
+  "tool-statistics": {
+    "file": "tool-statistics.40ce5443c7.webp",
+    "width": 359,
+    "height": 407,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 28.82,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "columns",
+        "label": "Columns"
+      }
+    ]
+  },
+  "tool-stratify": {
+    "file": "tool-stratify.101d7c6732.webp",
+    "width": 359,
+    "height": 545,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 27.41,
+        "side": "left"
+      },
+      {
+        "n": 2,
+        "x": 4.46,
+        "y": 43.56,
+        "side": "left"
+      },
+      {
+        "n": 3,
+        "x": 4.46,
+        "y": 55.67,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "field",
+        "label": "Column"
+      },
+      {
+        "arg": "bands",
+        "label": "Band limits"
+      },
+      {
+        "arg": "intervals",
+        "label": "Number of bands"
+      }
+    ]
+  },
+  "tool-summarize": {
+    "file": "tool-summarize.275115c151.webp",
+    "width": 359,
+    "height": 561,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 17.81,
+        "side": "left"
+      },
+      {
+        "n": 2,
+        "x": 4.46,
+        "y": 34.56,
+        "side": "left"
+      },
+      {
+        "n": 3,
+        "x": 4.46,
+        "y": 57.73,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "by",
+        "label": "One row for each"
+      },
+      {
+        "arg": "calculate",
+        "label": "Calculate"
+      },
+      {
+        "arg": "percent",
+        "label": "Add % of totalEach group's share of the rows, and of each total"
+      }
+    ]
+  },
+  "tool-top": {
+    "file": "tool-top.8faa689040.webp",
+    "width": 359,
+    "height": 357,
+    "markers": [
+      {
+        "n": 1,
+        "x": 4.46,
+        "y": 41.85,
+        "side": "left"
+      }
+    ],
+    "fields": [
+      {
+        "arg": "rows",
+        "label": "Rows"
+      }
+    ]
+  },
+  "tour-foot": {
+    "file": "tour-foot.1004fdd089.webp",
+    "width": 382,
+    "height": 34,
+    "markers": []
+  },
+  "tour-project": {
+    "file": "tour-project.9a3fc61859.webp",
+    "width": 249,
+    "height": 521,
+    "markers": [
+      {
+        "n": 1,
+        "x": 6.43,
+        "y": 4.22,
+        "side": "left"
+      },
+      {
+        "n": 2,
+        "x": 6.43,
+        "y": 31.86,
+        "side": "left"
+      },
+      {
+        "n": 3,
+        "x": 6.43,
+        "y": 64.49,
+        "side": "left"
+      },
+      {
+        "n": 4,
+        "x": 6.43,
+        "y": 77.16,
+        "side": "left"
+      }
+    ]
+  },
+  "tour-steps": {
+    "file": "tour-steps.1430deda40.webp",
+    "width": 249,
+    "height": 158,
+    "markers": []
+  },
+  "value-menu": {
+    "file": "value-menu.2857ba50ce.webp",
+    "width": 234,
+    "height": 158,
+    "markers": []
+  },
+  "welcome": {
+    "file": "welcome.b5adb46515.webp",
+    "width": 736,
+    "height": 411,
+    "markers": []
+  },
+  "window": {
+    "file": "window.a718441d7d.webp",
+    "width": 1280,
+    "height": 800,
+    "markers": [
+      {
+        "n": 1,
+        "x": 30.58,
+        "y": 5.19,
+        "side": "right"
+      },
+      {
+        "n": 2,
+        "x": 15.16,
+        "y": 13.88,
+        "side": "center"
+      },
+      {
+        "n": 3,
+        "x": 15.16,
+        "y": 79.18,
+        "side": "center"
+      },
+      {
+        "n": 4,
+        "x": 63.22,
+        "y": 9.44,
+        "side": "right"
+      },
+      {
+        "n": 5,
+        "x": 61.15,
+        "y": 14,
+        "side": "right"
+      },
+      {
+        "n": 6,
+        "x": 61.48,
+        "y": 56.97,
+        "side": "center"
+      },
+      {
+        "n": 7,
+        "x": 99.06,
+        "y": 9.44,
+        "side": "right"
+      },
+      {
+        "n": 8,
+        "x": 61.48,
+        "y": 95,
+        "side": "center"
+      }
+    ]
+  }
+}

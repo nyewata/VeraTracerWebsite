@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Callout } from "@/components/docs/page-bits";
 
-export const metadata: Metadata = { title: "Hosted runs" };
+export const metadata: Metadata = {
+  title: "Hosted runs",
+  description: "Running VeraTracer analyses on a server instead of your computer: in development, and how it is meant to work.",
+};
 
 const sameOrDifferent = [
   {
@@ -17,7 +21,7 @@ const sameOrDifferent = [
   {
     same: true,
     title: "The interface",
-    body: "Editor, gutter, inspector and results panels behave identically. Only the run target changes.",
+    body: "Steps, Script mode and every pane behave the same. Only where the run happens changes.",
   },
   {
     same: false,
@@ -46,19 +50,15 @@ export default function HostedRunsPage() {
         tying up your machine.
       </p>
 
-      <div className="not-prose mb-10 rounded-xl border border-[#C2410C]/25 bg-[#C2410C]/8 px-5 py-4">
-        <p className="mb-1 font-heading text-[14.5px] font-semibold text-[#C2410C]">
-          In development
+      <Callout>
+        <p>
+          <strong>In development.</strong> Hosted runs are not available yet and there is no announced date. This page
+          describes the intended behaviour so you can see where it fits. VeraTracer Desktop runs entirely on your own
+          machine today and needs no account.
         </p>
-        <p className="text-[14px] leading-relaxed text-brand-muted">
-          Hosted runs are not available yet and there is no announced date. This
-          page describes the intended behaviour so you can see where it fits.
-          VeraTracer Desktop runs entirely on your own machine today and needs
-          no account.
-        </p>
-      </div>
+      </Callout>
 
-      <h2>Why move a run off your machine</h2>
+      <h2 id="why-move-a-run-off-your-machine">Why move a run off your machine</h2>
       <p>
         Local runs are the right default — they are fast, private and need
         nothing but the app. Three situations are where they stop being
@@ -80,37 +80,31 @@ export default function HostedRunsPage() {
         </li>
       </ul>
 
-      <h2>What changes and what does not</h2>
+      <h2 id="what-changes-and-what-does-not">What changes and what does not</h2>
       <p>
         The point of hosted runs is that almost nothing about how you work
         changes:
       </p>
-      <div className="not-prose mb-10 grid gap-3 sm:grid-cols-2">
-        {sameOrDifferent.map((item) => (
-          <div
-            key={item.title}
-            className="rounded-xl border border-brand-line bg-white p-4"
-          >
-            <span
-              className={`mb-2 inline-block rounded-md border px-2 py-0.5 font-mono text-[11.5px] uppercase tracking-[0.06em] ${
-                item.same
-                  ? "border-[#047857]/25 bg-[#047857]/8 text-[#047857]"
-                  : "border-[#C2410C]/25 bg-[#C2410C]/8 text-[#C2410C]"
-              }`}
-            >
-              {item.same ? "Unchanged" : "Different"}
-            </span>
-            <h3 className="!mt-0 !mb-1 font-heading text-[15px] font-semibold">
-              {item.title}
-            </h3>
-            <p className="text-[13.5px] leading-relaxed text-brand-muted">
-              {item.body}
-            </p>
-          </div>
-        ))}
-      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>What</th>
+            <th>On a hosted run</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sameOrDifferent.map((item) => (
+            <tr key={item.title}>
+              <td>{item.title}</td>
+              <td>{item.same ? "Unchanged" : "Different"}</td>
+              <td>{item.body}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
 
-      <h2>Choosing where a run executes</h2>
+      <h2 id="choosing-where-a-run-executes">Choosing where a run executes</h2>
       <p>
         The run target lives in the status bar at the bottom of the window. It
         reads <strong>Running locally</strong> by default; switching it to a
@@ -123,19 +117,19 @@ export default function HostedRunsPage() {
         for the full pass — the same script either way.
       </p>
 
-      <h2>Checkpoints across machines</h2>
+      <h2 id="checkpoints-across-machines">Checkpoints across machines</h2>
       <p>
         A hosted run produces the same checkpoint graph you would get locally.
-        That is what makes the two interchangeable: you can rewind to a hosted
-        checkpoint, branch from it, and compare it against a local one, because
+        That is what makes the two interchangeable: you can go back to a hosted
+        checkpoint and compare it against a local one, because
         they are the same kind of object.
       </p>
       <p>
         See <Link href="/docs/script/guide/checkpoints">Checkpoints</Link> for how ranges and
-        branching work — none of it is specific to where the run happened.
+        re-running work — none of it is specific to where the run happened.
       </p>
 
-      <h2>Questions we have not answered yet</h2>
+      <h2 id="questions-we-have-not-answered-yet">Questions we have not answered yet</h2>
       <p>
         Being straight about the open ones, since they will decide whether this
         fits your setup:

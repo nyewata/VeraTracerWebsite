@@ -13,6 +13,8 @@ Audience: auditors and finance analysts who do not program, learning VeraScript 
 Job: find an operation or function in seconds; understand it in plain words; copy an example that is known to run.
 Phase 1 scope: Script area (overview, first script, language guide, 23 operation pages, 26 function pages, operators, recipes), search, area switch (Script | App), redirects from the old pages. App area keeps the existing tour and shortcuts until phase 2. Course hidden until it exists.
 
+Phase 2 scope: App area. Overview, first analysis, tour of the window, Script mode, settings and commands, shortcuts, projects, importing data, applying a tool, steps, the result table, guided tests, evidence and Verify, packages and new data, hosted runs (restyled), and one generated page per tool (23). Screenshots are taken from the desktop app's interface by `npm run docs:screenshots` (scripts/app-shots.mjs), with numbered navy labels drawn by the page beside what they mark. Real-app shots (native menu bar, data preview, live tool preview, a sealed evidence run, the workpaper report) wait on macOS screen-recording permission; pages read correctly without them.
+
 ## Direction contract
 
 THESIS: The reference is the language's own catalog made readable: every page is generated from the same data the app uses, and every example shown has been run. Refuses the template docs site of icon cards and marketing tone.

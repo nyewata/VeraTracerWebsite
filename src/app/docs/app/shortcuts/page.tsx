@@ -16,7 +16,7 @@ export default function ShortcutsPage() {
 
       <ShortcutsTable />
 
-      <h2>How these are registered</h2>
+      <h2 id="how-registered">How these are registered</h2>
       <p>
         Shortcuts come from the application&apos;s native menu rather than being
         captured by the page, which means they behave like shortcuts in any
@@ -29,9 +29,9 @@ export default function ShortcutsPage() {
         system ones. VeraTracer does not override them.
       </p>
 
-      <h2>If you only learn one</h2>
+      <h2 id="learn-one">If you only learn one</h2>
       <p>
-        Make it the command palette. Every action listed here is in it, searchable
+        Make it the command palette (⇧⌘P; Ctrl+Shift+P on Windows and Linux). Every action listed here is in it, searchable
         by name, so it works as a lookup table for the rest of this page.
       </p>
 

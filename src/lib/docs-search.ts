@@ -8,6 +8,7 @@ import { areas, functionHref, operationHref, recipeHref } from "@/components/doc
 import { catalog, fnSignature, fnSummary, functions } from "@/content/script/language";
 import { recipes } from "@/content/script/recipes";
 import { functionDocs } from "@/content/script/functions-doc";
+import { APP_MENUS, appToolHref, toolsIn } from "@/content/app/tools";
 import type { SearchEntry } from "./docs-search-match";
 
 export function buildSearchIndex(): SearchEntry[] {
@@ -41,6 +42,18 @@ export function buildSearchIndex(): SearchEntry[] {
   }
   for (const r of recipes) {
     add({ title: r.title, href: recipeHref(r.slug), where: "Script · Recipe", summary: r.summary, keywords: r.keywords ?? "", code: false });
+  }
+  for (const menu of APP_MENUS) {
+    for (const v of toolsIn(menu)) {
+      add({
+        title: v.label,
+        href: appToolHref(v.verb),
+        where: `App · ${menu} menu`,
+        summary: v.summary,
+        keywords: [v.verb, ...v.synonyms].join(" "),
+        code: false,
+      });
+    }
   }
   for (const area of areas) {
     for (const group of area.groups) {

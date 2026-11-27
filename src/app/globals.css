@@ -856,6 +856,21 @@
     margin: 6px 0 0;
     font-size: 14.5px;
   }
+  /* A form's fields, numbered as on its screenshot. */
+  .docs-fields dt {
+    align-items: center;
+  }
+  .docs-params dt .docs-label {
+    color: #fff;
+    font-size: 11.5px;
+  }
+  .docs-field-name {
+    font-weight: 600;
+    color: var(--brand-navy);
+  }
+  .docs-fields dd {
+    padding-left: 30px;
+  }
   .docs-app {
     display: flex;
     gap: 10px;
@@ -984,6 +999,144 @@
   .docs-callout p {
     margin: 0;
     color: var(--brand-navy);
+  }
+
+  /* App guide screenshots: the app's own pixels on a hairline frame, with
+     numbered labels in navy (blue stays for links). */
+  .docs-shot {
+    margin: 0 0 1.75rem;
+  }
+  /* Labels may hang over the frame's edge, so the frame does not clip; the
+     image carries the rounded corners. */
+  .docs-shot-frame {
+    position: relative;
+    border: 1px solid var(--brand-line);
+    border-radius: 8px;
+    background: #fff;
+  }
+  .docs-shot-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 7px;
+  }
+  .docs-shot-label,
+  .docs-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--brand-navy);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Placed beside what it marks, so it never covers the first letter. */
+  .docs-shot-label {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 2px #fff;
+    pointer-events: none;
+  }
+  .docs-shot-label[data-side="left"] {
+    transform: translate(calc(-100% - 4px), -50%);
+  }
+  .docs-shot-label[data-side="right"] {
+    transform: translate(4px, -50%);
+  }
+  .docs-label {
+    width: 20px;
+    height: 20px;
+    font-size: 11.5px;
+    vertical-align: 0.1em;
+  }
+  @media (max-width: 640px) {
+    .docs-shot-label {
+      width: 18px;
+      height: 18px;
+      font-size: 10.5px;
+    }
+  }
+  .docs-shot figcaption {
+    margin-top: 8px;
+    font-size: 13.5px;
+    color: var(--brand-muted);
+  }
+  .docs-prose ol.docs-legend,
+  .docs-legend {
+    list-style: none;
+    gap: 0;
+    margin: 0 0 1.75rem;
+    padding: 0;
+  }
+  .docs-legend li {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--brand-line);
+  }
+  .docs-legend li:last-child {
+    border-bottom: 1px solid var(--brand-line);
+  }
+  .docs-legend .docs-label {
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .docs-legend strong {
+    color: var(--brand-navy);
+  }
+  /* Two narrow shots side by side where there is room. */
+  .docs-shot-pair {
+    display: grid;
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 1.75rem;
+  }
+  .docs-shot-pair .docs-shot {
+    margin: 0;
+  }
+  @media (min-width: 768px) {
+    .docs-shot-pair {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  /* Numbered instructions: the action in the app, one per line. */
+  .docs-prose ol.docs-steps,
+  .docs-steps {
+    counter-reset: step;
+    gap: 0;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.75rem;
+  }
+  .docs-prose .docs-steps > li,
+  .docs-steps > li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 2.25rem;
+    margin-bottom: 0.75rem;
+  }
+  .docs-steps > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0.15em;
+    width: 1.45rem;
+    height: 1.45rem;
+    border: 1px solid var(--brand-line);
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brand-navy);
+    background: #fff;
   }
 
   /* Mount-triggered line draw for the checkpoint graph. Paths carry

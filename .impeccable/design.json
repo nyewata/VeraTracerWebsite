@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T18:25:46.762095+00:00",
+  "generatedAt": "2026-11-27T22:50:18.853938+00:00",
   "title": "Design System: VeraTracer",
   "extensions": {
     "colorMeta": {
@@ -187,6 +187,11 @@
         "name": "site-product-frame",
         "value": "0 2px 4px rgba(11, 31, 63, 0.04), 0 16px 40px rgba(11, 31, 63, 0.08)",
         "purpose": "Marketing site only: lifts app mockups. Not for docs content."
+      },
+      {
+        "name": "label-halo",
+        "value": "0 0 0 2px #fff",
+        "purpose": "White ring separating a screenshot label from the capture beneath; a halo, not depth."
       }
     ],
     "motion": [
@@ -292,11 +297,35 @@
       "description": "Previous / next at the foot of a page.",
       "html": "<a class=\"ds-pager\" href=\"#\"><span><span class=\"l\">Next</span><span class=\"t\">gaps</span></span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
       "css": ".ds-pager{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:12px 14px;border:1px solid var(--brand-line,#e3eaf3);border-radius:10px;color:var(--brand-muted,#52657d);text-align:right;text-decoration:none;transition:border-color 150ms}.ds-pager:hover{border-color:color-mix(in srgb,#286cff 45%,#e3eaf3)}.ds-pager:focus-visible{outline:2px solid var(--brand-blue,#286cff);outline-offset:2px}.ds-pager .l{display:block;font-size:12px}.ds-pager .t{display:block;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:14px;font-weight:500;color:var(--brand-navy,#0b1f3f)}"
+    },
+    {
+      "name": "App screenshot",
+      "kind": "custom",
+      "refersTo": "shot-label",
+      "description": "A real capture on a hairline frame; navy labels drawn by the page beside what they mark.",
+      "html": "<figure class=\"ds-shot\"><div class=\"ds-frame\"><svg viewBox=\"0 0 320 150\" width=\"100%\" style=\"display:block;border-radius:7px\" role=\"img\" aria-label=\"Placeholder for a captured app window\"><rect width=\"320\" height=\"150\" fill=\"#f6f9fd\"/><rect x=\"0\" y=\"0\" width=\"320\" height=\"22\" fill=\"#fff\"/><rect x=\"0\" y=\"22\" width=\"80\" height=\"128\" fill=\"#fff\"/><line x1=\"80\" y1=\"22\" x2=\"80\" y2=\"150\" stroke=\"#e3eaf3\"/><line x1=\"0\" y1=\"22\" x2=\"320\" y2=\"22\" stroke=\"#e3eaf3\"/></svg><span class=\"ds-sl\" data-side=\"left\" style=\"left:4%;top:40%\">1</span><span class=\"ds-sl\" data-side=\"center\" style=\"left:60%;top:30%\">2</span></div><figcaption>The window as it opens. <a href=\"#\">Open full size</a></figcaption></figure>",
+      "css": ".ds-shot{margin:0;max-width:360px}.ds-frame{position:relative;border:1px solid var(--brand-line,#e3eaf3);border-radius:8px;background:#fff}.ds-sl{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--brand-navy,#0b1f3f);color:#fff;font-family:'IBM Plex Sans',ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px #fff}.ds-sl[data-side=left]{transform:translate(calc(-100% - 4px),-50%)}.ds-sl[data-side=right]{transform:translate(4px,-50%)}.ds-shot figcaption{margin-top:8px;font-family:'IBM Plex Sans',ui-sans-serif,system-ui,sans-serif;font-size:13.5px;color:var(--brand-muted,#52657d)}.ds-shot a{color:var(--brand-blue-strong,#1f5fe8);text-underline-offset:2px}.ds-shot a:hover{color:var(--brand-blue-hover,#1a4fc4)}.ds-shot a:focus-visible{outline:2px solid var(--brand-blue,#286cff);outline-offset:2px}"
+    },
+    {
+      "name": "Legend",
+      "kind": "custom",
+      "refersTo": "shot-label-inline",
+      "description": "Hairline-ruled list keyed by the shot's label numbers.",
+      "html": "<ol class=\"ds-legend\"><li><span class=\"ds-lb\">1</span><div><strong>Menu bar.</strong> Data, Prepare and Analyze hold the tools.</div></li><li><span class=\"ds-lb\">2</span><div><strong>Steps.</strong> The analysis, one step per line.</div></li></ol>",
+      "css": ".ds-legend{list-style:none;margin:0;padding:0;font-family:'IBM Plex Sans',ui-sans-serif,system-ui,sans-serif;font-size:15.5px;line-height:1.75;color:var(--brand-muted,#52657d)}.ds-legend li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--brand-line,#e3eaf3)}.ds-legend li:last-child{border-bottom:1px solid var(--brand-line,#e3eaf3)}.ds-lb{flex-shrink:0;margin-top:3px;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:var(--brand-navy,#0b1f3f);color:#fff;font-size:11.5px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}.ds-legend strong{color:var(--brand-navy,#0b1f3f)}"
+    },
+    {
+      "name": "Numbered steps",
+      "kind": "custom",
+      "refersTo": "step-number",
+      "description": "Instructions in the app, one action per step, numbers in hairline circles.",
+      "html": "<ol class=\"ds-steps\"><li>Click <strong>Duplicate payments</strong>. The analysis opens and runs.</li><li>Choose <strong>Analyze › Find duplicates…</strong></li></ol>",
+      "css": ".ds-steps{counter-reset:step;list-style:none;margin:0;padding:0;font-family:'IBM Plex Sans',ui-sans-serif,system-ui,sans-serif;font-size:15.5px;line-height:1.75;color:var(--brand-muted,#52657d)}.ds-steps li{counter-increment:step;position:relative;padding-left:2.25rem;margin-bottom:.75rem}.ds-steps li::before{content:counter(step);position:absolute;left:0;top:.15em;width:1.45rem;height:1.45rem;border:1px solid var(--brand-line,#e3eaf3);border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--brand-navy,#0b1f3f);background:#fff}.ds-steps strong{color:var(--brand-navy,#0b1f3f)}"
     }
   ],
   "narrative": {
     "northStar": "The Catalog Made Readable",
-    "overview": "VeraTracer is a white page with navy type, IBM Plex throughout, and one solid blue taken from the desktop app's own logo. The marketing site established this world; the documentation extends it without changing it. Nothing is decorated: structure comes from hairline rules in a pale blue-grey and pale panels, not from gradients, tinted cards or coloured stripes.\n\nThe docs are a reference that auditors read in the middle of a task. They are calm and dense. Prose is set in Plex Sans in a muted navy-grey. Anything the reader types (operation names, functions, arguments, column names) is set in Plex Mono. Every code sample is real VeraScript with real highlighting, and every example result is a table the engine actually produced, shown in tabular mono.",
+    "overview": "VeraTracer is a white page with navy type, IBM Plex throughout, and one solid blue taken from the desktop app's own logo. The marketing site established this world; the documentation extends it without changing it. Nothing is decorated: structure comes from hairline rules in a pale blue-grey and pale panels, not from gradients, tinted cards or coloured stripes.\n\nThe docs are a reference that auditors read in the middle of a task. They are calm and dense. Prose is set in Plex Sans in a muted navy-grey. Anything the reader types (operation names, functions, arguments, column names) is set in Plex Mono. Every code sample is real VeraScript with real highlighting, and every example result is a table the engine actually produced, shown in tabular mono. The App guide holds itself to the same standard: every screenshot is a real capture of the desktop app, and its numbered labels are drawn by the page in navy.",
     "keyCharacteristics": [
       "White ground, navy ink, one blue; no gradients anywhere.",
       "Hairline rules (1px brand-line) divide content where other docs sites use cards.",
@@ -313,6 +342,11 @@
       {
         "name": "The Strong-For-Small Rule",
         "body": "Blue text at 15.5px or smaller uses Deep App Blue; App Blue itself is 4.49:1 on white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Navy Label Rule",
+        "body": "Screenshot labels, and the matching numbers in running text, are solid Ledger Navy discs with white numerals. Never blue: blue stays for what can be followed.",
         "section": "colors"
       },
       {
@@ -334,6 +368,16 @@
         "name": "The Flat Page Rule",
         "body": "Nothing on the reading page casts a shadow. Only things that float above the page (the search dialog) or a pressed segment do.",
         "section": "elevation"
+      },
+      {
+        "name": "The Real Capture Rule",
+        "body": "Every picture of the app is a capture of the running app in the light theme, taken by the capture script. Never a mockup.",
+        "section": "components"
+      },
+      {
+        "name": "The Same Number Rule",
+        "body": "A part explained in text carries the number it has on the shot; a form's field list is numbered in the order of its shot's labels.",
+        "section": "components"
       }
     ],
     "dos": [
@@ -342,7 +386,10 @@
       "**Do** keep the centre column at 72ch and the body at 15.5px / 1.75.",
       "**Do** show examples as engine-run code joined to its result table.",
       "**Do** use the 2px blue marker on a hairline rail for the current nav and \"On this page\" item; that is the one place a coloured edge is used.",
-      "**Do** use brand-blue-strong for blue text at body size or smaller."
+      "**Do** use brand-blue-strong for blue text at body size or smaller.",
+      "**Do** show the app with real captures from the capture script: light theme, 2x, content-hashed file names.",
+      "**Do** draw screenshot labels on the page as Ledger Navy discs, and name a labelled part in text with the same number it has on the shot.",
+      "**Do** write instructions in the app as numbered steps with hairline-outlined number circles."
     ],
     "donts": [
       "**Don't** use gradients, anywhere.",
@@ -351,7 +398,9 @@
       "**Don't** put an eyebrow, kicker or uppercase label above a heading.",
       "**Don't** use blue for anything but links, the active nav item and code verbs; no blue fills or tint panels in the docs.",
       "**Don't** add shadows to content on the reading page.",
-      "**Don't** type example output by hand."
+      "**Don't** type example output by hand.",
+      "**Don't** use mockups, redrawn UI or dark-theme captures in the docs, and don't bake labels into a screenshot.",
+      "**Don't** colour a screenshot label blue, or place one over the first letter of what it marks."
     ]
   }
 }

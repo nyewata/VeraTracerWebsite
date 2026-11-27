@@ -141,6 +141,24 @@ components:
     textColor: "{colors.brand-muted}"
     rounded: "{rounded.lg}"
     padding: "12px 14px"
+  app-shot-frame:
+    backgroundColor: "{colors.brand-bg}"
+    rounded: "{rounded.md}"
+  shot-label:
+    backgroundColor: "{colors.brand-navy}"
+    textColor: "{colors.brand-bg}"
+    rounded: "{rounded.pill}"
+    size: "22px"
+  shot-label-inline:
+    backgroundColor: "{colors.brand-navy}"
+    textColor: "{colors.brand-bg}"
+    rounded: "{rounded.pill}"
+    size: "20px"
+  step-number:
+    backgroundColor: "{colors.brand-bg}"
+    textColor: "{colors.brand-navy}"
+    rounded: "{rounded.pill}"
+    size: "1.45rem"
 ---
 
 # Design System: VeraTracer
@@ -151,7 +169,7 @@ components:
 
 VeraTracer is a white page with navy type, IBM Plex throughout, and one solid blue taken from the desktop app's own logo. The marketing site established this world; the documentation extends it without changing it. Nothing is decorated: structure comes from hairline rules in a pale blue-grey and pale panels, not from gradients, tinted cards or coloured stripes.
 
-The docs are a reference that auditors read in the middle of a task. They are calm and dense. Prose is set in Plex Sans in a muted navy-grey. Anything the reader types (operation names, functions, arguments, column names) is set in Plex Mono. Every code sample is real VeraScript with real highlighting, and every example result is a table the engine actually produced, shown in tabular mono.
+The docs are a reference that auditors read in the middle of a task. They are calm and dense. Prose is set in Plex Sans in a muted navy-grey. Anything the reader types (operation names, functions, arguments, column names) is set in Plex Mono. Every code sample is real VeraScript with real highlighting, and every example result is a table the engine actually produced, shown in tabular mono. The App guide holds itself to the same standard: every screenshot is a real capture of the desktop app, and its numbered labels are drawn by the page in navy.
 
 **Key Characteristics:**
 - White ground, navy ink, one blue; no gradients anywhere.
@@ -170,7 +188,7 @@ A cool, nearly monochrome palette: navy ink and blue-grey neutrals on white, wit
 - **Blue Wash** (brand-blue-soft): the highlighted row in search results. Its only use in the docs.
 
 ### Neutral
-- **Ledger Navy** (brand-navy): headings, strong text, code-block text, result-table cells, callout text.
+- **Ledger Navy** (brand-navy): headings, strong text, code-block text, result-table cells, callout text, and the solid discs of screenshot labels (white numerals), plus the numerals of numbered steps.
 - **Slate Ink** (brand-muted): body prose, list items, parameter descriptions, breadcrumbs, nav links at rest, icons.
 - **Quiet Slate** (brand-muted-2): list markers, placeholders, comments in code, footer text, blank-cell markers. Passes 4.5:1 on both white grounds.
 - **Hairline** (brand-line): every rule, border and divider.
@@ -186,6 +204,8 @@ A cool, nearly monochrome palette: navy ink and blue-grey neutrals on white, wit
 **The One Blue Rule.** There is one blue and it is solid. Blue marks what can be followed or what is current: links, the active nav item, code verbs. Never use it as a background fill, a tint panel or a decorative accent.
 
 **The Strong-For-Small Rule.** Blue text at 15.5px or smaller uses Deep App Blue; App Blue itself is 4.49:1 on white.
+
+**The Navy Label Rule.** Screenshot labels, and the matching numbers in running text, are solid Ledger Navy discs with white numerals. Never blue: blue stays for what can be followed.
 
 ## Typography
 
@@ -206,6 +226,7 @@ A cool, nearly monochrome palette: navy ink and blue-grey neutrals on white, wit
 - **Code** (Mono 13px, 1.85): example code blocks.
 - **Result table** (Mono 12.5px, tabular numerals, numbers right-aligned): engine output.
 - **Label** (12-12.5px): code labels, figcaptions, pager labels, "On this page" heading, parameter type notes. Sentence case.
+- **Label numerals** (Sans 600, 12px on a shot, 11.5px in text, tabular numerals): the numbers on screenshot labels and steps.
 
 Prose tables (outside results) head their columns with 12.5px uppercase Quiet Slate at 0.05em tracking. That is a table header style only.
 
@@ -220,6 +241,7 @@ Prose tables (outside results) head their columns with 12.5px uppercase Quiet Sl
 - **Three columns:** a 256px left tree with a hairline right border (from 1024px; below that it lives in a left sheet), a centre column capped at 72ch, and a 208px "On this page" rail from 1280px. Centre padding is 48px from 1024px, 40px vertical below.
 - **Rhythm:** h2 sections open with 2.5rem margin plus 2rem padding above a hairline; paragraphs 1.1rem apart; code blocks and examples 1.4-1.75rem apart; pager 56px below content.
 - **Index pages** list topics as a two-column ruled list (name 130-200px, summary), collapsing to one column under 560px. The docs home splits into two "doors" (Script, App) separated by hairlines, one column under 640px.
+- **App guide:** a screenshot is shown at most at its own width and never wider than the 720px column; wider captures shrink to fit and offer "Open full size". Two narrow shots sit side by side from 768px, stacked below. Numbered steps indent 2.25rem with 0.75rem between them; a form's field descriptions indent 30px under their numbered name. Under 640px shot labels shrink to 18px.
 - **Phones:** the declaration wraps long option lists under their own argument with a hanging indent; result tables scroll horizontally inside their frame; on touch screens the copy button is always visible and icon-only, with 44px of code padding kept clear for it.
 
 ### Named Rules
@@ -227,14 +249,14 @@ Prose tables (outside results) head their columns with 12.5px uppercase Quiet Sl
 
 ## Elevation & Depth
 
-Flat. Depth is tonal: Paper Blue panels on white, with Hairline borders. Shadows appear in exactly two places in the docs: the selected segment of the area switch (a 1px-offset navy hairline shadow, as on the site's own switches), and the search dialog over its navy scrim. The marketing site additionally lifts product mockups with a soft navy ambient shadow; that is a site device for showing the app, not for docs content.
+Flat. Depth is tonal: Paper Blue panels on white, with Hairline borders. Shadows appear in exactly two places in the docs: the selected segment of the area switch (a 1px-offset navy hairline shadow, as on the site's own switches), and the search dialog over its navy scrim. The marketing site additionally lifts product mockups with a soft navy ambient shadow; that is a site device for showing the app, not for docs content. Screenshot labels carry a 2px white ring (`0 0 0 2px #fff`, no offset, no blur) so the disc separates from the capture beneath it; it is a halo, not depth.
 
 ### Named Rules
 **The Flat Page Rule.** Nothing on the reading page casts a shadow. Only things that float above the page (the search dialog) or a pressed segment do.
 
 ## Shapes
 
-Gently rounded and consistent: 5px for inline code and keys, 6px for nav rows and switch segments, 7-8px for fields and the search trigger, 10px for the declaration, callouts and pager links (the site's base radius), 12px for code blocks, example frames and the search dialog. An example's code block and its result table share one frame: the code loses its bottom corners and the result takes them. Borders are always 1px.
+Gently rounded and consistent: 5px for inline code and keys, 6px for nav rows and switch segments, 7-8px for fields and the search trigger, 10px for the declaration, callouts and pager links (the site's base radius), 12px for code blocks, example frames and the search dialog. An example's code block and its result table share one frame: the code loses its bottom corners and the result takes them. A screenshot sits in an 8px Hairline frame that does not clip, so labels can hang over its edge; the image itself carries the 7px inner radius. Labels and step numbers are full circles. Borders are always 1px.
 
 ## Components
 
@@ -250,6 +272,21 @@ Every operation and function page has the same order, generated from the languag
 
 ### Declaration
 Set apart by size, not decoration: a white block with a 1px Hairline border and 10px radius, Mono 14.5px at 1.75 line height, one argument per line. Optional arguments are in Slate Ink with a small sans "optional" note.
+
+### App screenshot
+The app's own pixels on a 1px Hairline frame (8px radius, white behind, image at 7px). Every shot is a real capture of VeraTracer Desktop taken by the capture script, in the light theme at 2x, never a mockup; the file name carries a hash of its contents so a retaken shot never pairs with stale label positions. Labels are not baked into the image: the page draws them as 22px Ledger Navy discs with white 12px semibold numerals and a white ring, at positions the capture script measured. Each label sits left, right or centred on its point so it is beside what it marks and never covers its first letter. A page draws only the labels it explains, or none when it shows a shot again. The caption is 13.5px Slate Ink, 8px below; shots wider than the column add an "Open full size" link.
+
+### Legend and inline labels
+A legend is a hairline-ruled list, one row per label in label order: the 20px navy number disc, then the part's name in navy bold and its description. In running text, a part is named with the same 20px disc, using exactly the number it has on the shot.
+
+### Numbered steps
+Actions in the app are a numbered list with no markers of their own: each step's number sits in a 1.45rem white circle outlined in Hairline, 12px semibold navy, hanging 2.25rem left of the text. One action per step.
+
+### Tool page anatomy
+Each app tool page is generated from the language catalog and the capture: title and lede; the "In the app:" menu path; an "As script:" line (code icon, mono verb linking to the Script reference) in the same 14px style; "Open it" as numbered steps; "The form" as a numbered shot of the form followed by its fields as hairline-ruled rows (number disc, navy semibold field name, the mono script argument it sets linking to its parameter, "Optional" where it applies); "Apply it" with the one script line the step writes; See also.
+
+### Shortcuts and plain tables
+Shortcuts are hairline-ruled rows under a platform switch styled like the area switch: the action in 14.5px navy with an optional 12.5px Quiet Slate note, its keys at the right as mono 12px keycaps on Paper Blue with a Hairline border and 6px radius. Comparisons (hosted runs) are a plain prose table with plain-text values. Neither uses cards or tinted badges.
 
 ### Code block
 Paper Blue, 1px Hairline, 12px radius, real VeraScript highlighting. Optional 12.5px label above. A copy button (white, Hairline, 6px radius, 12px text) appears on hover or focus at the top right; on touch screens it is always shown as an icon.
@@ -272,6 +309,11 @@ Mono at 0.875em in Code Navy on Paper Blue Light, 1px Hairline, 5px radius; it c
 - **On this page:** the same rail-and-marker treatment at 13px, sub-sections indented.
 - **Search:** trigger is a white Hairline field with a search icon and ⌘K key; hover warms the border toward blue. The dialog (640px, 12px radius) opens on ⌘K, Ctrl+K or "/", traps focus and returns it on close; the selected result row is Blue Wash.
 
+### Named Rules
+**The Real Capture Rule.** Every picture of the app is a capture of the running app in the light theme, taken by the capture script. Never a mockup.
+
+**The Same Number Rule.** A part explained in text carries the number it has on the shot; a form's field list is numbered in the order of its shot's labels.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -281,6 +323,9 @@ Mono at 0.875em in Code Navy on Paper Blue Light, 1px Hairline, 5px radius; it c
 - **Do** show examples as engine-run code joined to its result table.
 - **Do** use the 2px blue marker on a hairline rail for the current nav and "On this page" item; that is the one place a coloured edge is used.
 - **Do** use brand-blue-strong for blue text at body size or smaller.
+- **Do** show the app with real captures from the capture script: light theme, 2x, content-hashed file names.
+- **Do** draw screenshot labels on the page as Ledger Navy discs, and name a labelled part in text with the same number it has on the shot.
+- **Do** write instructions in the app as numbered steps with hairline-outlined number circles.
 
 ### Don't:
 - **Don't** use gradients, anywhere.
@@ -290,3 +335,5 @@ Mono at 0.875em in Code Navy on Paper Blue Light, 1px Hairline, 5px radius; it c
 - **Don't** use blue for anything but links, the active nav item and code verbs; no blue fills or tint panels in the docs.
 - **Don't** add shadows to content on the reading page.
 - **Don't** type example output by hand.
+- **Don't** use mockups, redrawn UI or dark-theme captures in the docs, and don't bake labels into a screenshot.
+- **Don't** colour a screenshot label blue, or place one over the first letter of what it marks.

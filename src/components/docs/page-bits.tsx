@@ -1,16 +1,31 @@
 // Small pieces the documentation pages share.
 
 import Link from "next/link";
-import { Info, Monitor } from "lucide-react";
+import { Code2, Info, Monitor } from "lucide-react";
 import { Rich } from "./rich";
 
-/** Where the same thing is in the app: "Analyze › Find duplicates…". */
-export function InTheApp({ path }: { path: string }) {
+/** Where the same thing is in the app: "Analyze › Find duplicates…", linked to its App guide page. */
+export function InTheApp({ path, href }: { path: string; href?: string }) {
   return (
     <p className="docs-app">
       <Monitor className="size-3.5 shrink-0 translate-y-[2px]" aria-hidden />
       <span>
-        In the app: <strong>{path}</strong>
+        In the app: {href ? <Link href={href}>{path}</Link> : <strong>{path}</strong>}
+      </span>
+    </p>
+  );
+}
+
+/** The same operation written as a step: the App guide's link back to the Script reference. */
+export function AsScript({ verb, href }: { verb: string; href: string }) {
+  return (
+    <p className="docs-app">
+      <Code2 className="size-3.5 shrink-0 translate-y-[2px]" aria-hidden />
+      <span>
+        As script:{" "}
+        <Link href={href} className="code-link">
+          <code>{verb}</code>
+        </Link>
       </span>
     </p>
   );

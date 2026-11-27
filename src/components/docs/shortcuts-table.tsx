@@ -64,18 +64,18 @@ export function ShortcutsTable() {
       <div className="flex flex-col gap-10">
         {shortcutGroups.map((group) => (
           <section key={group.title}>
-            <h2 className="!mt-0 !mb-1 font-heading text-[18px] font-semibold">
+            <h2 id={group.title.toLowerCase().replace(/[^a-z]+/g, "-")} className="!mt-0 !mb-1 font-heading text-[18px] font-semibold">
               {group.title}
             </h2>
             <p className="mb-4 text-[14px] leading-relaxed text-brand-muted">
               {group.blurb}
             </p>
 
-            <div className="overflow-hidden rounded-xl border border-brand-line">
+            <div className="border-y border-brand-line">
               {group.items.map((item, i) => (
                 <div
                   key={item.label}
-                  className={`flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-4 py-3 transition-colors hover:bg-brand-surface-2 ${
+                  className={`flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3 ${
                     i > 0 ? "border-t border-brand-line" : ""
                   }`}
                 >

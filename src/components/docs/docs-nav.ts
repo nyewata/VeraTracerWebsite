@@ -9,6 +9,7 @@ import { catalog, functions, GROUP_OF_CATEGORY } from "@/content/script/language
 import { functionDocs } from "@/content/script/functions-doc";
 import { recipes } from "@/content/script/recipes";
 import type { FunctionGroup, OperationGroup } from "@/content/script/types";
+import { APP_MENUS, appToolHref, toolsIn } from "@/content/app/tools";
 
 import type { DocsArea, DocsGroup, DocsLink } from "./docs-nav-helpers";
 
@@ -77,14 +78,49 @@ const app: DocsArea = {
   id: "app",
   label: "App",
   href: "/docs/app",
-  blurb: "Work in VeraTracer Desktop: the window, the tools and the evidence features, step by step.",
+  blurb: "Work in VeraTracer Desktop: the window, every tool's form, and the evidence features, with screenshots.",
   groups: [
-    { title: "Start", links: [{ href: "/docs/app", label: "Overview" }] },
     {
-      title: "The desktop app",
+      title: "Start",
       links: [
-        { href: "/docs/app/interface", label: "Interface tour" },
+        { href: "/docs/app", label: "Overview" },
+        { href: "/docs/app/first-analysis", label: "Your first analysis" },
+      ],
+    },
+    {
+      title: "The window",
+      links: [
+        { href: "/docs/app/interface", label: "Tour of the window" },
+        { href: "/docs/app/script-mode", label: "Script mode" },
+        { href: "/docs/app/settings", label: "Settings and commands" },
         { href: "/docs/app/shortcuts", label: "Keyboard shortcuts" },
+      ],
+    },
+    {
+      title: "Projects and data",
+      links: [
+        { href: "/docs/app/projects", label: "Projects" },
+        { href: "/docs/app/data", label: "Importing data" },
+      ],
+    },
+    {
+      title: "Working with steps",
+      links: [
+        { href: "/docs/app/tools", label: "Applying a tool" },
+        { href: "/docs/app/steps", label: "Steps" },
+        { href: "/docs/app/results", label: "The result table" },
+        { href: "/docs/app/guided-tests", label: "Guided audit tests" },
+      ],
+    },
+    ...APP_MENUS.map((menu) => ({
+      title: `${menu} menu`,
+      links: toolsIn(menu).map((v) => ({ href: appToolHref(v.verb), label: v.label })),
+    })),
+    {
+      title: "Evidence",
+      links: [
+        { href: "/docs/app/evidence", label: "Evidence and Verify" },
+        { href: "/docs/app/packages", label: "Packages and new data" },
       ],
     },
     { title: "Cloud", links: [{ href: "/docs/app/hosted-runs", label: "Hosted runs" }] },
