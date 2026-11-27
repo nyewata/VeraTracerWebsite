@@ -1,0 +1,1242 @@
+[
+  {
+    "verb": "load",
+    "label": "Load data",
+    "category": "data",
+    "summary": "Read a CSV, Excel, Parquet or Arrow file from the project.",
+    "example": "let raw = load.csv(\"data/invoices.csv\")",
+    "synonyms": [
+      "import",
+      "open",
+      "read",
+      "open table",
+      "excel",
+      "spreadsheet"
+    ],
+    "args": [
+      {
+        "name": "path",
+        "kind": "path",
+        "required": true,
+        "positional": true,
+        "help": "The file, relative to the data folder.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "text",
+        "kind": "columns",
+        "required": false,
+        "positional": false,
+        "help": "Columns to read as text, keeping leading zeros (CSV, Excel).",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "delimiter",
+        "kind": "delimiter",
+        "required": false,
+        "positional": false,
+        "help": "The field separator (CSV); detected when omitted.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "sheet",
+        "kind": "text",
+        "required": false,
+        "positional": false,
+        "help": "The worksheet to read (Excel); the first when omitted.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "header_row",
+        "kind": "integer",
+        "required": false,
+        "positional": false,
+        "help": "The row holding the column names, below any title lines (CSV and Excel); 1 when omitted.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "dates",
+        "kind": "choice",
+        "required": false,
+        "positional": false,
+        "help": "How dates like 03/04/2025 are read (CSV): told from the values when omitted.",
+        "choices": [
+          "auto",
+          "day_first",
+          "month_first"
+        ],
+        "accepts": "any"
+      }
+    ],
+    "binds": true
+  },
+  {
+    "verb": "filter",
+    "label": "Filter rows",
+    "category": "prepare",
+    "summary": "Keep only the rows where a condition is true.",
+    "example": "let big = filter(raw, amount > 10000 and status == \"PAID\")",
+    "synonyms": [
+      "where",
+      "set filter",
+      "extract",
+      "criteria",
+      "keep rows"
+    ],
+    "args": [
+      {
+        "name": "input",
+        "kind": "table",
+        "required": true,
+        "positional": true,
+        "help": "The step whose rows this reads.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "where",
+        "kind": "condition",
+        "required": true,
+        "positional": true,
+        "help": "The rows to keep, e.g. amount > 1000.",
+        "choices": [],
+        "accepts": "any"
+      }
+    ],
+    "binds": true
+  },
+  {
+    "verb": "select",
+    "label": "Choose columns",
+    "category": "prepare",
+    "summary": "Keep these columns, in this order.",
+    "example": "let report = select(big, [vendor, invoice_no, amount])",
+    "synonyms": [
+      "columns",
+      "fields",
+      "extract fields",
+      "reorder"
+    ],
+    "args": [
+      {
+        "name": "input",
+        "kind": "table",
+        "required": true,
+        "positional": true,
+        "help": "The step whose rows this reads.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "columns",
+        "kind": "columns",
+        "required": true,
+        "positional": true,
+        "help": "The columns to keep, in order.",
+        "choices": [],
+        "accepts": "any"
+      }
+    ],
+    "binds": true
+  },
+  {
+    "verb": "compute",
+    "label": "Add calculated column",
+    "category": "prepare",
+    "summary": "Add or replace columns calculated from each row.",
+    "example": "let priced = compute(raw, total: qty * unit_price)",
+    "synonyms": [
+      "computed field",
+      "formula",
+      "calculate",
+      "derive",
+      "new column"
+    ],
+    "args": [
+      {
+        "name": "input",
+        "kind": "table",
+        "required": true,
+        "positional": true,
+        "help": "The step whose rows this reads.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "columns",
+        "kind": "assignments",
+        "required": true,
+        "positional": false,
+        "help": "name: expression for each column.",
+        "choices": [],
+        "accepts": "any"
+      }
+    ],
+    "binds": true
+  },
+  {
+    "verb": "sort",
+    "label": "Sort",
+    "category": "prepare",
+    "summary": "Order rows by columns; ties keep their original order.",
+    "example": "let ranked = sort(raw, by: [amount desc])",
+    "synonyms": [
+      "order",
+      "order by",
+      "index"
+    ],
+    "args": [
+      {
+        "name": "input",
+        "kind": "table",
+        "required": true,
+        "positional": true,
+        "help": "The step whose rows this reads.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "by",
+        "kind": "sortKeys",
+        "required": true,
+        "positional": false,
+        "help": "Columns to sort by; add desc for largest first.",
+        "choices": [],
+        "accepts": "any"
+      }
+    ],
+    "binds": true
+  },
+  {
+    "verb": "rename",
+    "label": "Rename columns",
+    "category": "prepare",
+    "summary": "Give columns new names.",
+    "example": "let tidy = rename(raw, cust_no: customer_id)",
+    "synonyms": [
+      "relabel",
+      "alias"
+    ],
+    "args": [
+      {
+        "name": "input",
+        "kind": "table",
+        "required": true,
+        "positional": true,
+        "help": "The step whose rows this reads.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "renames",
+        "kind": "renames",
+        "required": true,
+        "positional": false,
+        "help": "old: new for each column.",
+        "choices": [],
+        "accepts": "any"
+      }
+    ],
+    "binds": true
+  },
+  {
+    "verb": "drop",
+    "label": "Remove columns",
+    "category": "prepare",
+    "summary": "Remove columns you do not need.",
+    "example": "let slim = drop(raw, [notes, internal_id])",
+    "synonyms": [
+      "delete columns",
+      "hide columns",
+      "remove fields"
+    ],
+    "args": [
+      {
+        "name": "input",
+        "kind": "table",
+        "required": true,
+        "positional": true,
+        "help": "The step whose rows this reads.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "columns",
+        "kind": "columns",
+        "required": true,
+        "positional": true,
+        "help": "The columns to remove.",
+        "choices": [],
+        "accepts": "any"
+      }
+    ],
+    "binds": true
+  },
+  {
+    "verb": "distinct",
+    "label": "Remove duplicate rows",
+    "category": "prepare",
+    "summary": "Keep the first row of each distinct value, in original order.",
+    "example": "let vendors = distinct(raw, by: [vendor_id])",
+    "synonyms": [
+      "unique",
+      "dedupe",
+      "deduplicate"
+    ],
+    "args": [
+      {
+        "name": "input",
+        "kind": "table",
+        "required": true,
+        "positional": true,
+        "help": "The step whose rows this reads.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "by",
+        "kind": "columns",
+        "required": false,
+        "positional": false,
+        "help": "Columns that decide what counts as a duplicate; all columns when omitted.",
+        "choices": [],
+        "accepts": "any"
+      }
+    ],
+    "binds": true
+  },
+  {
+    "verb": "top",
+    "label": "First rows",
+    "category": "prepare",
+    "summary": "Keep the first rows.",
+    "example": "let top10 = top(ranked, 10)",
+    "synonyms": [
+      "head",
+      "limit",
+      "first"
+    ],
+    "args": [
+      {
+        "name": "input",
+        "kind": "table",
+        "required": true,
+        "positional": true,
+        "help": "The step whose rows this reads.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "rows",
+        "kind": "integer",
+        "required": true,
+        "positional": true,
+        "help": "How many rows to keep.",
+        "choices": [],
+        "accepts": "any"
+      }
+    ],
+    "binds": true
+  },
+  {
+    "verb": "join",
+    "label": "Join tables",
+    "category": "prepare",
+    "summary": "Match rows with another table on key columns and bring its columns across.",
+    "example": "let matched = join(invoices, vendors, on: [vendor_id])",
+    "synonyms": [
+      "relate",
+      "merge",
+      "lookup",
+      "vlookup",
+      "match",
+      "unmatched"
+    ],
+    "args": [
+      {
+        "name": "input",
+        "kind": "table",
+        "required": true,
+        "positional": true,
+        "help": "The step whose rows this reads.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "right",
+        "kind": "table",
+        "required": true,
+        "positional": true,
+        "help": "The table to match against.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "on",
+        "kind": "columns",
+        "required": true,
+        "positional": false,
+        "help": "Key columns of the first table.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "right_on",
+        "kind": "columns",
+        "required": false,
+        "positional": false,
+        "help": "The second table's key columns, in the same order, when they are named differently.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "keep",
+        "kind": "choice",
+        "required": false,
+        "positional": false,
+        "help": "matched: rows with a match; all: every row of the first table; unmatched: its rows without one; unmatched_right: the second table's rows without one; full: every row of both.",
+        "choices": [
+          "matched",
+          "all",
+          "unmatched",
+          "unmatched_right",
+          "full"
+        ],
+        "accepts": "any"
+      }
+    ],
+    "binds": true
+  },
+  {
+    "verb": "append",
+    "label": "Append tables",
+    "category": "prepare",
+    "summary": "Stack tables one after another, matching columns by name.",
+    "example": "let year = append(january, february)",
+    "synonyms": [
+      "union",
+      "combine",
+      "stack",
+      "concatenate"
+    ],
+    "args": [
+      {
+        "name": "input",
+        "kind": "table",
+        "required": true,
+        "positional": true,
+        "help": "The step whose rows this reads.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "others",
+        "kind": "tables",
+        "required": true,
+        "positional": true,
+        "help": "The tables to add below, in order.",
+        "choices": [],
+        "accepts": "any"
+      }
+    ],
+    "binds": true
+  },
+  {
+    "verb": "summarize",
+    "label": "Summarize",
+    "category": "analyze",
+    "summary": "Count rows and total amounts for each group.",
+    "example": "let by_vendor = summarize(invoices, by: [vendor], sum: [amount])",
+    "synonyms": [
+      "classify",
+      "group by",
+      "subtotal",
+      "totals",
+      "count",
+      "count distinct"
+    ],
+    "args": [
+      {
+        "name": "input",
+        "kind": "table",
+        "required": true,
+        "positional": true,
+        "help": "The step whose rows this reads.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "by",
+        "kind": "columns",
+        "required": false,
+        "positional": false,
+        "help": "Columns to group by; one row for the whole table when omitted.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "sum",
+        "kind": "columns",
+        "required": false,
+        "positional": false,
+        "help": "Number columns to total.",
+        "choices": [],
+        "accepts": "number"
+      },
+      {
+        "name": "avg",
+        "kind": "columns",
+        "required": false,
+        "positional": false,
+        "help": "Number columns to average.",
+        "choices": [],
+        "accepts": "number"
+      },
+      {
+        "name": "min",
+        "kind": "columns",
+        "required": false,
+        "positional": false,
+        "help": "Columns to take the smallest (or earliest) value of.",
+        "choices": [],
+        "accepts": "numberOrDate"
+      },
+      {
+        "name": "max",
+        "kind": "columns",
+        "required": false,
+        "positional": false,
+        "help": "Columns to take the largest (or latest) value of.",
+        "choices": [],
+        "accepts": "numberOrDate"
+      },
+      {
+        "name": "distinct",
+        "kind": "columns",
+        "required": false,
+        "positional": false,
+        "help": "Columns whose different values are counted in each group.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "percent",
+        "kind": "flag",
+        "required": false,
+        "positional": false,
+        "help": "Add each group's share of the rows and of every total, in percent.",
+        "choices": [],
+        "accepts": "any"
+      }
+    ],
+    "binds": true
+  },
+  {
+    "verb": "pivot",
+    "label": "Pivot",
+    "category": "analyze",
+    "summary": "Cross-tabulate: one row per group, one column per value of another column.",
+    "example": "let grid = pivot(invoices, rows: [vendor], columns: region, sum: amount)",
+    "synonyms": [
+      "crosstab",
+      "cross tabulate",
+      "pivot table",
+      "matrix"
+    ],
+    "args": [
+      {
+        "name": "input",
+        "kind": "table",
+        "required": true,
+        "positional": true,
+        "help": "The step whose rows this reads.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "rows",
+        "kind": "columns",
+        "required": true,
+        "positional": false,
+        "help": "Columns whose values become rows.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "columns",
+        "kind": "column",
+        "required": true,
+        "positional": false,
+        "help": "The column whose values become columns.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "sum",
+        "kind": "column",
+        "required": false,
+        "positional": false,
+        "help": "The column to total in each cell; counts rows when omitted.",
+        "choices": [],
+        "accepts": "number"
+      }
+    ],
+    "binds": true
+  },
+  {
+    "verb": "stratify",
+    "label": "Stratify",
+    "category": "analyze",
+    "summary": "Count and total rows by value band.",
+    "example": "let bands = stratify(invoices, amount, bands: [0, 1000, 10000, 100000])",
+    "synonyms": [
+      "strata",
+      "bands",
+      "histogram",
+      "intervals",
+      "distribution"
+    ],
+    "args": [
+      {
+        "name": "input",
+        "kind": "table",
+        "required": true,
+        "positional": true,
+        "help": "The step whose rows this reads.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "field",
+        "kind": "column",
+        "required": true,
+        "positional": true,
+        "help": "The numeric column to band.",
+        "choices": [],
+        "accepts": "number"
+      },
+      {
+        "name": "bands",
+        "kind": "numbers",
+        "required": false,
+        "positional": false,
+        "help": "Band boundaries, smallest first.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "intervals",
+        "kind": "integer",
+        "required": false,
+        "positional": false,
+        "help": "Equal bands from the smallest value to the largest; 10 when neither is given.",
+        "choices": [],
+        "accepts": "any"
+      }
+    ],
+    "binds": true
+  },
+  {
+    "verb": "age",
+    "label": "Age",
+    "category": "analyze",
+    "summary": "Count and total items by how old they are on a date.",
+    "example": "let aged = age(receivables, due_date, as_of: date(\"2025-12-31\"), sum: amount)",
+    "synonyms": [
+      "aging",
+      "ageing",
+      "aged receivables",
+      "aged payables",
+      "days outstanding"
+    ],
+    "args": [
+      {
+        "name": "input",
+        "kind": "table",
+        "required": true,
+        "positional": true,
+        "help": "The step whose rows this reads.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "field",
+        "kind": "column",
+        "required": true,
+        "positional": true,
+        "help": "The date column to age.",
+        "choices": [],
+        "accepts": "date"
+      },
+      {
+        "name": "as_of",
+        "kind": "date",
+        "required": true,
+        "positional": false,
+        "help": "The date to age from, such as the period end.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "buckets",
+        "kind": "numbers",
+        "required": false,
+        "positional": false,
+        "help": "Upper day limits of each bucket; 30, 60, 90, 120 when omitted.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "sum",
+        "kind": "column",
+        "required": false,
+        "positional": false,
+        "help": "An amount to total in each bucket.",
+        "choices": [],
+        "accepts": "number"
+      },
+      {
+        "name": "by",
+        "kind": "columns",
+        "required": false,
+        "positional": false,
+        "help": "One row per value of these columns, such as the customer, with a column per bucket.",
+        "choices": [],
+        "accepts": "any"
+      }
+    ],
+    "binds": true
+  },
+  {
+    "verb": "duplicates",
+    "label": "Find duplicates",
+    "category": "analyze",
+    "summary": "Every row whose key columns match another row, grouped together.",
+    "example": "let dupes = duplicates(invoices, by: [vendor, invoice, amount])",
+    "synonyms": [
+      "dupes",
+      "duplicate payments",
+      "fuzzy duplicates",
+      "double payments"
+    ],
+    "args": [
+      {
+        "name": "input",
+        "kind": "table",
+        "required": true,
+        "positional": true,
+        "help": "The step whose rows this reads.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "by",
+        "kind": "columns",
+        "required": true,
+        "positional": false,
+        "help": "Columns that must all match.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "different",
+        "kind": "columns",
+        "required": false,
+        "positional": false,
+        "help": "Columns that must not all match, such as the vendor on equal amounts.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "similar",
+        "kind": "column",
+        "required": false,
+        "positional": false,
+        "help": "A text column that only has to be alike, such as an invoice number typed twice.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "distance",
+        "kind": "integer",
+        "required": false,
+        "positional": false,
+        "help": "Typing mistakes similar allows, 0 to 3; 1 when omitted.",
+        "choices": [],
+        "accepts": "any"
+      }
+    ],
+    "binds": true
+  },
+  {
+    "verb": "gaps",
+    "label": "Find gaps",
+    "category": "analyze",
+    "summary": "Numbers missing from a sequence, such as check or invoice numbers.",
+    "example": "let missing = gaps(checks, check_no, by: [account])",
+    "synonyms": [
+      "missing numbers",
+      "sequence",
+      "sequence check",
+      "breaks"
+    ],
+    "args": [
+      {
+        "name": "input",
+        "kind": "table",
+        "required": true,
+        "positional": true,
+        "help": "The step whose rows this reads.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "field",
+        "kind": "column",
+        "required": true,
+        "positional": true,
+        "help": "The sequence to check: whole numbers, or numbers with a prefix such as INV-00123.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "by",
+        "kind": "columns",
+        "required": false,
+        "positional": false,
+        "help": "Check each value of these columns separately, such as each bank account.",
+        "choices": [],
+        "accepts": "any"
+      }
+    ],
+    "binds": true
+  },
+  {
+    "verb": "benford",
+    "label": "Benford analysis",
+    "category": "analyze",
+    "summary": "Compare leading digits with Benford's law to spot unusual amounts.",
+    "example": "let digits = benford(invoices, amount)",
+    "synonyms": [
+      "first digit",
+      "digital analysis",
+      "leading digit",
+      "benford's law"
+    ],
+    "args": [
+      {
+        "name": "input",
+        "kind": "table",
+        "required": true,
+        "positional": true,
+        "help": "The step whose rows this reads.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "field",
+        "kind": "column",
+        "required": true,
+        "positional": true,
+        "help": "The amount column to test.",
+        "choices": [],
+        "accepts": "number"
+      },
+      {
+        "name": "digits",
+        "kind": "choice",
+        "required": false,
+        "positional": false,
+        "help": "1 for the first digit, 2 for the first two.",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "accepts": "any"
+      }
+    ],
+    "binds": true
+  },
+  {
+    "verb": "statistics",
+    "label": "Statistics",
+    "category": "analyze",
+    "summary": "Count, total, average, range, spread and quartiles of numeric columns.",
+    "example": "let stats = statistics(invoices, [amount])",
+    "synonyms": [
+      "stats",
+      "profile",
+      "describe",
+      "summary statistics",
+      "outliers"
+    ],
+    "args": [
+      {
+        "name": "input",
+        "kind": "table",
+        "required": true,
+        "positional": true,
+        "help": "The step whose rows this reads.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "columns",
+        "kind": "columns",
+        "required": false,
+        "positional": true,
+        "help": "Numeric columns to describe; all of them when omitted.",
+        "choices": [],
+        "accepts": "number"
+      }
+    ],
+    "binds": true
+  },
+  {
+    "verb": "changes",
+    "label": "Changes over time",
+    "category": "analyze",
+    "summary": "Compare each value with the one before it in its own history, and flag the changes your rules describe.",
+    "example": "let jumps = changes(pay, by: [employee_id], order: pay_date, value: salary, per: \"month\", rules: [sharp_drop: value < previous * 0.5])",
+    "synonyms": [
+      "anomalies",
+      "abnormal changes",
+      "unusual changes",
+      "spikes",
+      "drops",
+      "jumps",
+      "period over period",
+      "month over month",
+      "trend",
+      "outliers",
+      "salary changes",
+      "variance"
+    ],
+    "args": [
+      {
+        "name": "input",
+        "kind": "table",
+        "required": true,
+        "positional": true,
+        "help": "The step whose rows this reads.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "by",
+        "kind": "columns",
+        "required": false,
+        "positional": false,
+        "help": "Columns naming whose history a row belongs to, e.g. the employee; the whole table is one history when omitted.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "order",
+        "kind": "column",
+        "required": true,
+        "positional": false,
+        "help": "The column that puts each history in order, usually a date.",
+        "choices": [],
+        "accepts": "numberOrDate"
+      },
+      {
+        "name": "value",
+        "kind": "column",
+        "required": true,
+        "positional": false,
+        "help": "The number column to watch.",
+        "choices": [],
+        "accepts": "number"
+      },
+      {
+        "name": "per",
+        "kind": "choice",
+        "required": false,
+        "positional": false,
+        "help": "Compare row by row, or the total of each month, quarter or year (needs a date order).",
+        "choices": [
+          "row",
+          "month",
+          "quarter",
+          "year"
+        ],
+        "accepts": "any"
+      },
+      {
+        "name": "rules",
+        "kind": "rules",
+        "required": true,
+        "positional": false,
+        "help": "name: condition for each rule, using value, previous, next, change, change_pct, typical (the history's median), gap and any column.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "keep",
+        "kind": "choice",
+        "required": false,
+        "positional": false,
+        "help": "flagged: rows a rule caught, worst first; all: every row, with a true/false column per rule.",
+        "choices": [
+          "flagged",
+          "all"
+        ],
+        "accepts": "any"
+      }
+    ],
+    "binds": true
+  },
+  {
+    "verb": "sample",
+    "label": "Sample",
+    "category": "sample",
+    "summary": "Pick items to test, randomly, systematically or by monetary unit.",
+    "example": "let picked = sample(invoices, size: 25, seed: 1234)",
+    "synonyms": [
+      "sampling",
+      "mus",
+      "monetary unit sampling",
+      "random selection",
+      "select sample"
+    ],
+    "args": [
+      {
+        "name": "input",
+        "kind": "table",
+        "required": true,
+        "positional": true,
+        "help": "The step whose rows this reads.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "method",
+        "kind": "choice",
+        "required": false,
+        "positional": false,
+        "help": "How items are picked.",
+        "choices": [
+          "random",
+          "systematic",
+          "monetary"
+        ],
+        "accepts": "any"
+      },
+      {
+        "name": "size",
+        "kind": "integer",
+        "required": false,
+        "positional": false,
+        "help": "How many items to pick; leave out to work it out from the confidence and tolerable figures.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "value",
+        "kind": "column",
+        "required": false,
+        "positional": false,
+        "help": "The amount column (monetary sampling).",
+        "choices": [],
+        "accepts": "number"
+      },
+      {
+        "name": "confidence",
+        "kind": "number",
+        "required": false,
+        "positional": false,
+        "help": "Confidence level in percent, such as 95, to work out the size.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "tolerable",
+        "kind": "number",
+        "required": false,
+        "positional": false,
+        "help": "Monetary: the largest misstatement that would not matter.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "expected",
+        "kind": "number",
+        "required": false,
+        "positional": false,
+        "help": "Monetary: the misstatement you expect to find; 0 when omitted.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "tolerable_rate",
+        "kind": "number",
+        "required": false,
+        "positional": false,
+        "help": "Random, systematic: the largest acceptable deviation rate, in percent.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "expected_rate",
+        "kind": "number",
+        "required": false,
+        "positional": false,
+        "help": "Random, systematic: the deviation rate you expect, in percent; 0 when omitted.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "by",
+        "kind": "columns",
+        "required": false,
+        "positional": false,
+        "help": "Strata: draw separately within each value of these columns (random, systematic).",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "allocate",
+        "kind": "choice",
+        "required": false,
+        "positional": false,
+        "help": "Share the size among strata by their rows, or equally.",
+        "choices": [
+          "proportional",
+          "equal"
+        ],
+        "accepts": "any"
+      },
+      {
+        "name": "seed",
+        "kind": "integer",
+        "required": true,
+        "positional": false,
+        "help": "Any whole number; the same seed picks the same items.",
+        "choices": [],
+        "accepts": "any"
+      }
+    ],
+    "binds": true
+  },
+  {
+    "verb": "evaluate",
+    "label": "Evaluate sample",
+    "category": "sample",
+    "summary": "What the tested items say about the population: misstatement or deviation limits.",
+    "example": "let result = evaluate(tested, book: amount, audited: audit_amount, interval: 20000, confidence: 95)",
+    "synonyms": [
+      "error evaluation",
+      "projected misstatement",
+      "upper limit",
+      "stringer",
+      "deviation rate",
+      "evaluate mus"
+    ],
+    "args": [
+      {
+        "name": "input",
+        "kind": "table",
+        "required": true,
+        "positional": true,
+        "help": "The step whose rows this reads.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "book",
+        "kind": "column",
+        "required": false,
+        "positional": false,
+        "help": "Monetary: the recorded amount of each item.",
+        "choices": [],
+        "accepts": "number"
+      },
+      {
+        "name": "audited",
+        "kind": "column",
+        "required": false,
+        "positional": false,
+        "help": "Monetary: the amount each item should be.",
+        "choices": [],
+        "accepts": "number"
+      },
+      {
+        "name": "interval",
+        "kind": "number",
+        "required": false,
+        "positional": false,
+        "help": "Monetary: the interval the sample was drawn with (see the sample step's messages).",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "deviation",
+        "kind": "condition",
+        "required": false,
+        "positional": false,
+        "help": "Controls: a condition true for each item that failed, e.g. result == \"fail\".",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "confidence",
+        "kind": "number",
+        "required": true,
+        "positional": false,
+        "help": "Confidence level in percent, such as 95.",
+        "choices": [],
+        "accepts": "any"
+      }
+    ],
+    "binds": true
+  },
+  {
+    "verb": "export",
+    "label": "Export",
+    "category": "data",
+    "summary": "Write a step's rows to a CSV, Excel, Parquet or Arrow file.",
+    "example": "export.csv(report, \"out/report.csv\")",
+    "synonyms": [
+      "save",
+      "write",
+      "output",
+      "extract to file"
+    ],
+    "args": [
+      {
+        "name": "input",
+        "kind": "table",
+        "required": true,
+        "positional": true,
+        "help": "The step whose rows this reads.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "path",
+        "kind": "path",
+        "required": true,
+        "positional": true,
+        "help": "Where to write, relative to the data folder.",
+        "choices": [],
+        "accepts": "any"
+      },
+      {
+        "name": "format",
+        "kind": "format",
+        "required": false,
+        "positional": false,
+        "help": "csv, excel, parquet or ipc; taken from the path when omitted.",
+        "choices": [],
+        "accepts": "any"
+      }
+    ],
+    "binds": false
+  }
+]

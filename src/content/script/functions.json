@@ -1,0 +1,158 @@
+[
+  {
+    "fewest": 1,
+    "help": "year(date) — the year of a date.",
+    "most": 1,
+    "name": "year"
+  },
+  {
+    "fewest": 1,
+    "help": "month(date) — the month, 1 to 12.",
+    "most": 1,
+    "name": "month"
+  },
+  {
+    "fewest": 1,
+    "help": "day(date) — the day of the month.",
+    "most": 1,
+    "name": "day"
+  },
+  {
+    "fewest": 2,
+    "help": "days_between(from, to) — days from the first date to the second.",
+    "most": 2,
+    "name": "days_between"
+  },
+  {
+    "fewest": 1,
+    "help": "abs(number) — the number without its sign.",
+    "most": 1,
+    "name": "abs"
+  },
+  {
+    "fewest": 1,
+    "help": "round(number, places) — rounded, halves away from zero.",
+    "most": 2,
+    "name": "round"
+  },
+  {
+    "fewest": 1,
+    "help": "upper(text) — in capital letters.",
+    "most": 1,
+    "name": "upper"
+  },
+  {
+    "fewest": 1,
+    "help": "lower(text) — in small letters.",
+    "most": 1,
+    "name": "lower"
+  },
+  {
+    "fewest": 1,
+    "help": "trim(text) — without spaces at either end.",
+    "most": 1,
+    "name": "trim"
+  },
+  {
+    "fewest": 1,
+    "help": "length(text) — the number of characters.",
+    "most": 1,
+    "name": "length"
+  },
+  {
+    "fewest": 2,
+    "help": "contains(text, part) — true when the text holds the part.",
+    "most": 2,
+    "name": "contains"
+  },
+  {
+    "fewest": 2,
+    "help": "starts_with(text, start) — true when the text begins so.",
+    "most": 2,
+    "name": "starts_with"
+  },
+  {
+    "fewest": 2,
+    "help": "ends_with(text, end) — true when the text ends so.",
+    "most": 2,
+    "name": "ends_with"
+  },
+  {
+    "fewest": 2,
+    "help": "coalesce(a, b, …) — the first value that is not blank.",
+    "most": 8,
+    "name": "coalesce"
+  },
+  {
+    "fewest": 3,
+    "help": "if(condition, then, else) — one value or the other; blank when the condition cannot be told.",
+    "most": 3,
+    "name": "if"
+  },
+  {
+    "fewest": 2,
+    "help": "mod(number, divisor) — the remainder, with the divisor's sign, as in Excel.",
+    "most": 2,
+    "name": "mod"
+  },
+  {
+    "fewest": 1,
+    "help": "weekday(date) — 1 for Monday through 7 for Sunday.",
+    "most": 1,
+    "name": "weekday"
+  },
+  {
+    "fewest": 1,
+    "help": "hour(date and time) — the hour of the day, 0 to 23.",
+    "most": 1,
+    "name": "hour"
+  },
+  {
+    "fewest": 2,
+    "help": "substr(text, start, length) — characters from start (1 is the first; -4 starts four from the end).",
+    "most": 3,
+    "name": "substr"
+  },
+  {
+    "fewest": 3,
+    "help": "replace(text, find, with) — every occurrence replaced.",
+    "most": 3,
+    "name": "replace"
+  },
+  {
+    "fewest": 2,
+    "help": "matches(text, pattern) — true when the regular expression is found.",
+    "most": 2,
+    "name": "matches"
+  },
+  {
+    "fewest": 2,
+    "help": "extract(text, pattern) — what the pattern's first (…) group found, or the whole match.",
+    "most": 2,
+    "name": "extract"
+  },
+  {
+    "fewest": 3,
+    "help": "regex_replace(text, pattern, with) — every match replaced; ${1} is the first group.",
+    "most": 3,
+    "name": "regex_replace"
+  },
+  {
+    "fewest": 1,
+    "help": "text(value) — as text.",
+    "most": 1,
+    "name": "text"
+  },
+  {
+    "fewest": 1,
+    "help": "number(text, mark) — text such as 1,200.50 or (500) as a number.",
+    "most": 2,
+    "name": "number"
+  },
+  {
+    "fewest": 2,
+    "help": "decimal(value, places, mark) — an exact amount with that many decimal places.",
+    "most": 3,
+    "name": "decimal"
+  }
+]

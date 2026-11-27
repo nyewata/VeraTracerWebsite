@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { catalog } from "@/content/script/language";
 import Link from "next/link";
 import { PageShell } from "@/components/site/page-shell";
 import { LAUNCH_DATE_LONG } from "@/lib/launch";
@@ -54,7 +55,7 @@ export default function AboutPage() {
         </li>
       </ul>
       <p>
-        Read <Link href="/docs/checkpoints">Checkpoints</Link> for how this
+        Read <Link href="/docs/script/guide/checkpoints">Checkpoints</Link> for how this
         works in practice.
       </p>
 
@@ -77,8 +78,8 @@ export default function AboutPage() {
           <tr>
             <td>VeraScript</td>
             <td>
-              Working today, with four statements —{" "}
-              <Link href="/docs/verascript/statements">see the reference</Link>.
+              Working today: {catalog.length} operations, from loading and filtering to duplicates, gaps, aging and
+              sampling — <Link href="/docs/script/operations">see the reference</Link>.
             </td>
           </tr>
           <tr>

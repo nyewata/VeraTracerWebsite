@@ -82,7 +82,7 @@ export function InterfaceSection() {
 
         <Reveal>
           <Link
-            href="/docs/interface"
+            href="/docs/app/interface"
             className="group mt-10 inline-flex items-center gap-2 text-sm font-medium text-brand-blue"
           >
             Take the full interface tour

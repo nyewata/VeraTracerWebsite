@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "prisma generate && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "docs:sync": "node scripts/sync-verascript.mjs",
+    "docs:examples": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/docs-examples.mjs",
+    "docs:check": "node scripts/sync-verascript.mjs --check && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/docs-examples.mjs --check"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",

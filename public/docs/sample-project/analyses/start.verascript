@@ -1,0 +1,8 @@
+// The sample project for the VeraTracer documentation.
+// Every example in the docs runs on these files.
+let invoices = load.csv("data/invoices.csv")
+let vendors = load.csv("data/vendors.csv")
+let receivables = load.csv("data/receivables.csv")
+let cheques = load.csv("data/cheques.csv")
+let payroll = load.csv("data/payroll.csv")
+let tested = load.csv("data/tested_sample.csv")

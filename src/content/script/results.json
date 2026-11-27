@@ -1,0 +1,4259 @@
+{
+ "guide-first": {
+  "ok": true,
+  "raw": "let report = select(ranked, [invoice_no, vendor_name, invoice_date, amount])",
+  "columns": [
+   "invoice_no",
+   "vendor_name",
+   "invoice_date",
+   "amount"
+  ],
+  "rows": [
+   [
+    "INV-01021",
+    "Summit Facilities",
+    "2025-04-13",
+    "10000.00"
+   ],
+   [
+    "INV-01035",
+    "Coastline Printing",
+    "2025-06-11",
+    "9572.64"
+   ],
+   [
+    "INV-01008",
+    "Coastline Printing",
+    "2025-02-06",
+    "9288.56"
+   ],
+   [
+    "INV-01056",
+    "Riverbend Catering",
+    "2025-09-22",
+    "9254.43"
+   ],
+   [
+    "INV-01051",
+    "Juniper IT Services",
+    "2025-08-24",
+    "9137.05"
+   ],
+   [
+    "INV-01006",
+    "Summit Facilities",
+    "2025-02-04",
+    "8563.45"
+   ],
+   [
+    "INV-01011",
+    "Granite Security Group",
+    "2025-02-22",
+    "8497.40"
+   ],
+   [
+    "INV-01015",
+    "Mara Logistics",
+    "2025-03-13",
+    "8475.64"
+   ]
+  ],
+  "total": 18,
+  "notes": []
+ },
+ "guide-name-before": {
+  "ok": false,
+  "error": "referenced input 'ranked' does not exist"
+ },
+ "guide-name-twice": {
+  "ok": false,
+  "error": "output name 'big' is already defined"
+ },
+ "guide-name-case": {
+  "ok": false,
+  "error": "output name 'Big' differs from 'big' only by case; pick a distinct name (they would share a checkpoint file on macOS and Windows)"
+ },
+ "guide-multiline": {
+  "ok": true,
+  "raw": "let checked = filter(",
+  "columns": [
+   "invoice_no",
+   "status",
+   "amount"
+  ],
+  "rows": [
+   [
+    "INV-01006",
+    "PAID",
+    "8563.45"
+   ],
+   [
+    "INV-01008",
+    "PAID",
+    "9288.56"
+   ],
+   [
+    "INV-01009",
+    "PAID",
+    "7340.53"
+   ]
+  ],
+  "total": 18,
+  "notes": [
+   {
+    "warn": false,
+    "text": "18 of 55 rows retained (32.7%)"
+   }
+  ]
+ },
+ "guide-backticks": {
+  "ok": true,
+  "raw": "let picked = select(renamed, [`Customer Name`, amount])",
+  "columns": [
+   "Customer Name",
+   "amount"
+  ],
+  "rows": [
+   [
+    "Acacia Hotels",
+    "8496.00"
+   ],
+   [
+    "Acacia Hotels",
+    "9094.17"
+   ],
+   [
+    "Acacia Hotels",
+    "8826.84"
+   ]
+  ],
+  "total": 25,
+  "notes": []
+ },
+ "guide-misspelt": {
+  "ok": false,
+  "error": "column 'ammount' does not exist in the input. Did you mean amount?"
+ },
+ "guide-exact": {
+  "ok": true,
+  "raw": "let totals = summarize(invoices, by: [status], sum: [amount])",
+  "columns": [
+   "status",
+   "count",
+   "sum_amount"
+  ],
+  "rows": [
+   [
+    "OPEN",
+    "17",
+    "85636.61"
+   ],
+   [
+    "PAID",
+    "37",
+    "184981.36"
+   ],
+   [
+    "",
+    "1",
+    "7798.12"
+   ]
+  ],
+  "total": 3,
+  "notes": []
+ },
+ "guide-blank-equals": {
+  "ok": true,
+  "raw": "let not_paid = filter(invoices, status != \"PAID\")",
+  "columns": [
+   "invoice_no",
+   "status",
+   "amount"
+  ],
+  "rows": [
+   [
+    "INV-01010",
+    "",
+    "7798.12"
+   ],
+   [
+    "INV-01012",
+    "OPEN",
+    "3505.98"
+   ],
+   [
+    "INV-01014",
+    "OPEN",
+    "3842.85"
+   ],
+   [
+    "INV-01016",
+    "OPEN",
+    "1985.32"
+   ],
+   [
+    "INV-01017",
+    "OPEN",
+    "9393.72"
+   ],
+   [
+    "INV-01027",
+    "OPEN",
+    "2114.64"
+   ],
+   [
+    "INV-01028",
+    "OPEN",
+    "9799.49"
+   ],
+   [
+    "INV-01030",
+    "OPEN",
+    "579.91"
+   ]
+  ],
+  "total": 18,
+  "notes": [
+   {
+    "warn": false,
+    "text": "18 of 55 rows retained (32.7%)"
+   }
+  ]
+ },
+ "guide-dates": {
+  "ok": true,
+  "raw": "let first_quarter = filter(invoices, invoice_date between date(\"2025-01-01\") and date(\"2025-03-31\"))",
+  "columns": [
+   "invoice_no",
+   "invoice_date",
+   "amount"
+  ],
+  "rows": [
+   [
+    "INV-01001",
+    "2025-01-10",
+    "2147.10"
+   ],
+   [
+    "INV-01002",
+    "2025-01-13",
+    "4370.70"
+   ],
+   [
+    "INV-01003",
+    "2025-01-20",
+    "986.63"
+   ],
+   [
+    "INV-01004",
+    "2025-01-24",
+    "5000.00"
+   ]
+  ],
+  "total": 18,
+  "notes": [
+   {
+    "warn": false,
+    "text": "18 of 55 rows retained (32.7%)"
+   }
+  ]
+ },
+ "guide-precedence": {
+  "ok": true,
+  "raw": "let risky = filter(invoices, status == \"OPEN\" and amount > 9000 or approved_by == \"L. Novak\")",
+  "columns": [
+   "invoice_no",
+   "status",
+   "amount",
+   "approved_by"
+  ],
+  "rows": [
+   [
+    "INV-01004",
+    "PAID",
+    "5000.00",
+    "L. Novak"
+   ],
+   [
+    "INV-01006",
+    "PAID",
+    "8563.45",
+    "L. Novak"
+   ],
+   [
+    "INV-01009",
+    "PAID",
+    "7340.53",
+    "L. Novak"
+   ],
+   [
+    "INV-01010",
+    "",
+    "7798.12",
+    "L. Novak"
+   ]
+  ],
+  "total": 19,
+  "notes": [
+   {
+    "warn": false,
+    "text": "19 of 55 rows retained (34.5%)"
+   }
+  ]
+ },
+ "guide-parentheses": {
+  "ok": true,
+  "raw": "let risky = filter(invoices, status == \"OPEN\" and (amount > 9000 or approved_by == \"L. Novak\"))",
+  "columns": [
+   "invoice_no",
+   "status",
+   "amount",
+   "approved_by"
+  ],
+  "rows": [
+   [
+    "INV-01012",
+    "OPEN",
+    "3505.98",
+    "L. Novak"
+   ],
+   [
+    "INV-01014",
+    "OPEN",
+    "3842.85",
+    "L. Novak"
+   ],
+   [
+    "INV-01017",
+    "OPEN",
+    "9393.72",
+    "S. Patel"
+   ],
+   [
+    "INV-01028",
+    "OPEN",
+    "9799.49",
+    "S. Patel"
+   ],
+   [
+    "INV-01030",
+    "OPEN",
+    "579.91",
+    "L. Novak"
+   ],
+   [
+    "INV-01032",
+    "OPEN",
+    "3258.25",
+    "L. Novak"
+   ],
+   [
+    "INV-01040",
+    "OPEN",
+    "4005.73",
+    "L. Novak"
+   ],
+   [
+    "INV-01045",
+    "OPEN",
+    "8769.80",
+    "L. Novak"
+   ]
+  ],
+  "total": 10,
+  "notes": [
+   {
+    "warn": false,
+    "text": "10 of 55 rows retained (18.2%)"
+   }
+  ]
+ },
+ "guide-not-in": {
+  "ok": true,
+  "raw": "let others = filter(invoices, approved_by not in [\"A. Mwangi\", \"J. Carter\"])",
+  "columns": [
+   "invoice_no",
+   "approved_by"
+  ],
+  "rows": [
+   [
+    "INV-01004",
+    "L. Novak"
+   ],
+   [
+    "INV-01005",
+    "S. Patel"
+   ],
+   [
+    "INV-01006",
+    "L. Novak"
+   ],
+   [
+    "INV-01008",
+    "S. Patel"
+   ]
+  ],
+  "total": 30,
+  "notes": [
+   {
+    "warn": false,
+    "text": "30 of 55 rows retained (54.5%)"
+   }
+  ]
+ },
+ "guide-weekend": {
+  "ok": true,
+  "raw": "let weekend = filter(invoices, weekday(posted_at) >= 6)",
+  "columns": [
+   "invoice_no",
+   "vendor_name",
+   "posted_at",
+   "amount"
+  ],
+  "rows": [
+   [
+    "INV-01011",
+    "Granite Security Group",
+    "2025-02-22 10:18:00",
+    "8497.40"
+   ],
+   [
+    "INV-01012",
+    "Granite Security Group",
+    "2025-03-01 15:56:00",
+    "3505.98"
+   ],
+   [
+    "INV-01013",
+    "Bluefin Office Supply",
+    "2025-03-02 16:12:00",
+    "6437.20"
+   ],
+   [
+    "INV-01014",
+    "Mara Logistics",
+    "2025-03-08 16:05:00",
+    "3842.85"
+   ],
+   [
+    "INV-01021",
+    "Summit Facilities",
+    "2025-04-13 14:48:00",
+    "10000.00"
+   ],
+   [
+    "INV-01022",
+    "Bluefin Office Supply",
+    "2025-04-19 09:54:00",
+    "2487.56"
+   ],
+   [
+    "INV-01027",
+    "Mara Logistics",
+    "2025-05-04 15:27:00",
+    "2114.64"
+   ],
+   [
+    "INV-01029",
+    "Riverbend Catering",
+    "2025-06-14 10:12:00",
+    "2485.47"
+   ]
+  ],
+  "total": 15,
+  "notes": [
+   {
+    "warn": false,
+    "text": "15 of 55 rows retained (27.3%)"
+   }
+  ]
+ },
+ "guide-compute-chain": {
+  "ok": true,
+  "raw": "let costed = compute(invoices, vat: round(amount * 0.16, 2), gross: amount + vat, large: gross > 10000)",
+  "columns": [
+   "invoice_no",
+   "amount",
+   "vat",
+   "gross",
+   "large"
+  ],
+  "rows": [
+   [
+    "INV-01001",
+    "2147.10",
+    "343.54",
+    "2490.64",
+    "false"
+   ],
+   [
+    "INV-01002",
+    "4370.70",
+    "699.31",
+    "5070.01",
+    "false"
+   ],
+   [
+    "INV-01003",
+    "986.63",
+    "157.86",
+    "1144.49",
+    "false"
+   ],
+   [
+    "INV-01004",
+    "5000.00",
+    "800.00",
+    "5800.00",
+    "false"
+   ]
+  ],
+  "total": 55,
+  "notes": [
+   {
+    "warn": false,
+    "text": "gross = amount + vat"
+   },
+   {
+    "warn": false,
+    "text": "large = gross > 10000"
+   }
+  ]
+ },
+ "guide-divide-zero": {
+  "ok": true,
+  "raw": "let ratios = compute(invoices, per_day: amount / days_between(invoice_date, invoice_date))",
+  "columns": [
+   "invoice_no",
+   "amount",
+   "per_day"
+  ],
+  "rows": [
+   [
+    "INV-01001",
+    "2147.10",
+    ""
+   ],
+   [
+    "INV-01002",
+    "4370.70",
+    ""
+   ],
+   [
+    "INV-01003",
+    "986.63",
+    ""
+   ]
+  ],
+  "total": 55,
+  "notes": [
+   {
+    "warn": true,
+    "text": "per_day: 55 row(s) divide by zero and are blank."
+   }
+  ]
+ },
+ "guide-replace-column": {
+  "ok": true,
+  "raw": "let tidy = compute(invoices, vendor_name: upper(vendor_name))",
+  "columns": [
+   "invoice_no",
+   "vendor_name"
+  ],
+  "rows": [
+   [
+    "INV-01001",
+    "BLUEFIN OFFICE SUPPLY"
+   ],
+   [
+    "INV-01002",
+    "MARA LOGISTICS"
+   ],
+   [
+    "INV-01003",
+    "BLUEFIN OFFICE SUPPLY"
+   ]
+  ],
+  "total": 55,
+  "notes": []
+ },
+ "error-unknown-operation": {
+  "ok": false,
+  "error": "unsupported operation 'summarise'. Did you mean summarize? Supported: load, filter, select, export, compute, sort, rename, drop, distinct, top, summarize, pivot, stratify, age, duplicates, gaps, benford, statistics, join, append, sample, evaluate, changes"
+ },
+ "error-missing-argument": {
+  "ok": false,
+  "error": "duplicates needs the columns that must match, e.g. duplicates(raw, by: [vendor, invoice, amount])"
+ },
+ "error-sum-text": {
+  "ok": false,
+  "error": "'vendor_name' holds text, not numbers, so it cannot be totalled. If its values are numbers stored as text, convert them first with compute(…, vendor_name: number(vendor_name))."
+ },
+ "error-condition": {
+  "ok": false,
+  "error": "filter needs a condition that is true or false for each row, e.g. amount > 1000; `amount * 2` is a value"
+ },
+ "load-csv": {
+  "ok": true,
+  "raw": "let invoices = load.csv(\"data/invoices.csv\")",
+  "columns": [
+   "invoice_no",
+   "vendor_id",
+   "vendor_name",
+   "invoice_date",
+   "due_date",
+   "amount",
+   "status",
+   "approved_by",
+   "posted_at"
+  ],
+  "rows": [
+   [
+    "INV-01001",
+    "00412",
+    "Bluefin Office Supply",
+    "2025-01-10",
+    "2025-02-09",
+    "2147.10",
+    "PAID",
+    "J. Carter",
+    "2025-01-10 15:09:00"
+   ],
+   [
+    "INV-01002",
+    "00418",
+    "Mara Logistics",
+    "2025-01-13",
+    "2025-02-12",
+    "4370.70",
+    "PAID",
+    "J. Carter",
+    "2025-01-13 09:14:00"
+   ],
+   [
+    "INV-01003",
+    "00412",
+    "Bluefin Office Supply",
+    "2025-01-20",
+    "2025-02-19",
+    "986.63",
+    "PAID",
+    "A. Mwangi",
+    "2025-01-20 14:18:00"
+   ],
+   [
+    "INV-01004",
+    "00418",
+    "Mara Logistics",
+    "2025-01-24",
+    "2025-02-23",
+    "5000.00",
+    "PAID",
+    "L. Novak",
+    "2025-01-24 14:48:00"
+   ]
+  ],
+  "total": 55,
+  "notes": [
+   {
+    "warn": false,
+    "text": "55 rows × 9 columns"
+   },
+   {
+    "warn": false,
+    "text": "vendor_id kept as text: values such as \"00412\", \"00418\" start with zero."
+   }
+  ]
+ },
+ "load-text": {
+  "ok": true,
+  "raw": "let cheques = load.csv(\"data/cheques.csv\", text: [cheque_no])",
+  "columns": [
+   "account",
+   "cheque_no",
+   "cheque_date",
+   "payee",
+   "amount"
+  ],
+  "rows": [
+   [
+    "OPS-001",
+    "204501",
+    "2025-07-04",
+    "Coastline Printing",
+    "1579.81"
+   ],
+   [
+    "OPS-001",
+    "204502",
+    "2025-07-05",
+    "Granite Security Group",
+    "2154.40"
+   ],
+   [
+    "OPS-001",
+    "204503",
+    "2025-07-09",
+    "Coastline Printing",
+    "630.74"
+   ]
+  ],
+  "total": 34,
+  "notes": [
+   {
+    "warn": false,
+    "text": "34 rows × 5 columns"
+   }
+  ]
+ },
+ "load-fails-missing": {
+  "ok": false,
+  "error": "cannot read data/invoice.csv: No such file or directory (os error 2)"
+ },
+ "filter-big": {
+  "ok": true,
+  "raw": "let big = filter(invoices, amount > 9000)",
+  "columns": [
+   "invoice_no",
+   "vendor_name",
+   "amount",
+   "status"
+  ],
+  "rows": [
+   [
+    "INV-01008",
+    "Coastline Printing",
+    "9288.56",
+    "PAID"
+   ],
+   [
+    "INV-01017",
+    "Granite Security Group",
+    "9393.72",
+    "OPEN"
+   ],
+   [
+    "INV-01021",
+    "Summit Facilities",
+    "10000.00",
+    "PAID"
+   ],
+   [
+    "INV-01028",
+    "Juniper IT Services",
+    "9799.49",
+    "OPEN"
+   ],
+   [
+    "INV-01035",
+    "Coastline Printing",
+    "9572.64",
+    "PAID"
+   ],
+   [
+    "INV-01050",
+    "Juniper IT Services",
+    "9783.89",
+    "OPEN"
+   ],
+   [
+    "INV-01051",
+    "Juniper IT Services",
+    "9137.05",
+    "PAID"
+   ],
+   [
+    "INV-01056",
+    "Riverbend Catering",
+    "9254.43",
+    "PAID"
+   ]
+  ],
+  "total": 8,
+  "notes": [
+   {
+    "warn": false,
+    "text": "8 of 55 rows retained (14.5%)"
+   }
+  ]
+ },
+ "filter-and": {
+  "ok": true,
+  "raw": "let open_big = filter(invoices, status == \"OPEN\" and amount >= 5000)",
+  "columns": [
+   "invoice_no",
+   "vendor_name",
+   "amount",
+   "status"
+  ],
+  "rows": [
+   [
+    "INV-01017",
+    "Granite Security Group",
+    "9393.72",
+    "OPEN"
+   ],
+   [
+    "INV-01028",
+    "Juniper IT Services",
+    "9799.49",
+    "OPEN"
+   ],
+   [
+    "INV-01038",
+    "Riverbend Catering",
+    "7792.91",
+    "OPEN"
+   ],
+   [
+    "INV-01043",
+    "Granite Security Group",
+    "7697.33",
+    "OPEN"
+   ],
+   [
+    "INV-01045",
+    "Bluefin Office Supply",
+    "8769.80",
+    "OPEN"
+   ],
+   [
+    "INV-01049",
+    "Granite Security Group",
+    "5925.59",
+    "OPEN"
+   ],
+   [
+    "INV-01050",
+    "Juniper IT Services",
+    "9783.89",
+    "OPEN"
+   ]
+  ],
+  "total": 7,
+  "notes": [
+   {
+    "warn": false,
+    "text": "7 of 55 rows retained (12.7%)"
+   }
+  ]
+ },
+ "filter-in": {
+  "ok": true,
+  "raw": "let two = filter(invoices, vendor_id in [\"00412\", \"00457\"])",
+  "columns": [
+   "invoice_no",
+   "vendor_id",
+   "vendor_name",
+   "amount"
+  ],
+  "rows": [
+   [
+    "INV-01001",
+    "00412",
+    "Bluefin Office Supply",
+    "2147.10"
+   ],
+   [
+    "INV-01003",
+    "00412",
+    "Bluefin Office Supply",
+    "986.63"
+   ],
+   [
+    "INV-01009",
+    "00457",
+    "Juniper IT Services",
+    "7340.53"
+   ],
+   [
+    "INV-01013",
+    "00412",
+    "Bluefin Office Supply",
+    "6437.20"
+   ],
+   [
+    "INV-01022",
+    "00412",
+    "Bluefin Office Supply",
+    "2487.56"
+   ]
+  ],
+  "total": 14,
+  "notes": [
+   {
+    "warn": false,
+    "text": "14 of 55 rows retained (25.5%)"
+   }
+  ]
+ },
+ "filter-blank": {
+  "ok": true,
+  "raw": "let no_status = filter(invoices, status is null)",
+  "columns": [
+   "invoice_no",
+   "vendor_name",
+   "amount",
+   "status"
+  ],
+  "rows": [
+   [
+    "INV-01010",
+    "Coastline Printing",
+    "7798.12",
+    ""
+   ]
+  ],
+  "total": 1,
+  "notes": [
+   {
+    "warn": false,
+    "text": "1 of 55 rows retained (1.8%)"
+   }
+  ]
+ },
+ "select-cols": {
+  "ok": true,
+  "raw": "let report = select(invoices, [invoice_no, vendor_name, amount])",
+  "columns": [
+   "invoice_no",
+   "vendor_name",
+   "amount"
+  ],
+  "rows": [
+   [
+    "INV-01001",
+    "Bluefin Office Supply",
+    "2147.10"
+   ],
+   [
+    "INV-01002",
+    "Mara Logistics",
+    "4370.70"
+   ],
+   [
+    "INV-01003",
+    "Bluefin Office Supply",
+    "986.63"
+   ],
+   [
+    "INV-01004",
+    "Mara Logistics",
+    "5000.00"
+   ]
+  ],
+  "total": 55,
+  "notes": []
+ },
+ "compute-tax": {
+  "ok": true,
+  "raw": "let with_vat = compute(invoices, vat: round(amount * 0.16, 2), gross: amount + vat)",
+  "columns": [
+   "invoice_no",
+   "amount",
+   "vat",
+   "gross"
+  ],
+  "rows": [
+   [
+    "INV-01001",
+    "2147.10",
+    "343.54",
+    "2490.64"
+   ],
+   [
+    "INV-01002",
+    "4370.70",
+    "699.31",
+    "5070.01"
+   ],
+   [
+    "INV-01003",
+    "986.63",
+    "157.86",
+    "1144.49"
+   ],
+   [
+    "INV-01004",
+    "5000.00",
+    "800.00",
+    "5800.00"
+   ]
+  ],
+  "total": 55,
+  "notes": [
+   {
+    "warn": false,
+    "text": "gross = amount + vat"
+   }
+  ]
+ },
+ "compute-days": {
+  "ok": true,
+  "raw": "let timing = compute(invoices, days_to_pay: days_between(invoice_date, due_date), weekday: weekday(posted_at))",
+  "columns": [
+   "invoice_no",
+   "invoice_date",
+   "due_date",
+   "days_to_pay",
+   "weekday"
+  ],
+  "rows": [
+   [
+    "INV-01001",
+    "2025-01-10",
+    "2025-02-09",
+    "30",
+    "5"
+   ],
+   [
+    "INV-01002",
+    "2025-01-13",
+    "2025-02-12",
+    "30",
+    "1"
+   ],
+   [
+    "INV-01003",
+    "2025-01-20",
+    "2025-02-19",
+    "30",
+    "1"
+   ],
+   [
+    "INV-01004",
+    "2025-01-24",
+    "2025-02-23",
+    "30",
+    "5"
+   ]
+  ],
+  "total": 55,
+  "notes": [
+   {
+    "warn": false,
+    "text": "weekday = weekday(posted_at)"
+   }
+  ]
+ },
+ "sort-amount": {
+  "ok": true,
+  "raw": "let largest = sort(invoices, by: [amount desc])",
+  "columns": [
+   "invoice_no",
+   "vendor_name",
+   "amount"
+  ],
+  "rows": [
+   [
+    "INV-01021",
+    "Summit Facilities",
+    "10000.00"
+   ],
+   [
+    "INV-01028",
+    "Juniper IT Services",
+    "9799.49"
+   ],
+   [
+    "INV-01050",
+    "Juniper IT Services",
+    "9783.89"
+   ],
+   [
+    "INV-01035",
+    "Coastline Printing",
+    "9572.64"
+   ],
+   [
+    "INV-01017",
+    "Granite Security Group",
+    "9393.72"
+   ]
+  ],
+  "total": 55,
+  "notes": []
+ },
+ "sort-two": {
+  "ok": true,
+  "raw": "let ordered = sort(invoices, by: [vendor_name, invoice_date desc])",
+  "columns": [
+   "vendor_name",
+   "invoice_date",
+   "invoice_no",
+   "amount"
+  ],
+  "rows": [
+   [
+    "Bluefin Office Supply",
+    "2025-08-12",
+    "INV-01048",
+    "4010.71"
+   ],
+   [
+    "Bluefin Office Supply",
+    "2025-07-29",
+    "INV-01045",
+    "8769.80"
+   ],
+   [
+    "Bluefin Office Supply",
+    "2025-06-22",
+    "INV-01037",
+    "2500.00"
+   ],
+   [
+    "Bluefin Office Supply",
+    "2025-06-15",
+    "INV-01036",
+    "3107.36"
+   ],
+   [
+    "Bluefin Office Supply",
+    "2025-04-19",
+    "INV-01022",
+    "2487.56"
+   ],
+   [
+    "Bluefin Office Supply",
+    "2025-03-02",
+    "INV-01013",
+    "6437.20"
+   ]
+  ],
+  "total": 55,
+  "notes": []
+ },
+ "rename-cols": {
+  "ok": true,
+  "raw": "let tidy = rename(invoices, vendor_name: supplier, amount: invoice_amount)",
+  "columns": [
+   "invoice_no",
+   "vendor_id",
+   "supplier",
+   "invoice_date",
+   "due_date",
+   "invoice_amount",
+   "status",
+   "approved_by",
+   "posted_at"
+  ],
+  "rows": [
+   [
+    "INV-01001",
+    "00412",
+    "Bluefin Office Supply",
+    "2025-01-10",
+    "2025-02-09",
+    "2147.10",
+    "PAID",
+    "J. Carter",
+    "2025-01-10 15:09:00"
+   ],
+   [
+    "INV-01002",
+    "00418",
+    "Mara Logistics",
+    "2025-01-13",
+    "2025-02-12",
+    "4370.70",
+    "PAID",
+    "J. Carter",
+    "2025-01-13 09:14:00"
+   ],
+   [
+    "INV-01003",
+    "00412",
+    "Bluefin Office Supply",
+    "2025-01-20",
+    "2025-02-19",
+    "986.63",
+    "PAID",
+    "A. Mwangi",
+    "2025-01-20 14:18:00"
+   ]
+  ],
+  "total": 55,
+  "notes": []
+ },
+ "drop-cols": {
+  "ok": true,
+  "raw": "let slim = drop(invoices, [approved_by, posted_at])",
+  "columns": [
+   "invoice_no",
+   "vendor_id",
+   "vendor_name",
+   "invoice_date",
+   "due_date",
+   "amount",
+   "status"
+  ],
+  "rows": [
+   [
+    "INV-01001",
+    "00412",
+    "Bluefin Office Supply",
+    "2025-01-10",
+    "2025-02-09",
+    "2147.10",
+    "PAID"
+   ],
+   [
+    "INV-01002",
+    "00418",
+    "Mara Logistics",
+    "2025-01-13",
+    "2025-02-12",
+    "4370.70",
+    "PAID"
+   ],
+   [
+    "INV-01003",
+    "00412",
+    "Bluefin Office Supply",
+    "2025-01-20",
+    "2025-02-19",
+    "986.63",
+    "PAID"
+   ]
+  ],
+  "total": 55,
+  "notes": []
+ },
+ "distinct-vendors": {
+  "ok": true,
+  "raw": "let used_vendors = distinct(invoices, by: [vendor_id])",
+  "columns": [
+   "vendor_id",
+   "vendor_name"
+  ],
+  "rows": [
+   [
+    "00412",
+    "Bluefin Office Supply"
+   ],
+   [
+    "00418",
+    "Mara Logistics"
+   ],
+   [
+    "00470",
+    "Riverbend Catering"
+   ],
+   [
+    "00463",
+    "Summit Facilities"
+   ],
+   [
+    "00431",
+    "Coastline Printing"
+   ],
+   [
+    "00457",
+    "Juniper IT Services"
+   ],
+   [
+    "00488",
+    "Granite Security Group"
+   ],
+   [
+    "00495",
+    "Lakeshore Consulting"
+   ]
+  ],
+  "total": 8,
+  "notes": []
+ },
+ "top-five": {
+  "ok": false,
+  "error": "sort is a step, not a function: give it its own line, e.g. let result = sort(…), then use result here"
+ },
+ "top-sorted": {
+  "ok": true,
+  "raw": "let top_five = top(largest, 5)",
+  "columns": [
+   "invoice_no",
+   "vendor_name",
+   "amount"
+  ],
+  "rows": [
+   [
+    "INV-01021",
+    "Summit Facilities",
+    "10000.00"
+   ],
+   [
+    "INV-01028",
+    "Juniper IT Services",
+    "9799.49"
+   ],
+   [
+    "INV-01050",
+    "Juniper IT Services",
+    "9783.89"
+   ],
+   [
+    "INV-01035",
+    "Coastline Printing",
+    "9572.64"
+   ],
+   [
+    "INV-01017",
+    "Granite Security Group",
+    "9393.72"
+   ]
+  ],
+  "total": 5,
+  "notes": []
+ },
+ "join-matched": {
+  "ok": true,
+  "raw": "let with_master = join(invoices, vendors, on: [vendor_id])",
+  "columns": [
+   "invoice_no",
+   "vendor_id",
+   "vendor_name",
+   "amount",
+   "bank_account",
+   "country"
+  ],
+  "rows": [
+   [
+    "INV-01001",
+    "00412",
+    "Bluefin Office Supply",
+    "2147.10",
+    "GB29NWBK60161331926819",
+    "GB"
+   ],
+   [
+    "INV-01002",
+    "00418",
+    "Mara Logistics",
+    "4370.70",
+    "KE5401000012345678901",
+    "KE"
+   ],
+   [
+    "INV-01003",
+    "00412",
+    "Bluefin Office Supply",
+    "986.63",
+    "GB29NWBK60161331926819",
+    "GB"
+   ],
+   [
+    "INV-01004",
+    "00418",
+    "Mara Logistics",
+    "5000.00",
+    "KE5401000012345678901",
+    "KE"
+   ]
+  ],
+  "total": 54,
+  "notes": []
+ },
+ "join-unmatched": {
+  "ok": true,
+  "raw": "let not_in_master = join(invoices, vendors, on: [vendor_id], keep: \"unmatched\")",
+  "columns": [
+   "invoice_no",
+   "vendor_id",
+   "vendor_name",
+   "amount"
+  ],
+  "rows": [
+   [
+    "INV-01062",
+    "00495",
+    "Lakeshore Consulting",
+    "7400.00"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "join-unused": {
+  "ok": true,
+  "raw": "let never_used = join(invoices, vendors, on: [vendor_id], keep: \"unmatched_right\")",
+  "columns": [
+   "vendor_id",
+   "vendor_name",
+   "bank_account",
+   "country",
+   "created_on"
+  ],
+  "rows": [
+   [
+    "00503",
+    "Orchid Travel",
+    "GB12CPBK08929965044991",
+    "GB",
+    "2024-10-14"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "append-two": {
+  "ok": true,
+  "raw": "let both = append(paid, open)",
+  "columns": [
+   "invoice_no",
+   "status",
+   "amount"
+  ],
+  "rows": [
+   [
+    "INV-01001",
+    "PAID",
+    "2147.10"
+   ],
+   [
+    "INV-01002",
+    "PAID",
+    "4370.70"
+   ],
+   [
+    "INV-01003",
+    "PAID",
+    "986.63"
+   ],
+   [
+    "INV-01004",
+    "PAID",
+    "5000.00"
+   ]
+  ],
+  "total": 54,
+  "notes": []
+ },
+ "summarize-vendor": {
+  "ok": true,
+  "raw": "let by_vendor = summarize(invoices, by: [vendor_name], sum: [amount])",
+  "columns": [
+   "vendor_name",
+   "count",
+   "sum_amount"
+  ],
+  "rows": [
+   [
+    "Bluefin Office Supply",
+    "8",
+    "30446.36"
+   ],
+   [
+    "Coastline Printing",
+    "9",
+    "55075.92"
+   ],
+   [
+    "Granite Security Group",
+    "10",
+    "50704.29"
+   ],
+   [
+    "Juniper IT Services",
+    "6",
+    "37873.94"
+   ],
+   [
+    "Lakeshore Consulting",
+    "1",
+    "7400.00"
+   ],
+   [
+    "Mara Logistics",
+    "9",
+    "40776.34"
+   ],
+   [
+    "Riverbend Catering",
+    "6",
+    "24815.52"
+   ],
+   [
+    "Summit Facilities",
+    "6",
+    "31323.72"
+   ]
+  ],
+  "total": 8,
+  "notes": []
+ },
+ "summarize-more": {
+  "ok": true,
+  "raw": "let by_vendor = summarize(invoices, by: [vendor_name], sum: [amount], max: [amount], distinct: [approved_by], percent: true)",
+  "columns": [
+   "vendor_name",
+   "count",
+   "pct_count",
+   "sum_amount",
+   "pct_sum_amount",
+   "max_amount",
+   "distinct_approved_by"
+  ],
+  "rows": [
+   [
+    "Bluefin Office Supply",
+    "8",
+    "14.55",
+    "30446.36",
+    "10.94",
+    "8769.80",
+    "4"
+   ],
+   [
+    "Coastline Printing",
+    "9",
+    "16.36",
+    "55075.92",
+    "19.78",
+    "9572.64",
+    "4"
+   ],
+   [
+    "Granite Security Group",
+    "10",
+    "18.18",
+    "50704.29",
+    "18.21",
+    "9393.72",
+    "4"
+   ],
+   [
+    "Juniper IT Services",
+    "6",
+    "10.91",
+    "37873.94",
+    "13.6",
+    "9799.49",
+    "2"
+   ],
+   [
+    "Lakeshore Consulting",
+    "1",
+    "1.82",
+    "7400.00",
+    "2.66",
+    "7400.00",
+    "1"
+   ],
+   [
+    "Mara Logistics",
+    "9",
+    "16.36",
+    "40776.34",
+    "14.65",
+    "8475.64",
+    "4"
+   ],
+   [
+    "Riverbend Catering",
+    "6",
+    "10.91",
+    "24815.52",
+    "8.91",
+    "9254.43",
+    "3"
+   ],
+   [
+    "Summit Facilities",
+    "6",
+    "10.91",
+    "31323.72",
+    "11.25",
+    "10000.00",
+    "4"
+   ]
+  ],
+  "total": 8,
+  "notes": []
+ },
+ "summarize-whole": {
+  "ok": true,
+  "raw": "let totals = summarize(invoices, sum: [amount], avg: [amount], min: [invoice_date], max: [invoice_date])",
+  "columns": [
+   "count",
+   "sum_amount",
+   "avg_amount",
+   "min_invoice_date",
+   "max_invoice_date"
+  ],
+  "rows": [
+   [
+    "55",
+    "278416.09",
+    "5062.11072727273",
+    "2025-01-10",
+    "2025-09-22"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "pivot-status": {
+  "ok": true,
+  "raw": "let grid = pivot(invoices, rows: [vendor_name], columns: status, sum: amount)",
+  "columns": [
+   "vendor_name",
+   "OPEN",
+   "PAID",
+   "(missing)",
+   "total"
+  ],
+  "rows": [
+   [
+    "Bluefin Office Supply",
+    "8769.80",
+    "21676.56",
+    "0.00",
+    "30446.36"
+   ],
+   [
+    "Coastline Printing",
+    "7587.01",
+    "39690.79",
+    "7798.12",
+    "55075.92"
+   ],
+   [
+    "Granite Security Group",
+    "27102.53",
+    "23601.76",
+    "0.00",
+    "50704.29"
+   ],
+   [
+    "Juniper IT Services",
+    "19583.38",
+    "18290.56",
+    "0.00",
+    "37873.94"
+   ],
+   [
+    "Lakeshore Consulting",
+    "0.00",
+    "7400.00",
+    "0.00",
+    "7400.00"
+   ],
+   [
+    "Mara Logistics",
+    "9928.13",
+    "30848.21",
+    "0.00",
+    "40776.34"
+   ],
+   [
+    "Riverbend Catering",
+    "7792.91",
+    "17022.61",
+    "0.00",
+    "24815.52"
+   ],
+   [
+    "Summit Facilities",
+    "4872.85",
+    "26450.87",
+    "0.00",
+    "31323.72"
+   ]
+  ],
+  "total": 8,
+  "notes": []
+ },
+ "stratify-bands": {
+  "ok": true,
+  "raw": "let bands = stratify(invoices, amount, bands: [0, 1000, 2500, 5000, 10000])",
+  "columns": [
+   "band",
+   "from",
+   "to",
+   "count",
+   "percent_of_count",
+   "sum_amount",
+   "percent_of_sum"
+  ],
+  "rows": [
+   [
+    "0 to under 1000",
+    "0.0",
+    "1000.0",
+    "3",
+    "5.45",
+    "2367.09",
+    "0.85"
+   ],
+   [
+    "1000 to under 2500",
+    "1000.0",
+    "2500.0",
+    "14",
+    "25.45",
+    "25680.75",
+    "9.22"
+   ],
+   [
+    "2500 to under 5000",
+    "2500.0",
+    "5000.0",
+    "11",
+    "20.0",
+    "38789.41",
+    "13.93"
+   ],
+   [
+    "5000 to 10000",
+    "5000.0",
+    "10000.0",
+    "27",
+    "49.09",
+    "211578.84",
+    "75.99"
+   ]
+  ],
+  "total": 4,
+  "notes": []
+ },
+ "stratify-intervals": {
+  "ok": true,
+  "raw": "let bands = stratify(invoices, amount, intervals: 4)",
+  "columns": [
+   "band",
+   "from",
+   "to",
+   "count",
+   "percent_of_count",
+   "sum_amount",
+   "percent_of_sum"
+  ],
+  "rows": [
+   [
+    "579.91 to under 2934.9325",
+    "579.91",
+    "2934.9325",
+    "19",
+    "34.55",
+    "33135.17",
+    "11.9"
+   ],
+   [
+    "2934.9325 to under 5289.955",
+    "2934.9325",
+    "5289.955",
+    "11",
+    "20.0",
+    "43938.14",
+    "15.78"
+   ],
+   [
+    "5289.955 to under 7644.9775",
+    "5289.955",
+    "7644.9775",
+    "9",
+    "16.36",
+    "59646.68",
+    "21.42"
+   ],
+   [
+    "7644.9775 to 10000",
+    "7644.9775",
+    "10000.0",
+    "16",
+    "29.09",
+    "141696.10",
+    "50.89"
+   ]
+  ],
+  "total": 4,
+  "notes": []
+ },
+ "age-receivables": {
+  "ok": true,
+  "raw": "let aged = age(receivables, due_date, as_of: date(\"2025-12-31\"), sum: amount)",
+  "columns": [
+   "bucket",
+   "from_days",
+   "to_days",
+   "count",
+   "percent_of_count",
+   "sum_amount",
+   "percent_of_sum"
+  ],
+  "rows": [
+   [
+    "0-30",
+    "0",
+    "30",
+    "5",
+    "20.0",
+    "33681.33",
+    "20.92"
+   ],
+   [
+    "31-60",
+    "31",
+    "60",
+    "1",
+    "4.0",
+    "421.44",
+    "0.26"
+   ],
+   [
+    "61-90",
+    "61",
+    "90",
+    "2",
+    "8.0",
+    "14876.72",
+    "9.24"
+   ],
+   [
+    "91-120",
+    "91",
+    "120",
+    "2",
+    "8.0",
+    "14220.00",
+    "8.83"
+   ],
+   [
+    "over 120",
+    "121",
+    "",
+    "15",
+    "60.0",
+    "97775.06",
+    "60.74"
+   ]
+  ],
+  "total": 5,
+  "notes": []
+ },
+ "age-by-customer": {
+  "ok": true,
+  "raw": "let aged = age(receivables, due_date, as_of: date(\"2025-12-31\"), sum: amount, by: [customer])",
+  "columns": [
+   "customer",
+   "0-30",
+   "31-60",
+   "61-90",
+   "91-120",
+   "over 120",
+   "total",
+   "count"
+  ],
+  "rows": [
+   [
+    "Acacia Hotels",
+    "0.00",
+    "0.00",
+    "8496.00",
+    "0.00",
+    "17921.01",
+    "26417.01",
+    "3"
+   ],
+   [
+    "Baobab Retail",
+    "8616.17",
+    "0.00",
+    "6380.72",
+    "0.00",
+    "8435.68",
+    "23432.57",
+    "4"
+   ],
+   [
+    "Cedar Clinics",
+    "1212.80",
+    "0.00",
+    "0.00",
+    "0.00",
+    "6456.86",
+    "7669.66",
+    "3"
+   ],
+   [
+    "Delta Farms",
+    "11511.06",
+    "0.00",
+    "0.00",
+    "14220.00",
+    "6547.53",
+    "32278.59",
+    "5"
+   ],
+   [
+    "Ember Schools",
+    "12341.30",
+    "0.00",
+    "0.00",
+    "0.00",
+    "37946.00",
+    "50287.30",
+    "6"
+   ],
+   [
+    "Fig Tree Bakery",
+    "0.00",
+    "421.44",
+    "0.00",
+    "0.00",
+    "20467.98",
+    "20889.42",
+    "4"
+   ]
+  ],
+  "total": 6,
+  "notes": []
+ },
+ "duplicates-exact": {
+  "ok": true,
+  "raw": "let dupes = duplicates(invoices, by: [vendor_id, amount])",
+  "columns": [
+   "duplicate_group",
+   "group_size",
+   "invoice_no",
+   "vendor_name",
+   "invoice_date",
+   "amount"
+  ],
+  "rows": [
+   [
+    "1",
+    "2",
+    "INV-01016",
+    "Mara Logistics",
+    "2025-03-18",
+    "1985.32"
+   ],
+   [
+    "1",
+    "2",
+    "INV 1016",
+    "Mara Logistics",
+    "2025-03-27",
+    "1985.32"
+   ]
+  ],
+  "total": 2,
+  "notes": []
+ },
+ "duplicates-similar": {
+  "ok": true,
+  "raw": "let retyped = duplicates(invoices, by: [vendor_id], similar: invoice_no, distance: 0)",
+  "columns": [
+   "duplicate_group",
+   "group_size",
+   "invoice_no",
+   "vendor_name",
+   "invoice_date",
+   "amount"
+  ],
+  "rows": [
+   [
+    "1",
+    "2",
+    "INV-01016",
+    "Mara Logistics",
+    "2025-03-18",
+    "1985.32"
+   ],
+   [
+    "1",
+    "2",
+    "INV 1016",
+    "Mara Logistics",
+    "2025-03-27",
+    "1985.32"
+   ]
+  ],
+  "total": 2,
+  "notes": [
+   {
+    "warn": false,
+    "text": "Values of invoice_no count as alike when they match ignoring case, spaces, punctuation and leading zeros. Blank values are not compared. These are candidates to examine, not proven duplicates."
+   }
+  ]
+ },
+ "duplicates-different": {
+  "ok": true,
+  "raw": "let same_amount = duplicates(invoices, by: [amount, invoice_date], different: [vendor_id])",
+  "columns": [
+   "duplicate_group",
+   "group_size",
+   "invoice_no",
+   "vendor_id",
+   "vendor_name",
+   "invoice_date",
+   "amount"
+  ],
+  "rows": [
+   [
+    "1",
+    "2",
+    "INV-01026",
+    "00431",
+    "Coastline Printing",
+    "2025-04-30",
+    "6742.31"
+   ],
+   [
+    "1",
+    "2",
+    "INV-01099",
+    "00463",
+    "Summit Facilities",
+    "2025-04-30",
+    "6742.31"
+   ]
+  ],
+  "total": 2,
+  "notes": []
+ },
+ "gaps-invoices": {
+  "ok": true,
+  "raw": "let missing = gaps(invoices, invoice_no)",
+  "columns": [
+   "series",
+   "gap_from",
+   "gap_to",
+   "missing_count"
+  ],
+  "rows": [
+   [
+    "INV-#",
+    "INV-01007",
+    "INV-01007",
+    "1"
+   ],
+   [
+    "INV-#",
+    "INV-01023",
+    "INV-01024",
+    "2"
+   ],
+   [
+    "INV-#",
+    "INV-01041",
+    "INV-01041",
+    "1"
+   ],
+   [
+    "INV-#",
+    "INV-01057",
+    "INV-01061",
+    "5"
+   ],
+   [
+    "INV-#",
+    "INV-01063",
+    "INV-01098",
+    "36"
+   ]
+  ],
+  "total": 5,
+  "notes": [
+   {
+    "warn": false,
+    "text": "2 series of invoice_no found (such as INV #); each is checked on its own."
+   }
+  ]
+ },
+ "gaps-cheques": {
+  "ok": true,
+  "raw": "let missing = gaps(cheques, cheque_no, by: [account])",
+  "columns": [
+   "account",
+   "gap_from",
+   "gap_to",
+   "missing_count"
+  ],
+  "rows": [
+   [
+    "OPS-001",
+    "204507",
+    "204508",
+    "2"
+   ],
+   [
+    "OPS-001",
+    "204519",
+    "204519",
+    "1"
+   ],
+   [
+    "PAY-002",
+    "880016",
+    "880016",
+    "1"
+   ]
+  ],
+  "total": 3,
+  "notes": []
+ },
+ "benford-first": {
+  "ok": true,
+  "raw": "let digits = benford(invoices, amount)",
+  "columns": [
+   "digit",
+   "count",
+   "actual",
+   "expected",
+   "difference",
+   "z_stat",
+   "significant"
+  ],
+  "rows": [
+   [
+    "1",
+    "9",
+    "0.163636363636364",
+    "0.301029995663981",
+    "-0.137393632027618",
+    "2.07435490482759",
+    "true"
+   ],
+   [
+    "2",
+    "8",
+    "0.145454545454545",
+    "0.176091259055681",
+    "-0.0306367136011358",
+    "0.419503516150903",
+    "false"
+   ],
+   [
+    "3",
+    "5",
+    "0.0909090909090909",
+    "0.1249387366083",
+    "-0.034029645699209",
+    "0.559355623402933",
+    "false"
+   ],
+   [
+    "4",
+    "4",
+    "0.0727272727272727",
+    "0.0969100130080564",
+    "-0.0241827402807837",
+    "0.378332320380594",
+    "false"
+   ],
+   [
+    "5",
+    "5",
+    "0.0909090909090909",
+    "0.0791812460476248",
+    "0.0117278448614661",
+    "0.072424024200497",
+    "false"
+   ],
+   [
+    "6",
+    "4",
+    "0.0727272727272727",
+    "0.0669467896306132",
+    "0.0057804830966595",
+    "0.171524987646667",
+    "false"
+   ],
+   [
+    "7",
+    "7",
+    "0.127272727272727",
+    "0.0579919469776867",
+    "0.0692807802950405",
+    "1.90982514129396",
+    "false"
+   ],
+   [
+    "8",
+    "5",
+    "0.0909090909090909",
+    "0.0511525224473813",
+    "0.0397565684617096",
+    "1.03229047721389",
+    "false"
+   ]
+  ],
+  "total": 9,
+  "notes": [
+   {
+    "warn": true,
+    "text": "Only 55 value(s) of amount to test. Benford's law says little below about 300: do not rely on these differences."
+   }
+  ]
+ },
+ "statistics-amount": {
+  "ok": true,
+  "raw": "let stats = statistics(invoices, [amount])",
+  "columns": [
+   "column",
+   "count",
+   "missing",
+   "sum",
+   "mean",
+   "min",
+   "max",
+   "range",
+   "std_dev",
+   "q1",
+   "median",
+   "q3",
+   "positive",
+   "negative",
+   "zero"
+  ],
+  "rows": [
+   [
+    "amount",
+    "55",
+    "0",
+    "278416.09",
+    "5062.11072727273",
+    "579.91",
+    "10000.0",
+    "9420.09",
+    "3036.55073101644",
+    "2171.745",
+    "4370.7",
+    "7795.515",
+    "55",
+    "0",
+    "0"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "statistics-all": {
+  "ok": true,
+  "raw": "let stats = statistics(invoices)",
+  "columns": [
+   "column",
+   "count",
+   "missing",
+   "sum",
+   "mean",
+   "min",
+   "max",
+   "range",
+   "std_dev",
+   "q1",
+   "median",
+   "q3",
+   "positive",
+   "negative",
+   "zero"
+  ],
+  "rows": [
+   [
+    "amount",
+    "55",
+    "0",
+    "278416.09",
+    "5062.11072727273",
+    "579.91",
+    "10000.0",
+    "9420.09",
+    "3036.55073101644",
+    "2171.745",
+    "4370.7",
+    "7795.515",
+    "55",
+    "0",
+    "0"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "changes-salary": {
+  "ok": true,
+  "raw": "let jumps = changes(payroll, by: [employee_id], order: pay_date, value: salary, rules: [drop: value < typical * 0.5, spike: value > typical * 2])",
+  "columns": [
+   "employee_id",
+   "pay_date",
+   "salary",
+   "previous",
+   "change_pct",
+   "typical",
+   "rules_hit",
+   "reasons"
+  ],
+  "rows": [
+   [
+    "E1005",
+    "2025-10-31",
+    "8400.00",
+    "2950.00",
+    "184.75",
+    "2875.0",
+    "1",
+    "spike"
+   ],
+   [
+    "E1003",
+    "2025-08-31",
+    "1200.00",
+    "3250.00",
+    "-63.08",
+    "3100.0",
+    "1",
+    "drop"
+   ]
+  ],
+  "total": 2,
+  "notes": []
+ },
+ "changes-naive": {
+  "ok": true,
+  "raw": "let jumps = changes(payroll, by: [employee_id], order: pay_date, value: salary, rules: [drop: value < previous * 0.5])",
+  "columns": [
+   "employee_id",
+   "pay_date",
+   "salary",
+   "previous",
+   "reasons"
+  ],
+  "rows": [
+   [
+    "E1005",
+    "2025-11-30",
+    "2950.00",
+    "8400.00",
+    "drop"
+   ],
+   [
+    "E1003",
+    "2025-08-31",
+    "1200.00",
+    "3250.00",
+    "drop"
+   ]
+  ],
+  "total": 2,
+  "notes": []
+ },
+ "sample-random": {
+  "ok": true,
+  "raw": "let picked = sample(invoices, size: 10, seed: 2025)",
+  "columns": [
+   "sample_row",
+   "invoice_no",
+   "vendor_name",
+   "amount"
+  ],
+  "rows": [
+   [
+    "7",
+    "INV-01008",
+    "Coastline Printing",
+    "9288.56"
+   ],
+   [
+    "9",
+    "INV-01010",
+    "Coastline Printing",
+    "7798.12"
+   ],
+   [
+    "10",
+    "INV-01011",
+    "Granite Security Group",
+    "8497.40"
+   ],
+   [
+    "19",
+    "INV-01020",
+    "Riverbend Catering",
+    "1360.83"
+   ],
+   [
+    "22",
+    "INV-01025",
+    "Juniper IT Services",
+    "800.55"
+   ],
+   [
+    "23",
+    "INV-01026",
+    "Coastline Printing",
+    "6742.31"
+   ],
+   [
+    "26",
+    "INV-01028",
+    "Juniper IT Services",
+    "9799.49"
+   ],
+   [
+    "34",
+    "INV-01035",
+    "Coastline Printing",
+    "9572.64"
+   ]
+  ],
+  "total": 10,
+  "notes": []
+ },
+ "sample-monetary": {
+  "ok": true,
+  "raw": "let picked = sample(invoices, method: \"monetary\", value: amount, size: 8, seed: 7)",
+  "columns": [
+   "sample_row",
+   "hits",
+   "invoice_no",
+   "amount"
+  ],
+  "rows": [
+   [
+    "5",
+    "1",
+    "INV-01005",
+    "2124.34"
+   ],
+   [
+    "10",
+    "1",
+    "INV-01011",
+    "8497.40"
+   ],
+   [
+    "16",
+    "1",
+    "INV-01017",
+    "9393.72"
+   ],
+   [
+    "23",
+    "1",
+    "INV-01026",
+    "6742.31"
+   ],
+   [
+    "33",
+    "1",
+    "INV-01034",
+    "7871.67"
+   ],
+   [
+    "39",
+    "1",
+    "INV-01040",
+    "4005.73"
+   ],
+   [
+    "47",
+    "1",
+    "INV-01049",
+    "5925.59"
+   ],
+   [
+    "51",
+    "1",
+    "INV-01053",
+    "7149.76"
+   ]
+  ],
+  "total": 8,
+  "notes": [
+   {
+    "warn": false,
+    "text": "Population: 55 item(s) of amount above zero, totalling 278,416.09. Sampling interval 34802.01125: an item that large or larger is certain to be picked."
+   }
+  ]
+ },
+ "sample-size": {
+  "ok": true,
+  "raw": "let picked = sample(invoices, confidence: 95, tolerable_rate: 10, expected_rate: 0, seed: 11)",
+  "columns": [
+   "sample_row",
+   "invoice_no",
+   "amount"
+  ],
+  "rows": [
+   [
+    "1",
+    "INV-01001",
+    "2147.10"
+   ],
+   [
+    "2",
+    "INV-01002",
+    "4370.70"
+   ],
+   [
+    "7",
+    "INV-01008",
+    "9288.56"
+   ],
+   [
+    "10",
+    "INV-01011",
+    "8497.40"
+   ],
+   [
+    "11",
+    "INV-01012",
+    "3505.98"
+   ]
+  ],
+  "total": 29,
+  "notes": [
+   {
+    "warn": false,
+    "text": "Sample size 29 from 95% confidence, tolerable rate 10%, expected rate 0% (exact binomial). The result supports that rate if no more than 0 deviation(s) are found; use evaluate once the items are tested."
+   }
+  ]
+ },
+ "sample-strata": {
+  "ok": true,
+  "raw": "let picked = sample(invoices, size: 12, by: [status], seed: 3)",
+  "columns": [
+   "sample_row",
+   "invoice_no",
+   "status",
+   "amount"
+  ],
+  "rows": [
+   [
+    "6",
+    "INV-01006",
+    "PAID",
+    "8563.45"
+   ],
+   [
+    "7",
+    "INV-01008",
+    "PAID",
+    "9288.56"
+   ],
+   [
+    "9",
+    "INV-01010",
+    "",
+    "7798.12"
+   ],
+   [
+    "15",
+    "INV-01016",
+    "OPEN",
+    "1985.32"
+   ],
+   [
+    "17",
+    "INV-01018",
+    "PAID",
+    "2587.33"
+   ],
+   [
+    "19",
+    "INV-01020",
+    "PAID",
+    "1360.83"
+   ],
+   [
+    "21",
+    "INV-01022",
+    "PAID",
+    "2487.56"
+   ],
+   [
+    "23",
+    "INV-01026",
+    "PAID",
+    "6742.31"
+   ]
+  ],
+  "total": 12,
+  "notes": [
+   {
+    "warn": false,
+    "text": "3 strata by status (proportional allocation): OPEN 3 of 17; PAID 8 of 37; (blank) 1 of 1."
+   }
+  ]
+ },
+ "evaluate-controls": {
+  "ok": true,
+  "raw": "let result = evaluate(tested, deviation: result == \"fail\", confidence: 95)",
+  "columns": [
+   "items",
+   "deviations",
+   "sample_rate_pct",
+   "upper_limit_pct",
+   "confidence_pct"
+  ],
+  "rows": [
+   [
+    "25",
+    "2",
+    "8.0",
+    "23.1",
+    "95.0"
+   ]
+  ],
+  "total": 1,
+  "notes": [
+   {
+    "warn": false,
+    "text": "2 deviation(s) in 25 item(s). At 95% confidence the population's deviation rate is no more than 23.1% (exact binomial, one-sided)."
+   }
+  ]
+ },
+ "evaluate-monetary": {
+  "ok": true,
+  "raw": "let result = evaluate(tested, book: amount, audited: audited_amount, interval: 11136.6436, confidence: 95)",
+  "columns": [
+   "measure",
+   "overstatement",
+   "understatement"
+  ],
+  "rows": [
+   [
+    "Known misstatement (items at or above the interval)",
+    "0.00",
+    "0.00"
+   ],
+   [
+    "Projected misstatement (smaller items)",
+    "2122.49",
+    "0.00"
+   ],
+   [
+    "Most likely misstatement",
+    "2122.49",
+    "0.00"
+   ],
+   [
+    "Basic precision",
+    "33362.40",
+    "33362.40"
+   ],
+   [
+    "Incremental allowance",
+    "1499.22",
+    "0.00"
+   ],
+   [
+    "Upper misstatement limit",
+    "36984.11",
+    "33362.40"
+   ]
+  ],
+  "total": 6,
+  "notes": [
+   {
+    "warn": false,
+    "text": "25 item(s) tested with a sampling interval of 11,136.64: 2 overstated, 0 understated. At 95% confidence the population is overstated by no more than 36,984.11 and understated by no more than 33,362.40 (Stringer bound)."
+   }
+  ]
+ },
+ "export-csv": {
+  "ok": true,
+  "raw": "let big = filter(invoices, amount > 9000)",
+  "columns": [
+   "invoice_no",
+   "vendor_id",
+   "vendor_name",
+   "invoice_date",
+   "due_date",
+   "amount",
+   "status",
+   "approved_by",
+   "posted_at"
+  ],
+  "rows": [],
+  "total": 8,
+  "notes": [
+   {
+    "warn": false,
+    "text": "8 of 55 rows retained (14.5%)"
+   }
+  ]
+ },
+ "export-excel": {
+  "ok": true,
+  "raw": "let by_vendor = summarize(invoices, by: [vendor_name], sum: [amount])",
+  "columns": [
+   "vendor_name",
+   "count",
+   "sum_amount"
+  ],
+  "rows": [],
+  "total": 8,
+  "notes": []
+ },
+ "recipe:duplicate-payments:0": {
+  "ok": true,
+  "raw": "let same_vendor_amount = duplicates(invoices, by: [vendor_id, amount])",
+  "columns": [
+   "duplicate_group",
+   "invoice_no",
+   "vendor_name",
+   "invoice_date",
+   "amount",
+   "status"
+  ],
+  "rows": [
+   [
+    "1",
+    "INV-01016",
+    "Mara Logistics",
+    "2025-03-18",
+    "1985.32",
+    "OPEN"
+   ],
+   [
+    "1",
+    "INV 1016",
+    "Mara Logistics",
+    "2025-03-27",
+    "1985.32",
+    "OPEN"
+   ]
+  ],
+  "total": 2,
+  "notes": []
+ },
+ "recipe:duplicate-payments:1": {
+  "ok": true,
+  "raw": "let retyped = duplicates(invoices, by: [vendor_id], similar: invoice_no, distance: 0)",
+  "columns": [
+   "duplicate_group",
+   "invoice_no",
+   "vendor_name",
+   "invoice_date",
+   "amount"
+  ],
+  "rows": [
+   [
+    "1",
+    "INV-01016",
+    "Mara Logistics",
+    "2025-03-18",
+    "1985.32"
+   ],
+   [
+    "1",
+    "INV 1016",
+    "Mara Logistics",
+    "2025-03-27",
+    "1985.32"
+   ]
+  ],
+  "total": 2,
+  "notes": [
+   {
+    "warn": false,
+    "text": "Values of invoice_no count as alike when they match ignoring case, spaces, punctuation and leading zeros. Blank values are not compared. These are candidates to examine, not proven duplicates."
+   }
+  ]
+ },
+ "recipe:duplicate-payments:2": {
+  "ok": true,
+  "raw": "let two_payees = duplicates(invoices, by: [amount, invoice_date], different: [vendor_id])",
+  "columns": [
+   "duplicate_group",
+   "invoice_no",
+   "vendor_id",
+   "vendor_name",
+   "invoice_date",
+   "amount"
+  ],
+  "rows": [
+   [
+    "1",
+    "INV-01026",
+    "00431",
+    "Coastline Printing",
+    "2025-04-30",
+    "6742.31"
+   ],
+   [
+    "1",
+    "INV-01099",
+    "00463",
+    "Summit Facilities",
+    "2025-04-30",
+    "6742.31"
+   ]
+  ],
+  "total": 2,
+  "notes": []
+ },
+ "recipe:duplicate-payments:3": {
+  "ok": true,
+  "raw": "export.excel(same_vendor_amount, \"outputs/possible_duplicate_payments.xlsx\")",
+  "columns": [
+   "duplicate_group",
+   "group_size",
+   "invoice_no",
+   "vendor_id",
+   "vendor_name",
+   "invoice_date",
+   "due_date",
+   "amount",
+   "status",
+   "approved_by",
+   "posted_at"
+  ],
+  "rows": [],
+  "total": 2,
+  "notes": []
+ },
+ "recipe:missing-cheques:0": {
+  "ok": true,
+  "raw": "let missing_cheques = gaps(cheques, cheque_no, by: [account])",
+  "columns": [
+   "account",
+   "gap_from",
+   "gap_to",
+   "missing_count"
+  ],
+  "rows": [
+   [
+    "OPS-001",
+    "204507",
+    "204508",
+    "2"
+   ],
+   [
+    "OPS-001",
+    "204519",
+    "204519",
+    "1"
+   ],
+   [
+    "PAY-002",
+    "880016",
+    "880016",
+    "1"
+   ]
+  ],
+  "total": 3,
+  "notes": []
+ },
+ "recipe:missing-cheques:1": {
+  "ok": true,
+  "raw": "let missing_invoices = gaps(invoices, invoice_no)",
+  "columns": [
+   "series",
+   "gap_from",
+   "gap_to",
+   "missing_count"
+  ],
+  "rows": [
+   [
+    "INV-#",
+    "INV-01007",
+    "INV-01007",
+    "1"
+   ],
+   [
+    "INV-#",
+    "INV-01023",
+    "INV-01024",
+    "2"
+   ],
+   [
+    "INV-#",
+    "INV-01041",
+    "INV-01041",
+    "1"
+   ],
+   [
+    "INV-#",
+    "INV-01057",
+    "INV-01061",
+    "5"
+   ],
+   [
+    "INV-#",
+    "INV-01063",
+    "INV-01098",
+    "36"
+   ]
+  ],
+  "total": 5,
+  "notes": [
+   {
+    "warn": false,
+    "text": "2 series of invoice_no found (such as INV #); each is checked on its own."
+   }
+  ]
+ },
+ "recipe:benford:0": {
+  "ok": true,
+  "raw": "let digits = benford(invoices, amount)",
+  "columns": [
+   "digit",
+   "count",
+   "actual",
+   "expected",
+   "difference",
+   "z_stat",
+   "significant"
+  ],
+  "rows": [
+   [
+    "1",
+    "9",
+    "0.163636363636364",
+    "0.301029995663981",
+    "-0.137393632027618",
+    "2.07435490482759",
+    "true"
+   ],
+   [
+    "2",
+    "8",
+    "0.145454545454545",
+    "0.176091259055681",
+    "-0.0306367136011358",
+    "0.419503516150903",
+    "false"
+   ],
+   [
+    "3",
+    "5",
+    "0.0909090909090909",
+    "0.1249387366083",
+    "-0.034029645699209",
+    "0.559355623402933",
+    "false"
+   ],
+   [
+    "4",
+    "4",
+    "0.0727272727272727",
+    "0.0969100130080564",
+    "-0.0241827402807837",
+    "0.378332320380594",
+    "false"
+   ],
+   [
+    "5",
+    "5",
+    "0.0909090909090909",
+    "0.0791812460476248",
+    "0.0117278448614661",
+    "0.072424024200497",
+    "false"
+   ],
+   [
+    "6",
+    "4",
+    "0.0727272727272727",
+    "0.0669467896306132",
+    "0.0057804830966595",
+    "0.171524987646667",
+    "false"
+   ],
+   [
+    "7",
+    "7",
+    "0.127272727272727",
+    "0.0579919469776867",
+    "0.0692807802950405",
+    "1.90982514129396",
+    "false"
+   ],
+   [
+    "8",
+    "5",
+    "0.0909090909090909",
+    "0.0511525224473813",
+    "0.0397565684617096",
+    "1.03229047721389",
+    "false"
+   ]
+  ],
+  "total": 9,
+  "notes": [
+   {
+    "warn": true,
+    "text": "Only 55 value(s) of amount to test. Benford's law says little below about 300: do not rely on these differences."
+   }
+  ]
+ },
+ "recipe:benford:1": {
+  "ok": true,
+  "raw": "let starting_1 = filter(invoices, starts_with(text(amount), \"1\"))",
+  "columns": [
+   "invoice_no",
+   "vendor_name",
+   "amount"
+  ],
+  "rows": [
+   [
+    "INV-01016",
+    "Mara Logistics",
+    "1985.32"
+   ],
+   [
+    "INV-01020",
+    "Riverbend Catering",
+    "1360.83"
+   ],
+   [
+    "INV-01021",
+    "Summit Facilities",
+    "10000.00"
+   ],
+   [
+    "INV-01031",
+    "Riverbend Catering",
+    "1797.54"
+   ],
+   [
+    "INV 1016",
+    "Mara Logistics",
+    "1985.32"
+   ],
+   [
+    "INV-01039",
+    "Juniper IT Services",
+    "1012.43"
+   ],
+   [
+    "INV-01042",
+    "Summit Facilities",
+    "1145.11"
+   ],
+   [
+    "INV-01054",
+    "Granite Security Group",
+    "1224.10"
+   ]
+  ],
+  "total": 9,
+  "notes": [
+   {
+    "warn": false,
+    "text": "9 of 55 rows retained (16.4%)"
+   }
+  ]
+ },
+ "recipe:aged-receivables:0": {
+  "ok": true,
+  "raw": "let aged = age(receivables, due_date, as_of: date(\"2025-12-31\"), sum: amount)",
+  "columns": [
+   "bucket",
+   "from_days",
+   "to_days",
+   "count",
+   "percent_of_count",
+   "sum_amount",
+   "percent_of_sum"
+  ],
+  "rows": [
+   [
+    "0-30",
+    "0",
+    "30",
+    "5",
+    "20.0",
+    "33681.33",
+    "20.92"
+   ],
+   [
+    "31-60",
+    "31",
+    "60",
+    "1",
+    "4.0",
+    "421.44",
+    "0.26"
+   ],
+   [
+    "61-90",
+    "61",
+    "90",
+    "2",
+    "8.0",
+    "14876.72",
+    "9.24"
+   ],
+   [
+    "91-120",
+    "91",
+    "120",
+    "2",
+    "8.0",
+    "14220.00",
+    "8.83"
+   ],
+   [
+    "over 120",
+    "121",
+    "",
+    "15",
+    "60.0",
+    "97775.06",
+    "60.74"
+   ]
+  ],
+  "total": 5,
+  "notes": []
+ },
+ "recipe:aged-receivables:1": {
+  "ok": true,
+  "raw": "let by_customer = age(receivables, due_date, as_of: date(\"2025-12-31\"), sum: amount, by: [customer])",
+  "columns": [
+   "customer",
+   "0-30",
+   "31-60",
+   "61-90",
+   "91-120",
+   "over 120",
+   "total",
+   "count"
+  ],
+  "rows": [
+   [
+    "Acacia Hotels",
+    "0.00",
+    "0.00",
+    "8496.00",
+    "0.00",
+    "17921.01",
+    "26417.01",
+    "3"
+   ],
+   [
+    "Baobab Retail",
+    "8616.17",
+    "0.00",
+    "6380.72",
+    "0.00",
+    "8435.68",
+    "23432.57",
+    "4"
+   ],
+   [
+    "Cedar Clinics",
+    "1212.80",
+    "0.00",
+    "0.00",
+    "0.00",
+    "6456.86",
+    "7669.66",
+    "3"
+   ],
+   [
+    "Delta Farms",
+    "11511.06",
+    "0.00",
+    "0.00",
+    "14220.00",
+    "6547.53",
+    "32278.59",
+    "5"
+   ],
+   [
+    "Ember Schools",
+    "12341.30",
+    "0.00",
+    "0.00",
+    "0.00",
+    "37946.00",
+    "50287.30",
+    "6"
+   ],
+   [
+    "Fig Tree Bakery",
+    "0.00",
+    "421.44",
+    "0.00",
+    "0.00",
+    "20467.98",
+    "20889.42",
+    "4"
+   ]
+  ],
+  "total": 6,
+  "notes": []
+ },
+ "recipe:aged-receivables:2": {
+  "ok": true,
+  "raw": "let over_90 = filter(by_customer, `91-120` > 0 or `over 120` > 0)",
+  "columns": [
+   "customer",
+   "0-30",
+   "31-60",
+   "61-90",
+   "91-120",
+   "over 120",
+   "total",
+   "count"
+  ],
+  "rows": [
+   [
+    "Acacia Hotels",
+    "0.00",
+    "0.00",
+    "8496.00",
+    "0.00",
+    "17921.01",
+    "26417.01",
+    "3"
+   ],
+   [
+    "Baobab Retail",
+    "8616.17",
+    "0.00",
+    "6380.72",
+    "0.00",
+    "8435.68",
+    "23432.57",
+    "4"
+   ],
+   [
+    "Cedar Clinics",
+    "1212.80",
+    "0.00",
+    "0.00",
+    "0.00",
+    "6456.86",
+    "7669.66",
+    "3"
+   ],
+   [
+    "Delta Farms",
+    "11511.06",
+    "0.00",
+    "0.00",
+    "14220.00",
+    "6547.53",
+    "32278.59",
+    "5"
+   ],
+   [
+    "Ember Schools",
+    "12341.30",
+    "0.00",
+    "0.00",
+    "0.00",
+    "37946.00",
+    "50287.30",
+    "6"
+   ],
+   [
+    "Fig Tree Bakery",
+    "0.00",
+    "421.44",
+    "0.00",
+    "0.00",
+    "20467.98",
+    "20889.42",
+    "4"
+   ]
+  ],
+  "total": 6,
+  "notes": [
+   {
+    "warn": false,
+    "text": "6 of 6 rows retained (100.0%)"
+   }
+  ]
+ },
+ "recipe:aged-receivables:3": {
+  "ok": true,
+  "raw": "export.excel(by_customer, \"outputs/aged_receivables_2025.xlsx\")",
+  "columns": [
+   "customer",
+   "0-30",
+   "31-60",
+   "61-90",
+   "91-120",
+   "over 120",
+   "total",
+   "count"
+  ],
+  "rows": [],
+  "total": 6,
+  "notes": []
+ },
+ "recipe:weekend-postings:0": {
+  "ok": true,
+  "raw": "let timed = compute(invoices, day: weekday(posted_at), hour: hour(posted_at))",
+  "columns": [
+   "invoice_no",
+   "posted_at",
+   "day",
+   "hour"
+  ],
+  "rows": [
+   [
+    "INV-01001",
+    "2025-01-10 15:09:00",
+    "5",
+    "15"
+   ],
+   [
+    "INV-01002",
+    "2025-01-13 09:14:00",
+    "1",
+    "9"
+   ],
+   [
+    "INV-01003",
+    "2025-01-20 14:18:00",
+    "1",
+    "14"
+   ],
+   [
+    "INV-01004",
+    "2025-01-24 14:48:00",
+    "5",
+    "14"
+   ]
+  ],
+  "total": 55,
+  "notes": [
+   {
+    "warn": false,
+    "text": "hour = hour(posted_at)"
+   }
+  ]
+ },
+ "recipe:weekend-postings:1": {
+  "ok": true,
+  "raw": "let unusual = filter(timed, day >= 6 or hour < 7 or hour >= 20)",
+  "columns": [
+   "invoice_no",
+   "vendor_name",
+   "posted_at",
+   "amount",
+   "approved_by"
+  ],
+  "rows": [
+   [
+    "INV-01011",
+    "Granite Security Group",
+    "2025-02-22 10:18:00",
+    "8497.40",
+    "L. Novak"
+   ],
+   [
+    "INV-01012",
+    "Granite Security Group",
+    "2025-03-01 15:56:00",
+    "3505.98",
+    "L. Novak"
+   ],
+   [
+    "INV-01013",
+    "Bluefin Office Supply",
+    "2025-03-02 16:12:00",
+    "6437.20",
+    "S. Patel"
+   ],
+   [
+    "INV-01014",
+    "Mara Logistics",
+    "2025-03-08 16:05:00",
+    "3842.85",
+    "L. Novak"
+   ],
+   [
+    "INV-01021",
+    "Summit Facilities",
+    "2025-04-13 14:48:00",
+    "10000.00",
+    "A. Mwangi"
+   ],
+   [
+    "INV-01022",
+    "Bluefin Office Supply",
+    "2025-04-19 09:54:00",
+    "2487.56",
+    "S. Patel"
+   ],
+   [
+    "INV-01027",
+    "Mara Logistics",
+    "2025-05-04 15:27:00",
+    "2114.64",
+    "S. Patel"
+   ],
+   [
+    "INV-01029",
+    "Riverbend Catering",
+    "2025-06-14 10:12:00",
+    "2485.47",
+    "S. Patel"
+   ]
+  ],
+  "total": 16,
+  "notes": [
+   {
+    "warn": false,
+    "text": "16 of 55 rows retained (29.1%)"
+   }
+  ]
+ },
+ "recipe:weekend-postings:2": {
+  "ok": true,
+  "raw": "let by_approver = summarize(unusual, by: [approved_by], sum: [amount])",
+  "columns": [
+   "approved_by",
+   "count",
+   "sum_amount"
+  ],
+  "rows": [
+   [
+    "A. Mwangi",
+    "3",
+    "20292.91"
+   ],
+   [
+    "J. Carter",
+    "2",
+    "13928.54"
+   ],
+   [
+    "L. Novak",
+    "6",
+    "40902.84"
+   ],
+   [
+    "S. Patel",
+    "5",
+    "16632.23"
+   ]
+  ],
+  "total": 4,
+  "notes": []
+ },
+ "recipe:round-amounts:0": {
+  "ok": true,
+  "raw": "let round_hundreds = filter(invoices, mod(amount, 100) == 0)",
+  "columns": [
+   "invoice_no",
+   "vendor_name",
+   "invoice_date",
+   "amount"
+  ],
+  "rows": [
+   [
+    "INV-01004",
+    "Mara Logistics",
+    "2025-01-24",
+    "5000.00"
+   ],
+   [
+    "INV-01021",
+    "Summit Facilities",
+    "2025-04-13",
+    "10000.00"
+   ],
+   [
+    "INV-01037",
+    "Bluefin Office Supply",
+    "2025-06-22",
+    "2500.00"
+   ],
+   [
+    "INV-01062",
+    "Lakeshore Consulting",
+    "2025-09-22",
+    "7400.00"
+   ]
+  ],
+  "total": 4,
+  "notes": [
+   {
+    "warn": false,
+    "text": "4 of 55 rows retained (7.3%)"
+   }
+  ]
+ },
+ "recipe:round-amounts:1": {
+  "ok": true,
+  "raw": "let by_vendor = summarize(round_hundreds, by: [vendor_name], sum: [amount])",
+  "columns": [
+   "vendor_name",
+   "count",
+   "sum_amount"
+  ],
+  "rows": [
+   [
+    "Bluefin Office Supply",
+    "1",
+    "2500.00"
+   ],
+   [
+    "Lakeshore Consulting",
+    "1",
+    "7400.00"
+   ],
+   [
+    "Mara Logistics",
+    "1",
+    "5000.00"
+   ],
+   [
+    "Summit Facilities",
+    "1",
+    "10000.00"
+   ]
+  ],
+  "total": 4,
+  "notes": []
+ },
+ "recipe:vendor-master:0": {
+  "ok": true,
+  "raw": "let unknown_vendor = join(invoices, vendors, on: [vendor_id], keep: \"unmatched\")",
+  "columns": [
+   "invoice_no",
+   "vendor_id",
+   "vendor_name",
+   "amount",
+   "approved_by"
+  ],
+  "rows": [
+   [
+    "INV-01062",
+    "00495",
+    "Lakeshore Consulting",
+    "7400.00",
+    "J. Carter"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "recipe:vendor-master:1": {
+  "ok": true,
+  "raw": "let unused = join(invoices, vendors, on: [vendor_id], keep: \"unmatched_right\")",
+  "columns": [
+   "vendor_id",
+   "vendor_name",
+   "bank_account",
+   "country",
+   "created_on"
+  ],
+  "rows": [
+   [
+    "00503",
+    "Orchid Travel",
+    "GB12CPBK08929965044991",
+    "GB",
+    "2024-10-14"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "recipe:vendor-master:2": {
+  "ok": true,
+  "raw": "let before_setup = filter(with_master, invoice_date < created_on)",
+  "columns": [
+   "invoice_no",
+   "vendor_name",
+   "invoice_date",
+   "created_on",
+   "amount"
+  ],
+  "rows": [],
+  "total": 0,
+  "notes": [
+   {
+    "warn": false,
+    "text": "0 of 54 rows retained (0.0%)"
+   },
+   {
+    "warn": true,
+    "text": "No rows matched. Check the value's spelling, case and type."
+   }
+  ]
+ },
+ "recipe:salary-changes:0": {
+  "ok": true,
+  "raw": "let unusual_pay = changes(payroll, by: [employee_id], order: pay_date, value: salary, per: \"month\", rules: [drop: value < typical * 0.5, spike: value > typical * 2])",
+  "columns": [
+   "employee_id",
+   "month",
+   "salary",
+   "typical",
+   "change_pct",
+   "reasons"
+  ],
+  "rows": [
+   [
+    "E1005",
+    "2025-10",
+    "8400.00",
+    "2875.0",
+    "184.75",
+    "spike"
+   ],
+   [
+    "E1003",
+    "2025-08",
+    "1200.00",
+    "3100.0",
+    "-63.08",
+    "drop"
+   ]
+  ],
+  "total": 2,
+  "notes": []
+ },
+ "recipe:sample-and-evaluate:0": {
+  "ok": true,
+  "raw": "let bands = stratify(invoices, amount, bands: [0, 1000, 2500, 5000, 10000])",
+  "columns": [
+   "band",
+   "from",
+   "to",
+   "count",
+   "percent_of_count",
+   "sum_amount",
+   "percent_of_sum"
+  ],
+  "rows": [
+   [
+    "0 to under 1000",
+    "0.0",
+    "1000.0",
+    "3",
+    "5.45",
+    "2367.09",
+    "0.85"
+   ],
+   [
+    "1000 to under 2500",
+    "1000.0",
+    "2500.0",
+    "14",
+    "25.45",
+    "25680.75",
+    "9.22"
+   ],
+   [
+    "2500 to under 5000",
+    "2500.0",
+    "5000.0",
+    "11",
+    "20.0",
+    "38789.41",
+    "13.93"
+   ],
+   [
+    "5000 to 10000",
+    "5000.0",
+    "10000.0",
+    "27",
+    "49.09",
+    "211578.84",
+    "75.99"
+   ]
+  ],
+  "total": 4,
+  "notes": []
+ },
+ "recipe:sample-and-evaluate:1": {
+  "ok": true,
+  "raw": "let picked = sample(invoices, method: \"monetary\", value: amount, confidence: 95, tolerable: 40000, expected: 4000, seed: 2025)",
+  "columns": [
+   "sample_row",
+   "hits",
+   "invoice_no",
+   "vendor_name",
+   "amount"
+  ],
+  "rows": [
+   [
+    "1",
+    "1",
+    "INV-01001",
+    "Bluefin Office Supply",
+    "2147.10"
+   ],
+   [
+    "4",
+    "1",
+    "INV-01004",
+    "Mara Logistics",
+    "5000.00"
+   ],
+   [
+    "6",
+    "1",
+    "INV-01006",
+    "Summit Facilities",
+    "8563.45"
+   ],
+   [
+    "8",
+    "1",
+    "INV-01009",
+    "Juniper IT Services",
+    "7340.53"
+   ],
+   [
+    "9",
+    "1",
+    "INV-01010",
+    "Coastline Printing",
+    "7798.12"
+   ],
+   [
+    "10",
+    "1",
+    "INV-01011",
+    "Granite Security Group",
+    "8497.40"
+   ],
+   [
+    "13",
+    "1",
+    "INV-01014",
+    "Mara Logistics",
+    "3842.85"
+   ],
+   [
+    "14",
+    "1",
+    "INV-01015",
+    "Mara Logistics",
+    "8475.64"
+   ]
+  ],
+  "total": 25,
+  "notes": [
+   {
+    "warn": false,
+    "text": "Sample size 25 from 95% confidence, tolerable misstatement 40000, expected 4000 (population × reliability factor ÷ (tolerable − expected × expansion factor))."
+   },
+   {
+    "warn": false,
+    "text": "Population: 55 item(s) of amount above zero, totalling 278,416.09. Sampling interval 11136.6436: an item that large or larger is certain to be picked."
+   }
+  ]
+ },
+ "recipe:sample-and-evaluate:2": {
+  "ok": true,
+  "raw": "let misstatement = evaluate(tested, book: amount, audited: audited_amount, interval: 11136.6436, confidence: 95)",
+  "columns": [
+   "measure",
+   "overstatement",
+   "understatement"
+  ],
+  "rows": [
+   [
+    "Known misstatement (items at or above the interval)",
+    "0.00",
+    "0.00"
+   ],
+   [
+    "Projected misstatement (smaller items)",
+    "2122.49",
+    "0.00"
+   ],
+   [
+    "Most likely misstatement",
+    "2122.49",
+    "0.00"
+   ],
+   [
+    "Basic precision",
+    "33362.40",
+    "33362.40"
+   ],
+   [
+    "Incremental allowance",
+    "1499.22",
+    "0.00"
+   ],
+   [
+    "Upper misstatement limit",
+    "36984.11",
+    "33362.40"
+   ]
+  ],
+  "total": 6,
+  "notes": [
+   {
+    "warn": false,
+    "text": "25 item(s) tested with a sampling interval of 11,136.64: 2 overstated, 0 understated. At 95% confidence the population is overstated by no more than 36,984.11 and understated by no more than 33,362.40 (Stringer bound)."
+   }
+  ]
+ },
+ "fn:year#0": {
+  "ok": true,
+  "raw": "year(due_date)",
+  "columns": [],
+  "rows": [
+   [
+    "2025"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:month#0": {
+  "ok": true,
+  "raw": "month(due_date)",
+  "columns": [],
+  "rows": [
+   [
+    "3"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:day#0": {
+  "ok": true,
+  "raw": "day(due_date)",
+  "columns": [],
+  "rows": [
+   [
+    "31"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:days_between#0": {
+  "ok": true,
+  "raw": "days_between(due_date, date(\"2025-04-30\"))",
+  "columns": [],
+  "rows": [
+   [
+    "30"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:days_between#1": {
+  "ok": true,
+  "raw": "days_between(due_date, date(\"2025-03-01\"))",
+  "columns": [],
+  "rows": [
+   [
+    "-30"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:weekday#0": {
+  "ok": true,
+  "raw": "weekday(due_date)",
+  "columns": [],
+  "rows": [
+   [
+    "1"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:weekday#1": {
+  "ok": true,
+  "raw": "weekday(posted_at)",
+  "columns": [],
+  "rows": [
+   [
+    "6"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:hour#0": {
+  "ok": true,
+  "raw": "hour(posted_at)",
+  "columns": [],
+  "rows": [
+   [
+    "18"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:abs#0": {
+  "ok": true,
+  "raw": "abs(amount - 2000)",
+  "columns": [],
+  "rows": [
+   [
+    "765.50"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:round#0": {
+  "ok": true,
+  "raw": "round(amount * 0.16, 2)",
+  "columns": [],
+  "rows": [
+   [
+    "197.52"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:round#1": {
+  "ok": true,
+  "raw": "round(amount)",
+  "columns": [],
+  "rows": [
+   [
+    "1235"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:mod#0": {
+  "ok": true,
+  "raw": "mod(amount, 100)",
+  "columns": [],
+  "rows": [
+   [
+    "34.50"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:mod#1": {
+  "ok": true,
+  "raw": "mod(-20, 100)",
+  "columns": [],
+  "rows": [
+   [
+    "80"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:upper#0": {
+  "ok": true,
+  "raw": "upper(trim(vendor_name))",
+  "columns": [],
+  "rows": [
+   [
+    "BLUEFIN OFFICE SUPPLY"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:lower#0": {
+  "ok": true,
+  "raw": "lower(invoice_no)",
+  "columns": [],
+  "rows": [
+   [
+    "inv-01015"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:trim#0": {
+  "ok": true,
+  "raw": "trim(vendor_name)",
+  "columns": [],
+  "rows": [
+   [
+    "Bluefin Office Supply"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:length#0": {
+  "ok": true,
+  "raw": "length(invoice_no)",
+  "columns": [],
+  "rows": [
+   [
+    "9"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:length#1": {
+  "ok": true,
+  "raw": "length(vendor_name)",
+  "columns": [],
+  "rows": [
+   [
+    "24"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:contains#0": {
+  "ok": true,
+  "raw": "contains(vendor_name, \"Office\")",
+  "columns": [],
+  "rows": [
+   [
+    "true"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:contains#1": {
+  "ok": true,
+  "raw": "contains(lower(vendor_name), \"office\")",
+  "columns": [],
+  "rows": [
+   [
+    "true"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:starts_with#0": {
+  "ok": true,
+  "raw": "starts_with(invoice_no, \"INV-\")",
+  "columns": [],
+  "rows": [
+   [
+    "true"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:ends_with#0": {
+  "ok": true,
+  "raw": "ends_with(invoice_no, \"15\")",
+  "columns": [],
+  "rows": [
+   [
+    "true"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:substr#0": {
+  "ok": true,
+  "raw": "substr(invoice_no, 1, 3)",
+  "columns": [],
+  "rows": [
+   [
+    "INV"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:substr#1": {
+  "ok": true,
+  "raw": "substr(invoice_no, 5)",
+  "columns": [],
+  "rows": [
+   [
+    "01015"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:substr#2": {
+  "ok": true,
+  "raw": "substr(invoice_no, -2)",
+  "columns": [],
+  "rows": [
+   [
+    "15"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:replace#0": {
+  "ok": true,
+  "raw": "replace(invoice_no, \"-\", \"\")",
+  "columns": [],
+  "rows": [
+   [
+    "INV01015"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:matches#0": {
+  "ok": true,
+  "raw": "matches(invoice_no, \"^INV-[0-9]{5}$\")",
+  "columns": [],
+  "rows": [
+   [
+    "true"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:matches#1": {
+  "ok": true,
+  "raw": "matches(invoice_no, \"^[0-9]+$\")",
+  "columns": [],
+  "rows": [
+   [
+    "false"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:extract#0": {
+  "ok": true,
+  "raw": "extract(invoice_no, \"([0-9]+)$\")",
+  "columns": [],
+  "rows": [
+   [
+    "01015"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:extract#1": {
+  "ok": true,
+  "raw": "extract(invoice_no, \"^([A-Z]+)\")",
+  "columns": [],
+  "rows": [
+   [
+    "INV"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:regex_replace#0": {
+  "ok": true,
+  "raw": "regex_replace(invoice_no, \"^INV-0*\", \"\")",
+  "columns": [],
+  "rows": [
+   [
+    "1015"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:regex_replace#1": {
+  "ok": true,
+  "raw": "regex_replace(trim(vendor_name), \" +\", \" \")",
+  "columns": [],
+  "rows": [
+   [
+    "Bluefin Office Supply"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:if#0": {
+  "ok": true,
+  "raw": "if(amount > 1000, \"large\", \"small\")",
+  "columns": [],
+  "rows": [
+   [
+    "large"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:coalesce#0": {
+  "ok": true,
+  "raw": "coalesce(status, \"none\")",
+  "columns": [],
+  "rows": [
+   [
+    "none"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:text#0": {
+  "ok": true,
+  "raw": "text(amount)",
+  "columns": [],
+  "rows": [
+   [
+    "1234.50"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:number#0": {
+  "ok": true,
+  "raw": "number(\"1,200.50\")",
+  "columns": [],
+  "rows": [
+   [
+    "1200.5"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:number#1": {
+  "ok": true,
+  "raw": "number(\"(500.00)\")",
+  "columns": [],
+  "rows": [
+   [
+    "-500.0"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:number#2": {
+  "ok": true,
+  "raw": "number(\"1.200,50\", \",\")",
+  "columns": [],
+  "rows": [
+   [
+    "1200.5"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ },
+ "fn:decimal#0": {
+  "ok": true,
+  "raw": "decimal(\"1,234.567\", 2)",
+  "columns": [],
+  "rows": [
+   [
+    "1234.57"
+   ]
+  ],
+  "total": 1,
+  "notes": []
+ }
+}

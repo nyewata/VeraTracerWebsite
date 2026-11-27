@@ -121,7 +121,7 @@ style-src    'self' 'unsafe-inline'`}</code>
       </ul>
       <p>
         Until those have answers, hosted runs are not available. See{" "}
-        <Link href="/docs/hosted-runs">hosted runs</Link> for the current state.
+        <Link href="/docs/app/hosted-runs">hosted runs</Link> for the current state.
       </p>
 
       <h2>This website</h2>

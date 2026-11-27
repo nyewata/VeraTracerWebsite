@@ -23,9 +23,15 @@ export type ShortcutGroup = {
 export const shortcutGroups: ShortcutGroup[] = [
   {
     title: "Running a workflow",
-    blurb: "The three you will use every session.",
+    blurb: "The ones you will use every session.",
     items: [
       { label: "Run analysis", mac: ["⌘", "R"], windows: ["Ctrl", "R"] },
+      {
+        label: "Run for evidence",
+        mac: ["⌘", "⇧", "R"],
+        windows: ["Ctrl", "Shift", "R"],
+        note: "Runs every step from the source files and seals a record of the run.",
+      },
       { label: "Stop a run in progress", mac: ["⌘", "."], windows: ["Ctrl", "."] },
       {
         label: "Validate without running",
@@ -47,12 +53,15 @@ export const shortcutGroups: ShortcutGroup[] = [
       },
       { label: "Go to file", mac: ["⌘", "P"], windows: ["Ctrl", "P"] },
       { label: "Toggle sidebar", mac: ["⌘", "B"], windows: ["Ctrl", "B"] },
+      { label: "Script mode", mac: ["⌘", "E"], windows: ["Ctrl", "E"], note: "Switches the analysis between the tool forms and its script." },
+      { label: "Toggle steps pane", mac: ["⌘", "⇧", "B"], windows: ["Ctrl", "Shift", "B"] },
       {
-        label: "Toggle inspector",
+        label: "Toggle step result pane",
         mac: ["⌘", "⌥", "B"],
         windows: ["Ctrl", "Alt", "B"],
       },
-      { label: "Toggle bottom panel", mac: ["⌘", "J"], windows: ["Ctrl", "J"] },
+      { label: "Toggle proof pane", mac: ["⌘", "⇧", "E"], windows: ["Ctrl", "Shift", "E"] },
+      { label: "Toggle results and console", mac: ["⌘", "J"], windows: ["Ctrl", "J"] },
       { label: "Close a dialog or modal", mac: ["Esc"], windows: ["Esc"] },
     ],
   },
@@ -61,6 +70,7 @@ export const shortcutGroups: ShortcutGroup[] = [
     blurb: "These come from the File menu.",
     items: [
       { label: "New file", mac: ["⌘", "N"], windows: ["Ctrl", "N"] },
+      { label: "New analysis", mac: ["⌘", "⌥", "N"], windows: ["Ctrl", "Alt", "N"] },
       {
         label: "New project",
         mac: ["⌘", "⇧", "N"],
@@ -91,7 +101,9 @@ export const shortcutGroups: ShortcutGroup[] = [
     blurb:
       "Standard system bindings, handled by the OS rather than the app — they behave the way they do everywhere else.",
     items: [
-      { label: "Undo", mac: ["⌘", "Z"], windows: ["Ctrl", "Z"] },
+      { label: "Undo", mac: ["⌘", "Z"], windows: ["Ctrl", "Z"], note: "In a text field, undoes typing; elsewhere, the last step change." },
+      { label: "Undo step change", mac: ["⌘", "⌥", "Z"], windows: ["Ctrl", "Alt", "Z"] },
+      { label: "Redo step change", mac: ["⌘", "⌥", "⇧", "Z"], windows: ["Ctrl", "Alt", "Shift", "Z"] },
       {
         label: "Redo",
         mac: ["⌘", "⇧", "Z"],

@@ -1,102 +1,69 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, GitBranch, Rocket } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { operationHref } from "@/components/docs/docs-nav";
+import { VeraCode } from "@/components/docs/vera-code";
 
-const cards = [
-  {
-    href: "/docs/getting-started",
-    icon: Rocket,
-    title: "Getting started",
-    body: "Install VeraTracer Desktop, open a project, and run your first workflow end to end.",
-  },
-  {
-    href: "/docs/checkpoints",
-    icon: GitBranch,
-    title: "Checkpoints",
-    body: "How VeraTracer turns each step into a restore point, and how to re-run just a range.",
-  },
-  {
-    href: "/docs/verascript",
-    icon: BookOpen,
-    title: "VeraScript reference",
-    body: "The statements available today — load.csv, filter, select and export.csv.",
-  },
-];
+export const metadata: Metadata = {
+  title: { absolute: "VeraTracer Docs" },
+  description: "Learn VeraTracer: write analyses in VeraScript, or use the desktop app's tools. Every example runs.",
+};
 
-export default function DocsIndexPage() {
+const POPULAR = ["load", "filter", "join", "summarize", "duplicates", "gaps", "age", "sample"];
+
+export default function DocsHomePage() {
   return (
     <>
       <h1>VeraTracer documentation</h1>
       <p className="lede">
-        VeraTracer is a checkpoint-based platform for data work. You describe a
-        workflow in VeraScript, run it, and every step becomes a point you can
-        inspect, branch from, or return to without recomputing the rest.
+        Two ways to do the same analysis: write it as a script, or build it with the app&apos;s tools — each tool you
+        apply writes one line of the script. Start with whichever suits you; the two always agree.
       </p>
 
-      <div className="not-prose mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {cards.map(({ href, icon: Icon, title, body }) => (
-          <Link
-            key={href}
-            href={href}
-            className="group no-underline rounded-xl border border-brand-line bg-white p-5 transition-colors duration-200 hover:border-brand-blue/40"
-          >
-            <span className="mb-3 flex text-brand-blue">
-              <Icon className="size-[18px]" strokeWidth={1.75} />
-            </span>
-            <span className="mb-1.5 block font-heading text-[15.5px] font-semibold text-foreground">
-              {title}
-            </span>
-            <span className="block text-[14px] leading-relaxed text-brand-muted">
-              {body}
-            </span>
-          </Link>
-        ))}
+      <div className="docs-doors">
+        <Link href="/docs/script" className="no-underline">
+          <span className="door-title">
+            Script <ArrowRight className="size-4" aria-hidden />
+          </span>
+          <span>
+            The VeraScript language: a guide for people who have never coded, every operation and function with examples
+            and their real results, and complete audit tests.
+          </span>
+        </Link>
+        <Link href="/docs/app" className="no-underline">
+          <span className="door-title">
+            App <ArrowRight className="size-4" aria-hidden />
+          </span>
+          <span>VeraTracer Desktop: the window, the tools, shortcuts, and the evidence features.</span>
+        </Link>
       </div>
 
-      <h2>How the pieces fit</h2>
+      <h2 id="new">New to VeraTracer?</h2>
       <p>
-        There are three things to know about, and they stack in this order:
+        <Link href="/docs/script/first-script">Your first script</Link> takes about ten minutes and covers most of what
+        every analysis uses. It runs on a <Link href="/docs/script#sample-project">sample project</Link> you can
+        download, so your results will match the page.
       </p>
-      <ul>
-        <li>
-          <strong>VeraScript</strong> is the language. One statement per step,
-          each step producing a named value.
-        </li>
-        <li>
-          <strong>Checkpoints</strong> are what VeraTracer records as those
-          steps run, so state can be restored rather than recomputed.
-        </li>
-        <li>
-          <strong>A runtime</strong> executes the script — today that is
-          VeraTracer Desktop on your own machine.
-        </li>
-      </ul>
+      <VeraCode
+        code={[
+          'let invoices = load.csv("data/invoices.csv")',
+          'let paid = filter(invoices, status == "PAID")',
+          "let dupes = duplicates(paid, by: [vendor_id, amount])",
+        ].join("\n")}
+      />
 
-      <h2>A workflow in full</h2>
+      <h2 id="looking-something-up">Looking something up?</h2>
       <p>
-        This is the script a new project opens with. It runs as-is against the
-        sample data that ships with the app:
+        Press <kbd className="docs-kbd">⌘K</kbd> (or <kbd className="docs-kbd">Ctrl K</kbd>) to search. Search knows the
+        words you may already use — <em>vlookup</em>, <em>classify</em>, <em>aging</em>, <em>sample size</em> — and
+        finds the operation that does it. The ones people look up most:
       </p>
-      <pre>
-        <code>{`// Welcome to VeraTracer Desktop.
-// Press Run (Cmd/Ctrl+R) — this workflow works as-is against
-// data/customers.csv.
-
-let raw = load.csv("data/customers.csv")
-let active = filter(raw, status, "active")
-let report = select(active, [id, name, region])
-export.csv(report, "data/active-customers.csv")`}</code>
-      </pre>
-      <p>
-        Four statements, four checkpoints. Read{" "}
-        <Link href="/docs/getting-started">Getting started</Link> to run it
-        yourself.
-      </p>
-
-      <h2>Status of this documentation</h2>
-      <p>
-        These pages cover what VeraTracer Desktop does today. Hosted runs and
-        the connector library are still in development, and their reference
-        pages will land as those surfaces ship.
+      <p className="docs-chips">
+        {POPULAR.map((verb) => (
+          <Link key={verb} href={operationHref(verb)}>
+            <code>{verb}</code>
+          </Link>
+        ))}
       </p>
     </>
   );

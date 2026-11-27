@@ -21,7 +21,7 @@ const code: Seg[][] = [
     { kind: "kw", text: "let" },
     { kind: "plain", text: " active = " },
     { kind: "fn", text: "filter" },
-    { kind: "plain", text: "(raw, status, " },
+    { kind: "plain", text: "(raw, status == " },
     { kind: "str", text: '"active"' },
     { kind: "plain", text: ")" },
   ],
@@ -34,7 +34,7 @@ const code: Seg[][] = [
   [
     { kind: "fn", text: "export.csv" },
     { kind: "plain", text: "(report, " },
-    { kind: "str", text: '"data/active-customers.csv"' },
+    { kind: "str", text: '"outputs/active-customers.csv"' },
     { kind: "plain", text: ")" },
   ],
 ];
@@ -90,7 +90,7 @@ export function VeraScriptSection() {
           </Stagger>
 
           <Link
-            href="/docs/verascript"
+            href="/docs/script"
             className="group inline-flex items-center gap-2 text-sm font-medium text-brand-blue"
           >
             Read the VeraScript reference

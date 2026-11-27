@@ -43,7 +43,7 @@ const tiers = [
       "Database and object-storage connectors",
       "Runs that outlive your session",
     ],
-    cta: { label: "See how runs work", href: "/docs/hosted-runs" },
+    cta: { label: "See how runs work", href: "/docs/app/hosted-runs" },
     status: { label: "In development", tone: "amber" as const },
   },
   {
